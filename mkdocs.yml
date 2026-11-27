@@ -13,7 +13,12 @@ extra_css: [extra.css]
 extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_HTML
 markdown_extensions:
-  - mdx_math
+  - footnotes
+  - admonition
+  - md_in_html
+  - attr_list
+  - mdx_math:
+      enable_dollar_delimiter: true
 plugins:
   - mkdocs-jupyter:
       no_input: True
@@ -31,6 +36,8 @@ nav:
  - 资料笔记:
    - 资料: notes.md
    - 稳压与基准: regulator.md
+   - 经典线性集成稳压电路:
+     - '1 原理：带隙基准': regulators/01-bandgap.md
    - 741 运放: 741.md
    - RC4558 运放: rc4558.ipynb
    - 定性使用 BJT 三极管: bjt-circuits.ipynb

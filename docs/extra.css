@@ -9,3 +9,12 @@ th, td {
   border-color: #bdb;
   padding: 4px 8px;
 }
+
+/* --- 经典线性集成稳压电路（docs/regulators/），源文件在 writing/bandgap/tools/preview/extra.css --- */
+body { text-autospace: normal; }
+.admonition.aside { font-size: 0.9em; color: #555; border: none; border-left: 3px solid #ccc;
+  background: none; padding: 0 0 0 1em; margin: 0.5em 0 1em 0; }
+.admonition.aside .admonition-title { display: none; }
+figure { text-align: center; margin: 1em 0; }
+figure img { max-width: 100%; }
+figcaption { font-size: 0.9em; color: #555; margin-top: 0.3em; }
