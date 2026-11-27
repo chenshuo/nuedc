@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="陈硕">
+        <link rel="canonical" href="https://nuedc.org/regulators/01-bandgap/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>1 原理：带隙基准 - 全国大学生电子设计竞赛</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../extra.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF122GXJGS"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', "G-KF122GXJGS");
+        </script>
+   
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0584609129354619" crossorigin="anonymous"></script>
+
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">全国大学生电子设计竞赛</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">首页</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../problems/" class="nav-link">历届试题</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../datasheets/" class="nav-link">器件手册</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">资料笔记</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../notes/" class="dropdown-item">资料</a>
+</li>
+                                    
+<li>
+    <a href="../../regulator/" class="dropdown-item">稳压与基准</a>
+</li>
+                                    
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">经典线性集成稳压电路</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">1 原理：带隙基准</a>
+</li>
+    </ul>
+  </li>
+                                    
+<li>
+    <a href="../../741/" class="dropdown-item">741 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../rc4558/" class="dropdown-item">RC4558 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-circuits/" class="dropdown-item">定性使用 BJT 三极管</a>
+</li>
+                                    
+<li>
+    <a href="../../diode/" class="dropdown-item">二极管基础知识复习</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-basics/" class="dropdown-item">BJT 三极管基础知识复习</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../about/" class="nav-link">关于</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                            <li class="nav-item">
+                                <a rel="prev" href="../../regulator/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../741/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/chenshuo/nuedc" class="nav-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#1" class="nav-link">1 原理：带隙基准</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#11" class="nav-link">1.1 基本思路</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#12" class="nav-link">1.2 定量计算</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#13-widlar" class="nav-link">1.3 Widlar带隙基准</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#14-brokaw" class="nav-link">1.4 Brokaw带隙基准</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#15" class="nav-link">1.5 一阶补偿之后</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#16-widlarlm109" class="nav-link">1.6 历史插曲：Widlar与LM109</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="1">1 原理：带隙基准</h1>
+<p>本章对应视频：<a href="https://www.bilibili.com/video/BV19F4m1c72Y">集成稳压电路（二）：带隙电压基准</a></p>
+<p>三端稳压器和TL431的输出电压都要跟一个内部的参考电压比较，参考电压随温度漂移多少，输出电压就跟着漂移多少。
+这个参考电压由带隙基准（bandgap reference，也称能隙基准）产生，后面几章分析的几颗芯片都是如此。
+本章先讲带隙基准的原理和定量计算，再看Widlar和Brokaw两种经典电路，最后谈一阶补偿剩下的弯曲。
+后面各章分析具体芯片时，都会回到本章的公式。</p>
+<h2 id="11">1.1 基本思路</h2>
+<p>三极管的发射结是一个PN结，给它一个恒定的电流，它的正向压降 <script type="math/tex">V_\mathrm{BE}</script> 随温度升高而下降，每升高1 °C大约下降2 mV。
+这个负温度系数相当稳定，线性也好，好到可以拿PN结当温度计用。
+要得到一个不随温度变化的电压，最直接的想法是再找一个温度系数为+2 mV/°C的电压，与 <script type="math/tex">V_\mathrm{BE}</script> 相加，两者的温漂就抵消了。</p>
+<p><a href="#fig-gray-meyer">图1-1</a>是Gray等人的模拟集成电路教材里的示意图<sup id="fnref:gray"><a class="footnote-ref" href="#fn:gray">1</a></sup>。
+正温度系数的电压来自热电压 <script type="math/tex">V_\mathrm{T}=kT/q</script>，它与绝对温度成正比，温度系数约为+0.085 mV/°C。
+这比 <script type="math/tex">V_\mathrm{BE}</script> 的 <script type="math/tex">-2</script> mV/°C小得多，所以要先乘以一个倍数 <script type="math/tex">M</script> 再与 <script type="math/tex">V_\mathrm{BE}</script> 相加：</p>
+<p><span id="eq-concept"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{OUT} = V_\mathrm{BE(on)} + M V_\mathrm{T}, \qquad M \approx \frac{2\ \mathrm{mV/°C}}{0.085\ \mathrm{mV/°C}} \approx 23.5
+\tag{1-1}
+</script>
+</p>
+<figure id="fig-gray-meyer">
+<p><img alt="图1-1" src="../img/ch1/gray-meyer-fig4-44.jpg" /></p>
+<figcaption>
+<p>图1-1　带隙基准的思路：<script type="math/tex">V_\mathrm{BE}</script> 与 <script type="math/tex">M</script> 倍的 <script type="math/tex">V_\mathrm{T}</script> 相加（Gray、Hurst、Lewis、Meyer《Analysis and Design of Analog Integrated Circuits》第316页Figure 4.44）</p>
+</figcaption>
+</figure>
+<p>按 <script type="math/tex">k/q</script> 的精确值算，这个倍数是23.2（第1.2节），它在后面还会出现：<script type="math/tex">10\ln 10\approx 23.03</script>。
+带隙基准电路里常能看到两个10倍的关系，原因就在这里，第1.2节有具体的计算。</p>
+<div class="admonition aside">
+<p>这个倍数各书记法不一，有的写 <script type="math/tex">M</script>，有的写 <script type="math/tex">N</script>，一般不写 <script type="math/tex">K</script>，因为 <script type="math/tex">k</script> 已经是玻尔兹曼常数了。
+本文把乘在 <script type="math/tex">V_\mathrm{T}</script> 上的总倍数记作 <script type="math/tex">M</script>，把电路里由电阻比带来的放大倍数记作 <script type="math/tex">N</script>，两者的关系到第1.3节再谈。</p>
+</div>
+<p><a href="#fig-camenzind">图1-2</a>换了一个角度画同一件事，出自555定时器的设计者Hans Camenzind的《Designing Analog Chips》<sup id="fnref:camenzind"><a class="footnote-ref" href="#fn:camenzind">2</a></sup>。
+红线是 <script type="math/tex">V_\mathrm{BE}</script>，随温度下降；绿线是 <script type="math/tex">n</script> 倍的 <script type="math/tex">\Delta V_\mathrm{BE}</script>，随温度上升；两者相加得到黑线，约1.2 V，是一条水平线。
+把红线向左延长到绝对零度，它与纵轴交在1.2 V附近，这正是黑线的高度。
+换句话说，补偿好的带隙基准输出的就是 <script type="math/tex">V_\mathrm{BE}</script> 外推到0 K的值，也就是硅的带隙电压，“带隙基准”由此得名。
+<script type="math/tex">n</script> 取大了，黑线向右上倾斜，温度系数为正；取小了则为负。</p>
+<figure id="fig-camenzind">
+<p><img alt="图1-2" src="../img/ch1/camenzind-fig7-2.jpg" /></p>
+<figcaption>
+<p>图1-2　带隙基准的原理：<script type="math/tex">V_\mathrm{BE}</script> 加上 <script type="math/tex">n\Delta V_\mathrm{BE}</script>（Camenzind《Designing Analog Chips》Fig. 7-2）</p>
+</figcaption>
+</figure>
+<p>那么随温度上升的电压从哪里来？
+芯片上现成的只有三极管，三极管提供的 <script type="math/tex">V_\mathrm{BE}</script> 都是负温度系数。
+诀窍在于，<script type="math/tex">V_\mathrm{BE}</script> 随温度下降的斜率与电流有关：让两个三极管通过不同的电流，它们的 <script type="math/tex">V_\mathrm{BE}</script> 之差 <script type="math/tex">\Delta V_\mathrm{BE}</script> 就随温度升高而增大。
+于是带隙基准分三步：用两个 <script type="math/tex">V_\mathrm{BE}</script> 相减得到 <script type="math/tex">\Delta V_\mathrm{BE}</script>，把它放大 <script type="math/tex">N</script> 倍，再与另一个 <script type="math/tex">V_\mathrm{BE}</script> 相加。
+负温度系数和正温度系数都取自同一种器件，这是带隙基准巧妙的地方。</p>
+<h2 id="12">1.2 定量计算</h2>
+<h3 id="_1">热电压</h3>
+<p>热电压的定义是</p>
+<p><span id="eq-vt"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{T} = \frac{kT}{q}
+\tag{1-2}
+</script>
+</p>
+<p>其中 <script type="math/tex">T</script> 是热力学温度，<script type="math/tex">k=1.380\,649\times10^{-23}</script> J/K是玻尔兹曼常数，<script type="math/tex">q=1.602\,176\,634\times10^{-19}</script> C是元电荷。
+2019年国际单位制修订以后，这两个常数都是定义出来的精确值。
+0 °C是273.15 K，27 °C时 <script type="math/tex">V_\mathrm{T}\approx 25.86</script> mV。</p>
+<div class="admonition aside">
+<p>本文的“室温”取27 °C而不是25 °C，因为SPICE默认的标称温度（TNOM）是27 °C，即300.15 K。
+仿真里的器件参数都是在这个温度下给出的，手算也用这个温度，两边才好对照。
+25 °C时 <script type="math/tex">V_\mathrm{T}\approx 25.69</script> mV，差别不大。</p>
+</div>
+<p>
+<script type="math/tex">V_\mathrm{T}</script> 与 <script type="math/tex">T</script> 成正比，是一条过原点的直线，斜率为</p>
+<p><span id="eq-dvt"></span>
+<script type="math/tex; mode=display">
+\frac{\mathrm{d}V_\mathrm{T}}{\mathrm{d}T} = \frac{k}{q} \approx 86.2\ \mathrm{μV/K}
+\tag{1-3}
+</script>
+</p>
+<p>温度变化100 °C，<script type="math/tex">V_\mathrm{T}</script> 只变8.62 mV。
+PN结约 <script type="math/tex">-2</script> mV/°C的温度系数是它的 <script type="math/tex">2/0.0862\approx 23.2</script> 倍，与第1.1节的估算一致，而 <script type="math/tex">10\ln 10\approx 23.03</script>，两者相差不到1%。</p>
+<h3 id="v_mathrmbe">
+<script type="math/tex">V_\mathrm{BE}</script> 与电流</h3>
+<p>按照Ebers-Moll模型，三极管正向工作时</p>
+<p><span id="eq-vbe"></span>
+<script type="math/tex; mode=display">
+I_\mathrm{E} = I_\mathrm{S}\left(e^{V_\mathrm{BE}/V_\mathrm{T}} - 1\right) \approx I_\mathrm{S}\, e^{V_\mathrm{BE}/V_\mathrm{T}},
+\qquad
+V_\mathrm{BE} = V_\mathrm{T} \ln\frac{I_\mathrm{E}}{I_\mathrm{S}}
+\tag{1-4}
+</script>
+</p>
+<p>
+<script type="math/tex">I_\mathrm{S}</script> 是反向饱和电流，数值很小，常用fA作单位（1 fA = <script type="math/tex">10^{-15}</script> A，是pA的千分之一）。
+下表是按<a href="#eq-vbe">式(1-4)</a>算出的27 °C时的 <script type="math/tex">V_\mathrm{BE}</script>：</p>
+<table>
+<thead>
+<tr>
+<th>
+<script type="math/tex">I_\mathrm{E}</script>
+</th>
+<th>
+<script type="math/tex">I_\mathrm{S}</script> = 10 fA</th>
+<th>1 fA</th>
+<th>0.1 fA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 mA</td>
+<td>596 mV</td>
+<td>655 mV</td>
+<td>715 mV</td>
+</tr>
+<tr>
+<td>1 mA</td>
+<td>655 mV</td>
+<td>715 mV</td>
+<td>774 mV</td>
+</tr>
+<tr>
+<td>10 mA</td>
+<td>715 mV</td>
+<td>774 mV</td>
+<td>834 mV</td>
+</tr>
+</tbody>
+</table>
+<p>
+<script type="math/tex">V_\mathrm{BE}</script> 只取决于 <script type="math/tex">I_\mathrm{E}/I_\mathrm{S}</script> 这个比值，所以这张表是对称的：0.1 mA、1 fA与1 mA、10 fA都是655 mV，其余同理。
+<script type="math/tex">I_\mathrm{E}</script> 每增大10倍，<script type="math/tex">V_\mathrm{BE}</script> 增加 <script type="math/tex">V_\mathrm{T}\ln 10\approx 59.6</script> mV，这符合直觉。
+反过来，<script type="math/tex">I_\mathrm{S}</script> 每增大10倍，<script type="math/tex">V_\mathrm{BE}</script> 就减小约60 mV，这一点注意的人不多。
+用分立三极管时这没什么用，因为我们只能调 <script type="math/tex">I_\mathrm{E}</script>，调不了 <script type="math/tex">I_\mathrm{S}</script>。
+集成电路就不一样了：<script type="math/tex">I_\mathrm{S}</script> 与发射结的面积成正比，设计者把某个三极管的面积做成别人的10倍，就相当于把它的 <script type="math/tex">I_\mathrm{S}</script> 乘以10。</p>
+<p>公式与SPICE仿真对得上。
+把NPN管的 <script type="math/tex">I_\mathrm{S}</script> 设为1 fA，基极与集电极短接当二极管用，通入1 mA电流，仿真得到714.4 mV，按<a href="#eq-vbe">式(1-4)</a>算得714.7 mV。<sup id="fnref:is-default"><a class="footnote-ref" href="#fn:is-default">3</a></sup>
+差的0.3 mV来自基极电流：SPICE模型里 <script type="math/tex">I_\mathrm{S}</script> 决定的是集电极电流，默认 <script type="math/tex">\beta=100</script>，1 mA里只有100/101 mA流过集电极，<script type="math/tex">V_\mathrm{BE}</script> 因此低 <script type="math/tex">V_\mathrm{T}\ln(101/100)\approx 0.26</script> mV。
+<a href="#eq-vbe">式(1-4)</a>里的 <script type="math/tex">I_\mathrm{E}</script> 严格说应当是 <script type="math/tex">I_\mathrm{C}</script>，本文多数时候忽略基极电流，不区分两者。</p>
+<h3 id="delta-v_mathrmbe">
+<script type="math/tex">\Delta V_\mathrm{BE}</script> 与面积</h3>
+<p>两个三极管分别通以电流 <script type="math/tex">I_1</script>、<script type="math/tex">I_2</script>，它们的 <script type="math/tex">V_\mathrm{BE}</script> 之差为</p>
+<p><span id="eq-dvbe"></span>
+<script type="math/tex; mode=display">
+\Delta V_\mathrm{BE}
+= V_\mathrm{T} \ln\frac{I_1}{I_\mathrm{S1}} - V_\mathrm{T} \ln\frac{I_2}{I_\mathrm{S2}}
+= V_\mathrm{T} \ln\frac{I_1}{I_2} \qquad (I_\mathrm{S1} = I_\mathrm{S2})
+\tag{1-5}
+</script>
+</p>
+<p>两管的电流之比固定时，<script type="math/tex">\Delta V_\mathrm{BE}</script> 与 <script type="math/tex">V_\mathrm{T}</script> 成正比，也就与绝对温度成正比，所以这种电压叫PTAT（proportional to absolute temperature）电压。
+电流比为10时，27 °C下 <script type="math/tex">\Delta V_\mathrm{BE}=V_\mathrm{T}\ln 10\approx 59.6</script> mV，温度系数为 <script type="math/tex">(k/q)\ln 10\approx 0.198</script> mV/°C。
+这离2 mV/°C还差10倍，所以要把 <script type="math/tex">\Delta V_\mathrm{BE}</script> 再放大10倍左右，合起来正是 <script type="math/tex">10\ln 10\approx 23</script>。</p>
+<p>如果两管的面积不同，<script type="math/tex">I_\mathrm{S1}\ne I_\mathrm{S2}</script>，<a href="#eq-dvbe">式(1-5)</a>要写成电流密度 <script type="math/tex">J=I/A</script> 之比：</p>
+<p><span id="eq-dvbe-area"></span>
+<script type="math/tex; mode=display">
+\Delta V_\mathrm{BE} = V_\mathrm{T} \ln\frac{J_1}{J_2} = V_\mathrm{T} \ln\frac{I_1 A_2}{I_2 A_1}
+\tag{1-6}
+</script>
+</p>
+<p><a href="#fig-ptat">图1-3</a>是产生PTAT电压的两种接法：左边两管面积相同，靠电流比；右边可以电流相同，靠面积比，也可以两者并用。
+集成电路里设定电流比要靠电阻比或电流镜，面积比则是在版图上画出来的，不需要额外的电流。
+后面要分析的芯片里，TL431的两个三极管面积之比是1:3（第6章），LM2940也是1:3（第3章）。</p>
+<figure id="fig-ptat">
+<p><img alt="图1-3" src="../img/ch1/ptat.svg" style="width: 479px" /></p>
+<figcaption>
+<p>图1-3　产生PTAT电压的两种接法：(a) 面积相同、电流不同；(b) 电流和面积都可以不同</p>
+</figcaption>
+</figure>
+<h3 id="pn">PN结的温度系数</h3>
+<p>
+<script type="math/tex">V_\mathrm{BE}</script> 随温度变化的精确表达式由Widlar在1967年发表<sup id="fnref:widlar67"><a class="footnote-ref" href="#fn:widlar67">4</a></sup>，其主要部分是</p>
+<p><span id="eq-tempco"></span>
+<script type="math/tex; mode=display">
+\frac{\mathrm{d}V_\mathrm{BE}}{\mathrm{d}T} \approx \frac{V_\mathrm{BE} - V_\mathrm{G0}}{T}
+\tag{1-7}
+</script>
+</p>
+<p>
+<script type="math/tex">V_\mathrm{G0}</script> 是硅的带隙电压外推到绝对零度的值，约为1.205 V，比<a href="#eq-tempco">式(1-7)</a>多出来的高次项留到第1.5节再谈。
+<script type="math/tex">V_\mathrm{BE}</script> 只有零点几伏，分子是负的，所以温度系数为负。
+例如27 °C（300 K）时 <script type="math/tex">V_\mathrm{BE}=0.65</script> V，温度系数约为 <script type="math/tex">(0.65-1.205)/300\approx -1.85</script> mV/°C。
+<a href="#eq-tempco">式(1-7)</a>还说明，<script type="math/tex">V_\mathrm{BE}</script> 越大，温度系数的绝对值越小，曲线越平；电流越大，<script type="math/tex">V_\mathrm{BE}</script> 越大，所以电流越大越平。</p>
+<p><a href="#fig-pn-temp">图1-4</a>是SPICE仿真的结果：同一个二极管（<script type="math/tex">I_\mathrm{S}</script> = 10 fA）分别通以0.1 mA、1 mA、10 mA，温度从0 °C扫到100 °C。
+27 °C时三者的压降分别是595.6 mV、655.1 mV、714.7 mV，温度系数分别是 <script type="math/tex">-1.99</script> mV/°C、<script type="math/tex">-1.79</script> mV/°C、<script type="math/tex">-1.59</script> mV/°C，电流每大10倍，温度系数小0.2 mV/°C。
+把三条直线向左延长到绝对零度，它们交于一点，1.193 V。
+带隙基准要找的就是这个点：用 <script type="math/tex">\Delta V_\mathrm{BE}</script> 把斜率补平以后，剩下的就是交点的高度。</p>
+<figure id="fig-pn-temp">
+<p><img alt="图1-4" src="../img/ch1/pn-temp.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图1-4　不同电流下PN结压降随温度的变化，虚线外推到0 K（SPICE仿真，<script type="math/tex">I_\mathrm{S}</script> = 10 fA）</p>
+</figcaption>
+</figure>
+<p>交点不是1.205 V，是SPICE模型的缘故。
+SPICE二极管模型默认的禁带宽度参数EG是1.11 eV，温度指数XTI是3，按模型公式，直线外推的交点大约是 <script type="math/tex">1.11+3V_\mathrm{T}\approx 1.188</script> V，再加上一点弯曲的影响，就是1.193 V。
+1.205 V是教科书上的值。
+对本文的分析来说，二者的差别无关紧要，重要的是不同电流的直线交于同一点。</p>
+<h3 id="_2">电流密度</h3>
+<p>除了调电流，还可以调面积。
+电流大则温度系数小，但电流大意味着耗电多；电流相同时，改变面积也能得到不同的 <script type="math/tex">V_\mathrm{BE}</script> 和温度系数。
+仿真三个基极与集电极短接的NPN管（<script type="math/tex">I_\mathrm{S}</script> = 10 fA），都通以1 mA，面积分别为0.1、1、10：</p>
+<table>
+<thead>
+<tr>
+<th>面积 <script type="math/tex">A</script>
+</th>
+<th>电流密度</th>
+<th>27 °C时的 <script type="math/tex">V_\mathrm{BE}</script>
+</th>
+<th>温度系数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>10 mA/单位面积</td>
+<td>714.4 mV</td>
+<td>
+<script type="math/tex">-1.59</script> mV/°C</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 mA/单位面积</td>
+<td>654.9 mV</td>
+<td>
+<script type="math/tex">-1.79</script> mV/°C</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.1 mA/单位面积</td>
+<td>595.3 mV</td>
+<td>
+<script type="math/tex">-1.99</script> mV/°C</td>
+</tr>
+</tbody>
+</table>
+<p>与<a href="#fig-pn-temp">图1-4</a>的三个电流对照，面积0.1、1 mA的管子与面积1、10 mA的管子几乎一模一样，面积10、1 mA的与面积1、0.1 mA的也一样。
+决定 <script type="math/tex">V_\mathrm{BE}</script> 和它的温度系数的是电流密度 <script type="math/tex">J=I/A</script>：电流越大，或者面积越小，电流密度就越大，<script type="math/tex">V_\mathrm{BE}</script> 越大，温度系数越小。
+所以芯片设计者在不方便改电流的时候，可以改面积，让 <script type="math/tex">V_\mathrm{BE}</script> 的温度系数与 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的正温度系数配合起来。</p>
+<h2 id="13-widlar">1.3 Widlar带隙基准</h2>
+<p>第1.2节的结论是：<script type="math/tex">\Delta V_\mathrm{BE}</script> 有正温度系数，但还要放大10倍左右。
+放大一个电压，最简单的办法是让它的电流流过一个大电阻。
+Widlar在1965年发表的微电流源<sup id="fnref:widlar65"><a class="footnote-ref" href="#fn:widlar65">5</a></sup>正好提供了这样一个电流，四年后他把它发展成了带隙基准。</p>
+<h3 id="_3">微电流源</h3>
+<p><a href="#fig-widlar-source">图1-5</a>(a)是Widlar微电流源，它比普通的镜像电流源只多一个发射极电阻 <script type="math/tex">R_\mathrm{E}</script>。
+<script type="math/tex">Q_1</script> 和 <script type="math/tex">Q_2</script> 的基极接在一起，两管 <script type="math/tex">V_\mathrm{BE}</script> 之差全部落在 <script type="math/tex">R_\mathrm{E}</script> 上：</p>
+<p><span id="eq-widlar-source"></span>
+<script type="math/tex; mode=display">
+I_2 R_\mathrm{E} = \Delta V_\mathrm{BE} = V_\mathrm{T}\ln\frac{I_1}{I_2}
+\tag{1-8}
+</script>
+</p>
+<p>
+<script type="math/tex">I_2</script> 同时出现在等号两边，还在对数里，这是个超越方程，没有解析解，不过数值上很好解。
+用它做电流源时，我们关心的是 <script type="math/tex">I_2</script>；做带隙基准时，我们关心的是 <script type="math/tex">R_\mathrm{E}</script> 上的电压 <script type="math/tex">\Delta V_\mathrm{BE}</script>。</p>
+<figure id="fig-widlar-source">
+<p><img alt="图1-5" src="../img/ch1/widlar-source.svg" style="width: 547px" /></p>
+<figcaption>
+<p>图1-5　(a) Widlar微电流源；(b) 加上集电极电阻 <script type="math/tex">R_\mathrm{C}</script>，把 <script type="math/tex">\Delta V_\mathrm{BE}</script> 放大 <script type="math/tex">R_\mathrm{C}/R_\mathrm{E}</script> 倍</p>
+</figcaption>
+</figure>
+<p>按图中的阻值，电源取5 V，<script type="math/tex">Q_2</script> 的集电极接1 V，仿真得 <script type="math/tex">I_1</script> = 420.1 μA，<script type="math/tex">I_2</script> = 53.0 μA，电流比7.92。
+<script type="math/tex">R_\mathrm{E}</script> 上的电压是53.54 mV，按<a href="#eq-widlar-source">式(1-8)</a>算 <script type="math/tex">V_\mathrm{T}\ln 7.92</script> 也是53.54 mV。
+它在0~100 °C内的温度系数是0.123 mV/°C，离2 mV/°C还差得远。</p>
+<h3 id="delta-v_mathrmbe_1">放大 <script type="math/tex">\Delta V_\mathrm{BE}</script>
+</h3>
+<p>在 <script type="math/tex">Q_2</script> 的集电极串一个电阻 <script type="math/tex">R_\mathrm{C}</script>，见<a href="#fig-widlar-source">图1-5</a>(b)。
+忽略基极电流，<script type="math/tex">Q_2</script> 的集电极电流等于发射极电流，于是 <script type="math/tex">R_\mathrm{C}</script> 上的电压是 <script type="math/tex">R_\mathrm{E}</script> 上的 <script type="math/tex">R_\mathrm{C}/R_\mathrm{E}</script> 倍：</p>
+<p><span id="eq-vrc"></span>
+<script type="math/tex; mode=display">
+V_{R_\mathrm{C}} = \frac{R_\mathrm{C}}{R_\mathrm{E}}\,\Delta V_\mathrm{BE}
+\tag{1-9}
+</script>
+</p>
+<p>这就是共射放大电路，只不过这里是定量地用，放大倍数由电阻比决定。
+图中有两个10倍的关系。
+电源取1.5 V时，<script type="math/tex">R_1</script> 上约0.73 V，<script type="math/tex">R_\mathrm{E}</script> 上约63 mV，两个电阻又相等，所以两管电流大致是10:1，<script type="math/tex">\Delta V_\mathrm{BE}\approx V_\mathrm{T}\ln 10</script>；
+<script type="math/tex">R_\mathrm{C}</script> 与 <script type="math/tex">R_\mathrm{E}</script> 是10:1，把 <script type="math/tex">\Delta V_\mathrm{BE}</script> 再放大10倍。
+注意 <script type="math/tex">R_\mathrm{C}</script> 并不影响两管的电流，只要 <script type="math/tex">Q_2</script> 不饱和，<script type="math/tex">I_2</script> 只由 <script type="math/tex">R_\mathrm{E}</script> 决定。
+合起来，<script type="math/tex">R_\mathrm{C}</script> 上的电压约为 <script type="math/tex">10\ln 10\,V_\mathrm{T}\approx 23V_\mathrm{T}</script>，温度系数约为 <script type="math/tex">10\ln 10\cdot k/q\approx 1.98</script> mV/°C，正好与PN结相抵。
+用第1.1节的记号，放大倍数 <script type="math/tex">N=R_\mathrm{C}/R_\mathrm{E}=10</script>，乘在 <script type="math/tex">V_\mathrm{T}</script> 上的总倍数 <script type="math/tex">M=N\ln(I_1/I_2)\approx 10\ln 10\approx 23</script>。</p>
+<p>仿真（电源1.5 V）得 <script type="math/tex">I_1</script> = 726.2 μA，<script type="math/tex">I_2</script> = 62.7 μA，电流比是11.58而不是10，<script type="math/tex">\Delta V_\mathrm{BE}</script> = 63.35 mV，<script type="math/tex">R_\mathrm{C}</script> 上的电压是627.2 mV。
+它的温度系数是1.816 mV/°C，比按电流比11.58算出的 <script type="math/tex">10\ln 11.58\cdot k/q\approx 2.11</script> mV/°C小。
+原因是电流比本身也随温度变化：0 °C时是11.94，100 °C时降到10.87。
+<script type="math/tex">I_2=\Delta V_\mathrm{BE}/R_\mathrm{E}</script> 与绝对温度成正比，涨得快；<script type="math/tex">I_1=(V_\mathrm{CC}-V_\mathrm{BE1})/R_1</script> 只随 <script type="math/tex">V_\mathrm{BE1}</script> 的下降涨一点，涨得慢。
+电流比变小，<script type="math/tex">\Delta V_\mathrm{BE}</script> 的增长就打了折扣。</p>
+<p>两管电流相差10倍有点浪费，总电流789 μA，九成多花在 <script type="math/tex">Q_1</script> 上。
+第1.2节说过，面积比和电流比的作用相同。
+把 <script type="math/tex">Q_2</script> 的面积做成3倍，<script type="math/tex">R_1</script> 改为3 kΩ，电流比只需4左右：仿真得 <script type="math/tex">I_1</script> = 250.7 μA，<script type="math/tex">I_2</script> = 63.4 μA，<script type="math/tex">\Delta V_\mathrm{BE}</script> = 63.99 mV，与原来几乎一样，温度系数1.846 mV/°C，总电流却降到314 μA，只有原来的四成。
+后面分析的TL431就是靠面积比来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的（第6章）。</p>
+<h3 id="widlar">Widlar带隙基准</h3>
+<p>在<a href="#fig-widlar-source">图1-5</a>(b)的基础上再加一个三极管 <script type="math/tex">Q_3</script>，用它的 <script type="math/tex">V_\mathrm{BE}</script> 把 <script type="math/tex">Q_2</script> 的集电极电压固定下来，就得到了<a href="#fig-widlar-bandgap">图1-6</a>的带隙基准。
+这正是Widlar在National的应用笔记AN-42里的Figure 1<sup id="fnref:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>，阻值也照抄：<script type="math/tex">R_1=R_\mathrm{E}=600</script> Ω，<script type="math/tex">R_\mathrm{C}=6</script> kΩ。
+电路由电流源 <script type="math/tex">I_0</script> 供电，输出电压 <script type="math/tex">V_\mathrm{REF}</script> 就是 <script type="math/tex">I_0</script> 两端的电压。</p>
+<figure id="fig-widlar-bandgap">
+<p><img alt="图1-6" src="../img/ch1/widlar-bandgap.svg" style="width: 370px" /></p>
+<figcaption>
+<p>图1-6　Widlar带隙基准，阻值取自AN-42的Figure 1，<script type="math/tex">R_\mathrm{C}</script>、<script type="math/tex">R_\mathrm{E}</script> 在原图中是 <script type="math/tex">R_2</script>、<script type="math/tex">R_3</script>
+</p>
+</figcaption>
+</figure>
+<p>忽略基极电流，按图中的节点b、c、e可以列出：</p>
+<p><span id="eq-widlar-system"></span>
+<script type="math/tex; mode=display">
+\begin{aligned}
+I_1 + I_2 + I_3 &= I_0 \\
+V_\mathrm{REF} - V_\mathrm{b} &= I_1 R_1 \\
+V_\mathrm{REF} - V_\mathrm{c} &= I_2 R_\mathrm{C} \\
+V_\mathrm{e} &= I_2 R_\mathrm{E} \\
+I_1 = I_\mathrm{S}\, e^{V_\mathrm{b}/V_\mathrm{T}}, \quad
+I_2 = I_\mathrm{S}\, &e^{(V_\mathrm{b} - V_\mathrm{e})/V_\mathrm{T}}, \quad
+I_3 = I_\mathrm{S}\, e^{V_\mathrm{c}/V_\mathrm{T}}
+\end{aligned}
+\tag{1-10}
+</script>
+</p>
+<p>其中 <script type="math/tex">V_\mathrm{c}</script> 就是 <script type="math/tex">V_\mathrm{BE3}</script>，<script type="math/tex">V_\mathrm{e}</script> 就是 <script type="math/tex">\Delta V_\mathrm{BE}</script>。
+由第三、四两式消去 <script type="math/tex">I_2</script>，得到</p>
+<p><span id="eq-widlar-vref"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{REF} = V_\mathrm{BE3} + \frac{R_\mathrm{C}}{R_\mathrm{E}}\,\Delta V_\mathrm{BE}
+\tag{1-11}
+</script>
+</p>
+<p>
+<script type="math/tex">V_\mathrm{BE3}</script> 是负温度系数，<script type="math/tex">\Delta V_\mathrm{BE}</script> 是正温度系数，调电阻比（也可以调三个管子的面积）就能让两者抵消。
+这个电路里，<script type="math/tex">Q_2</script> 的集电极被 <script type="math/tex">Q_3</script> 固定在 <script type="math/tex">V_\mathrm{BE3}</script>，与 <script type="math/tex">Q_1</script> 的 <script type="math/tex">V_\mathrm{BE1}</script> 相差不多，<script type="math/tex">R_1</script> 和 <script type="math/tex">R_\mathrm{C}</script> 两端的电压也就差不多相等，两管的电流比由 <script type="math/tex">R_\mathrm{C}/R_1</script> 决定。
+AN-42的阻值600 Ω和6 kΩ正好是1:10。</p>
+<p>
+<script type="math/tex">I_0</script> = 1.5 mA时，仿真得 <script type="math/tex">V_\mathrm{REF}</script> = 1364.2 mV，其中 <script type="math/tex">V_\mathrm{BE3}</script> = 751.4 mV，<script type="math/tex">\Delta V_\mathrm{BE}</script> = 59.39 mV。
+<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 的集电极电流分别是973.7 μA和98.0 μA，<script type="math/tex">V_\mathrm{T}\ln(973.7/98.0)</script> 也是59.39 mV。
+按<a href="#eq-widlar-vref">式(1-11)</a>算，<script type="math/tex">751.4+10\times 59.39=1345.3</script> mV，比仿真低19 mV。
+差在 <script type="math/tex">Q_3</script> 的基极电流上：它也从 <script type="math/tex">R_\mathrm{C}</script> 流过，<script type="math/tex">R_\mathrm{C}</script> 上的电流是102.14 μA而不是98.0 μA，<script type="math/tex">751.4+6\times 102.14=1364.2</script> mV，这就对上了。</p>
+<h3 id="_4">偏置电流的选择</h3>
+<p>
+<script type="math/tex">I_0</script> 同时决定了参考电压和温度系数。
+<script type="math/tex">I_0</script> 越大，各管电流越大，<script type="math/tex">V_\mathrm{BE3}</script> 跟着变大；<script type="math/tex">Q_1</script> 分到的电流增加得多，电流比变大，<script type="math/tex">\Delta V_\mathrm{BE}</script> 也变大。
+<a href="#fig-widlar-vref-i0">图1-7</a>是27 °C时 <script type="math/tex">V_\mathrm{REF}</script> 随 <script type="math/tex">I_0</script> 的变化：<script type="math/tex">I_0</script> 从0.5 mA增加到2 mA，<script type="math/tex">V_\mathrm{REF}</script> 从1.007 V升到1.422 V。</p>
+<figure id="fig-widlar-vref-i0">
+<p><img alt="图1-7" src="../img/ch1/widlar-vref-i0.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图1-7　Widlar带隙基准的输出电压随偏置电流 <script type="math/tex">I_0</script> 的变化，27 °C（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>温度系数也随 <script type="math/tex">I_0</script> 变化。
+<script type="math/tex">I_0</script> 小时 <script type="math/tex">\Delta V_\mathrm{BE}</script> 不够大，补偿不足，温度系数为负：1.2 mA时，0 °C到100 °C输出下降41.7 mV。
+<script type="math/tex">I_0</script> 大时补偿过头，温度系数为正：2.0 mA时上升13.1 mV。
+以0.02 mA的步长扫描，<script type="math/tex">I_0</script> = 1.64 mA时最平，0~100 °C内输出只变化3.89 mV，最高点在53 °C附近，此时27 °C的输出是1.382 V。
+<a href="#fig-widlar-vref-temp">图1-8</a>画的是几个电流下输出相对于27 °C的变化。</p>
+<figure id="fig-widlar-vref-temp">
+<p><img alt="图1-8" src="../img/ch1/widlar-vref-temp.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图1-8　不同偏置电流下 <script type="math/tex">V_\mathrm{REF}</script> 随温度的变化，纵轴是相对于27 °C的变化量，粗线是 <script type="math/tex">I_0</script> = 1.64 mA（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>即使在1.64 mA，曲线也不是水平线，而是一条开口向下的抛物线。
+<script type="math/tex">\Delta V_\mathrm{BE}</script> 是直线，只能抵消 <script type="math/tex">V_\mathrm{BE}</script> 随温度变化的一次项，剩下的弯曲来自<a href="#eq-tempco">式(1-7)</a>略去的高次项，第1.5节再讨论。
+只调 <script type="math/tex">I_0</script> 这一个参数，这个电路在0~100 °C内做不到比3.9 mV更好。</p>
+<p>还要注意，温度系数最好的时候，输出电压是1.382 V，不是一个整数。
+要温度系数好，就不能同时要求参考电压是个好看的数，除非再调别的参数。</p>
+<h2 id="14-brokaw">1.4 Brokaw带隙基准</h2>
+<p>1974年，Analog Devices的Paul Brokaw发表了另一种带隙基准<sup id="fnref:brokaw74"><a class="footnote-ref" href="#fn:brokaw74">7</a></sup>，后来用得很广。
+他在论文里先指出了Widlar那种电路的两个问题。
+一是输出端的 <script type="math/tex">Q_3</script> 要流过一个随温度变化的大电流，输出电压不方便做得比带隙电压高，要更高的电压只能把几个这样的电路串起来。
+二是基极电流流过电阻会引入误差，而且这个误差随工艺和温度变化，<script type="math/tex">Q_2</script> 的电流比 <script type="math/tex">Q_1</script> 小得越多，问题越严重。
+第1.3节手算比仿真低的那19 mV，就是第二个问题。</p>
+<h3 id="_5">电流相等，面积不等</h3>
+<p><a href="#fig-brokaw">图1-9</a>是Brokaw论文里的基本电路。
+<script type="math/tex">Q_1</script> 和 <script type="math/tex">Q_2</script> 的集电极各接一个相同的电阻 <script type="math/tex">R</script>，运放比较两个集电极的电压，输出去驱动两管共同的基极。
+<script type="math/tex">Q_2</script> 的发射极面积是 <script type="math/tex">Q_1</script> 的8倍。
+基极电压低时，<script type="math/tex">R_2</script> 上的压降小，面积大的 <script type="math/tex">Q_2</script> 分得的电流多；基极电压高时，<script type="math/tex">R_2</script> 限制了 <script type="math/tex">Q_2</script> 的电流，<script type="math/tex">Q_1</script> 的电流反而多。
+运放把基极电压推到两者之间，使两管集电极电流相等，这时两管的电流密度之比正好是面积比8:1。</p>
+<figure id="fig-brokaw">
+<p><img alt="图1-9" src="../img/ch1/brokaw.svg" style="width: 480px" /></p>
+<figcaption>
+<p>图1-9　Brokaw带隙基准：运放使两管集电极电流相等，<script type="math/tex">Q_2</script> 的面积是 <script type="math/tex">Q_1</script> 的8倍（Brokaw 1974年论文Fig. 2）</p>
+</figcaption>
+</figure>
+<p>两管 <script type="math/tex">V_\mathrm{BE}</script> 之差 <script type="math/tex">V_\mathrm{T}\ln 8</script> 落在 <script type="math/tex">R_2</script> 上，<script type="math/tex">R_1</script> 流过两管电流之和，是 <script type="math/tex">R_2</script> 的两倍，所以</p>
+<p><span id="eq-brokaw"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{OUT} = V_\mathrm{BE1} + 2\frac{R_1}{R_2}\Delta V_\mathrm{BE} = V_\mathrm{BE1} + 2\frac{R_1}{R_2}V_\mathrm{T}\ln 8
+\tag{1-12}
+</script>
+</p>
+<p>与<a href="#eq-widlar-vref">式(1-11)</a>比较，两者形式相同，都是一个 <script type="math/tex">V_\mathrm{BE}</script> 加上放大了的 <script type="math/tex">\Delta V_\mathrm{BE}</script>。
+不同的是，这里的 <script type="math/tex">\Delta V_\mathrm{BE}</script> 靠面积比产生，两管电流相等；放大倍数由 <script type="math/tex">R_1/R_2</script> 决定，与集电极电阻 <script type="math/tex">R</script> 无关。</p>
+<p>仿真时用一个增益为 <script type="math/tex">10^5</script> 的理想运放，<script type="math/tex">R</script> = 10 kΩ，<script type="math/tex">R_2</script> = 538 Ω，使每管电流约为100 μA。
+<script type="math/tex">R_1</script> = 3 kΩ时，两管集电极电流都是98.98 μA，<script type="math/tex">R_2</script> 上的电压是53.78 mV，与 <script type="math/tex">V_\mathrm{T}\ln 8</script> 相同；<script type="math/tex">R_1</script> 上的电压是599.8 mV，正好是 <script type="math/tex">2\times 3000/538\times 53.78</script> mV，加上 <script type="math/tex">V_\mathrm{BE1}</script> = 714.4 mV，输出1314.2 mV。
+这时补偿过头，0 °C到100 °C输出上升49.6 mV。
+把 <script type="math/tex">R_1</script> 从1.6 kΩ扫到2.6 kΩ，温度系数由负变正，<script type="math/tex">R_1</script> = 2.26 kΩ时最平，0~100 °C内输出只变化0.83 mV，27 °C时的输出是1.166 V。</p>
+<p>这比第1.3节Widlar电路的3.89 mV平得多，输出也更接近1.2 V。
+两个电路的条件不完全相同，这里的运放是理想的，不能简单地说哪个好。
+不过有一个差别是实质性的：Brokaw电路里两管的电流都等于 <script type="math/tex">\Delta V_\mathrm{BE}/R_2</script>，与绝对温度成正比，而这样的电流会让 <script type="math/tex">V_\mathrm{BE}</script> 的弯曲变小。
+按理论，温度系数为零的输出约为 <script type="math/tex">1.11+2V_\mathrm{T0}</script>，其中1.11 V是SPICE模型的EG，<script type="math/tex">V_\mathrm{T0}</script> 取抛物线顶点温度下的热电压，算得1.167 V，与仿真的1.166 V很接近，第1.5节再解释。</p>
+<h3 id="_6">带隙基准“反着用”</h3>
+<p>Brokaw电路的运放输出不一定直接接到基极。
+在运放输出和基极之间接一个分压器，运放仍然会把两管电流调到相等，基极电压不变，输出电压却按分压比放大了。
+这正是论文里的Fig. 3，输出可以高于带隙电压，也不用把几个基准串起来。</p>
+<p>这样一来，电路里并没有一个“先产生1.2 V，再拿输出去跟它比较”的节点。
+<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 既是带隙基准，又是误差放大器的输入级，整个环路的作用是让输出稳定在使两管电流相等的那个电压上。
+我把这种用法叫做带隙基准“反着用”。</p>
+<p><a href="#fig-lt1083">图1-10</a>是低压差稳压器LT1083的内部电路<sup id="fnref:lt1083"><a class="footnote-ref" href="#fn:lt1083">14</a></sup>，红框里就是Brokaw型的带隙基准：上面一个镜像电流源让两管电流相等，下面左边的三极管画了两个发射极，表示面积大。
+右边一大块在我看来都属于运放，它调整输出，使 <script type="math/tex">V_\mathrm{OUT}</script> 与 <script type="math/tex">V_\mathrm{ADJ}</script> 之差等于参考电压。
+AMS1117的框图与LT1083一模一样<sup id="fnref:ams1117"><a class="footnote-ref" href="#fn:ams1117">8</a></sup>，LM317的带隙基准也是Brokaw型的<sup id="fnref:lm317"><a class="footnote-ref" href="#fn:lm317">9</a></sup>。
+第4章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。</p>
+<figure id="fig-lt1083">
+<p><img alt="图1-10" src="../img/ch1/lt1083.jpg" /></p>
+<figcaption>
+<p>图1-10　LT1083的内部电路，红框是带隙基准，为笔者所加（Linear Technology LT1083/LT1084/LT1085手册Block Diagram）</p>
+</figcaption>
+</figure>
+<h2 id="15">1.5 一阶补偿之后</h2>
+<p>第1.3节和第1.4节调到最平的时候，输出也不是一条水平线，而是一条开口向下的抛物线。
+本节先说这条抛物线从哪里来，再看精密基准怎样把它也补偿掉。</p>
+<h3 id="_7">抛物线从哪里来</h3>
+<p>AN-42里给出了 <script type="math/tex">V_\mathrm{BE}</script> 随温度变化的完整表达式<sup id="fnref2:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>：</p>
+<p><span id="eq-vbe-exact"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{BE} = V_\mathrm{G0}\left(1-\frac{T}{T_0}\right) + V_\mathrm{BE0}\frac{T}{T_0}
++ n\frac{kT}{q}\ln\frac{T_0}{T} + \frac{kT}{q}\ln\frac{I_\mathrm{C}}{I_\mathrm{C0}}
+\tag{1-13}
+</script>
+</p>
+<p>其中 <script type="math/tex">V_\mathrm{BE0}</script> 是温度 <script type="math/tex">T_0</script>、电流 <script type="math/tex">I_\mathrm{C0}</script> 时的 <script type="math/tex">V_\mathrm{BE}</script>，<script type="math/tex">n</script> 是与三极管工艺有关的常数，Widlar给的值是双扩散NPN管约为1.5。
+前两项是一条直线，在 <script type="math/tex">T=0</script> 时等于 <script type="math/tex">V_\mathrm{G0}</script>，在 <script type="math/tex">T=T_0</script> 时等于 <script type="math/tex">V_\mathrm{BE0}</script>，这就是第1.2节<a href="#fig-pn-temp">图1-4</a>里外推到0 K交于一点的那些直线。
+<a href="#eq-tempco">式(1-7)</a>只保留了这两项。</p>
+<p>后两项是弯曲的来源。
+如果集电极电流按 <script type="math/tex">T^\alpha</script> 变化，即 <script type="math/tex">I_\mathrm{C}/I_\mathrm{C0}=(T/T_0)^\alpha</script>，最后一项就是 <script type="math/tex">-\alpha (kT/q)\ln(T_0/T)</script>，与第三项合并成</p>
+<p><span id="eq-curv-term"></span>
+<script type="math/tex; mode=display">
+(n-\alpha)\frac{kT}{q}\ln\frac{T_0}{T}
+\tag{1-14}
+</script>
+</p>
+<p>Widlar在式子下面就写道，后两项本来就很小，让 <script type="math/tex">I_\mathrm{C}</script> 与绝对温度成正比（<script type="math/tex">\alpha=1</script>）还能让它们更小。</p>
+<p>令 <script type="math/tex">T=T_0(1+x)</script>，把<a href="#eq-curv-term">式(1-14)</a>在 <script type="math/tex">T_0</script> 附近展开：</p>
+<p><span id="eq-curv-expand"></span>
+<script type="math/tex; mode=display">
+(n-\alpha)\frac{kT}{q}\ln\frac{T_0}{T}
+= -(n-\alpha)V_\mathrm{T0}(1+x)\ln(1+x)
+\approx -(n-\alpha)V_\mathrm{T0}\left(x + \frac{x^2}{2}\right)
+\tag{1-15}
+</script>
+</p>
+<p>一次项可以和其余的一次项一起被 <script type="math/tex">\Delta V_\mathrm{BE}</script> 补偿掉，剩下的 <script type="math/tex">-(n-\alpha)V_\mathrm{T0}\,x^2/2</script> 就是一条开口向下的抛物线，顶点在温度系数为零的地方。</p>
+<div class="admonition aside">
+<p>SPICE模型里与 <script type="math/tex">n</script> 对应的是温度指数XTI，默认值是3，比Widlar给的1.5大一倍。
+本章仿真里的弯曲因此可能比实际芯片大，好在不影响定性的结论。</p>
+</div>
+<p>拿第1.4节的Brokaw电路验证一下。
+两管电流 <script type="math/tex">\alpha=1.00</script>（仿真中0 °C时90.1 μA，100 °C时123.1 μA），<script type="math/tex">n-\alpha=3-1=2</script>。
+仿真的顶点在55 °C，即328 K，<script type="math/tex">V_\mathrm{T0}\approx 28.28</script> mV。
+到0 °C，<script type="math/tex">x=-0.168</script>，按<a href="#eq-curv-expand">式(1-15)</a>估算下降 <script type="math/tex">2\times 28.28\times 0.1676^2/2\approx 0.79</script> mV，仿真是0.83 mV；
+到100 °C，<script type="math/tex">x=0.137</script>，估算0.53 mV，仿真0.52 mV。</p>
+<p>Widlar电路的弯曲大得多，原因也在 <script type="math/tex">\alpha</script> 上。
+<script type="math/tex">I_0</script> 固定，<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 的电流随温度增加，<script type="math/tex">Q_3</script> 的电流就只能减少：<script type="math/tex">I_0</script> = 1.64 mA时，它从0 °C的594.3 μA降到100 °C的344.6 μA，<script type="math/tex">\alpha\approx -1.74</script>，<script type="math/tex">n-\alpha\approx 4.7</script>，是Brokaw电路的两倍多。
+不过这个电路的 <script type="math/tex">\Delta V_\mathrm{BE}</script> 也不是严格的PTAT电压，<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 的电流随温度增加得不一样快（<script type="math/tex">\alpha</script> 分别是0.68和0.90），所以<a href="#eq-curv-expand">式(1-15)</a>只能定性地说明问题，算不准3.89 mV。</p>
+<p>顺便可以解释第1.4节留下的问题。
+设输出为 <script type="math/tex">V_\mathrm{BE}+MV_\mathrm{T}</script>，由<a href="#eq-vbe-exact">式(1-13)</a>和<a href="#eq-curv-term">式(1-14)</a>，要在 <script type="math/tex">T_0</script> 处温度系数为零，须有</p>
+<p>
+<script type="math/tex; mode=display">
+-\frac{V_\mathrm{G0}}{T_0} + \frac{V_\mathrm{BE0}}{T_0} - (n-\alpha)\frac{k}{q} + M\frac{k}{q} = 0
+</script>
+</p>
+<p>即 <script type="math/tex">MV_\mathrm{T0}=V_\mathrm{G0}-V_\mathrm{BE0}+(n-\alpha)V_\mathrm{T0}</script>，于是输出</p>
+<p><span id="eq-vref-zero-tc"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{BE0} + MV_\mathrm{T0} = V_\mathrm{G0} + (n-\alpha)V_\mathrm{T0}
+\tag{1-16}
+</script>
+</p>
+<p>温度系数为零时，输出比 <script type="math/tex">V_\mathrm{G0}</script> 高 <script type="math/tex">(n-\alpha)V_\mathrm{T0}</script>。
+注意这里的 <script type="math/tex">T_0</script> 是温度系数为零的温度，也就是抛物线的顶点，不一定是室温。
+对Brokaw电路，SPICE的 <script type="math/tex">V_\mathrm{G0}</script> 是EG = 1.11 V，顶点在55 °C，<script type="math/tex">1.11+2\times 0.02828\approx 1.1666</script> V，仿真在顶点处的输出是1.1665 V。
+Widlar电路的顶点在53 °C，套这个公式得1.243 V，与仿真的1.383 V差得远，原因同上，再加上第1.3节说过的基极电流。</p>
+<h3 id="_8">高阶补偿</h3>
+<p>既然剩下的主要是二次项，就可以再加一个弯曲方向相反的电压把它抵消掉。
+二次项补偿掉以后，剩下的三次项是一条S形曲线；如有必要，还可以继续补偿。</p>
+<p>Analog Devices的AD581是一颗10 V的精密基准，七八十年代的产品。
+它的手册说输出随温度的变化“consistently follows the S-curve”，见<a href="#fig-ad581">图1-11</a><sup id="fnref:ad581"><a class="footnote-ref" href="#fn:ad581">10</a></sup>：从 <script type="math/tex">-55</script> °C到125 °C，输出在9.996 V到10.004 V之间，左端低、右端高，中间先升后降。
+在我看来这说明它的二次项已经补偿掉了，剩下的是三次项。</p>
+<figure id="fig-ad581">
+<p><img alt="图1-11" src="../img/ch1/ad581-fig5.jpg" /></p>
+<figcaption>
+<p>图1-11　AD581的输出电压随温度的变化，S形曲线（AD581手册Figure 5）</p>
+</figcaption>
+</figure>
+<p>TI的REF34是现在的精密基准，<a href="#fig-ref34">图1-12</a>的曲线在25 °C到75 °C之间几乎是平的，既不像抛物线，也不像S形，看起来二次、三次甚至更高次的项都补偿过了<sup id="fnref:ref34"><a class="footnote-ref" href="#fn:ref34">11</a></sup>。</p>
+<figure id="fig-ref34">
+<p><img alt="图1-12" src="../img/ch1/ref34-fig8-3.jpg" /></p>
+<figcaption>
+<p>图1-12　REF34的输出电压精度随温度的变化（TI REF34-Q1手册Figure 8-3）</p>
+</figcaption>
+</figure>
+<p>这样的补偿一般只有精密基准才值得做。
+三端稳压器对温度系数的要求没有那么高，后面几章分析的芯片都只做了一阶补偿<sup id="fnref:ams1117-temp"><a class="footnote-ref" href="#fn:ams1117-temp">12</a></sup>。
+具体怎样用电路实现二次补偿，Bob Pease的文章《The Design of Band-Gap Reference Circuits: Trials and Tribulations》里有两个附加电路，分别改善高温和低温时的弯曲（Figure 8a、8b）<sup id="fnref:pease"><a class="footnote-ref" href="#fn:pease">13</a></sup>，这里不展开了。</p>
+<h2 id="16-widlarlm109">1.6 历史插曲：Widlar与LM109</h2>
+<p>带隙基准是Widlar在National设计5 V稳压器LM109时发明的，一般说是1969年。
+他的论文《New developments in IC voltage regulators》1970年3月投稿，1971年2月发表在 <em>IEEE Journal of Solid-State Circuits</em> 上，内容与同年2月National的应用笔记AN-42基本相同<sup id="fnref3:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>。
+AN-42没有署名，不过它引用了Widlar自己的几篇论文，可以肯定是他写的。
+1971年的National线性电路手册已经收录了LM109<sup id="fnref:ns1971"><a class="footnote-ref" href="#fn:ns1971">15</a></sup>。</p>
+<div class="admonition aside">
+<p>Bob Pease在1990年的文章里说，第一颗带隙基准是Widlar在1971年推出的LM113，输出1.220 V<sup id="fnref2:pease"><a class="footnote-ref" href="#fn:pease">13</a></sup>。
+两种说法并不矛盾：LM109是把带隙基准做在稳压器里面，LM113是第一颗单独的带隙基准芯片。</p>
+</div>
+<div class="admonition aside">
+<p>带隙基准也有前史。
+据Camenzind的书<sup id="fnref2:camenzind"><a class="footnote-ref" href="#fn:camenzind">2</a></sup>，1964年2月，Fairchild的David Hilbiber在ISSCC上发表了《A New Semiconductor Voltage Standard》。
+他用两种正向压降差别很大的Fairchild分立三极管，各接成一串二极管，找到一个电流，使两串的电压之差在 <script type="math/tex">\pm 2.5</script> °C的范围内几乎不变，为1.2567 V。
+他想把这个电压和硅在0 K时的带隙电压联系起来，却发现它主要取决于两种管子的材料；他要的是长期稳定性，做到这一步就停了。
+六年以后Widlar补上了缺的那几块：两种管子扩散工艺的差别只是次要因素，用相同工艺做出来的两只管子反而更好。
+Widlar的论文把Hilbiber这篇文章列为参考文献。</p>
+</div>
+<p>为什么要发明一种新的基准？
+Widlar在论文里说，当时的稳压器普遍用温度补偿的齐纳管做基准，它有三个缺点：击穿电压在6 V以上，限制了稳压器的最低输入电压；要保证精度，工艺控制要很严；噪声也比较大。
+新的基准没有这些问题。
+它的电压可以低到硅的带隙电压1.205 V；<script type="math/tex">V_\mathrm{BE}</script> 是集成电路里最可预测的参数，<script type="math/tex">\Delta V_\mathrm{BE}</script> 只取决于两管的匹配，初始精度容易控制，很多场合不必逐个修调；它用的是和误差放大器一样的三极管和电阻，噪声和长期稳定性也与误差放大器相当。</p>
+<p>LM109的另一个特点是把调整管也做进了芯片，可以输出1 A以上的电流。
+Widlar早先反对这样做，理由之一是调整管发热会让芯片温度大幅变化，恶化调整率。
+到了LM109，他认为新技术基本解决了这些问题：给数字电路板供电的5 V稳压器对精度要求不高，用新基准，就算芯片温度变化150 °C，也比需要的稳定得多。
+而且调整管和控制电路在同一块芯片上，就能直接检测结温，做过热保护，他说单这一条就值得把调整管做进芯片。</p>
+<p><a href="#fig-widlar1971-fig3">图1-13</a>是论文里基准电压的温度特性：在 <script type="math/tex">-55</script> °C到125 °C之间，输出在1.2345 V到1.238 V之间变化，不到4 mV，最高点在65 °C附近，又是一条抛物线。
+这个电压比1.205 V高30多mV。
+Widlar在论文里说，要温度漂移最小，实际的输出要设得比理论值略高一些，以补偿推导中没有考虑的低阶项，这与第1.5节的<a href="#eq-vref-zero-tc">式(1-16)</a>是一回事。</p>
+<figure id="fig-widlar1971-fig3">
+<p><img alt="图1-13" src="../img/ch1/widlar1971-fig3.jpg" /></p>
+<figcaption>
+<p>图1-13　Widlar带隙基准的温度特性（Widlar 1971年论文Fig. 3）</p>
+</figcaption>
+</figure>
+<p>LM109本身没有分压电阻，5 V输出是怎么来的？
+<a href="#fig-an42-fig2">图1-14</a>是AN-42里LM109的简化电路。
+输出到地之间串着 <script type="math/tex">Q_3</script>、<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script> 三个二极管接法的三极管，再加上 <script type="math/tex">Q_8</script> 的发射结，一共4个 <script type="math/tex">V_\mathrm{BE}</script>，这是负温度系数的部分；
+<script type="math/tex">Q_6</script> 的电流密度比 <script type="math/tex">Q_7</script> 大得多，<script type="math/tex">R_4</script> 上是 <script type="math/tex">\Delta V_\mathrm{BE}</script>，<script type="math/tex">R_3</script> 上的电压与它成正比，这是正温度系数的部分。
+两部分加起来约为带隙电压的4倍，正好是5 V左右。
+第4章的μA7805也是4个 <script type="math/tex">V_\mathrm{BE}</script>，而National自己后来的LM340（LM7805）用的是3个 <script type="math/tex">V_\mathrm{BE}</script> 再加分压电阻，第5章再比较。</p>
+<figure id="fig-an42-fig2">
+<p><img alt="图1-14" src="../img/ch1/an42-fig2.jpg" /></p>
+<figcaption>
+<p>图1-14　LM109的简化电路，输出电压由4个 <script type="math/tex">V_\mathrm{BE}</script> 和 <script type="math/tex">R_3</script> 上的电压组成（AN-42 Figure 2）</p>
+</figcaption>
+</figure>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:gray">
+<p>Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer, <em>Analysis and Design of Analog Integrated Circuits</em>, 第5版, 第4章“Current Mirrors, Active Loads, and References”。&#160;<a class="footnote-backref" href="#fnref:gray" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:camenzind">
+<p>Hans Camenzind, <em>Designing Analog Chips</em>, 2005年2月版, 第7章“Bandgap References”, Fig. 7-2。作者生前把这本书放在网上供免费下载：<a href="https://www.designinganalogchips.com/">https://www.designinganalogchips.com/</a>&#160;<a class="footnote-backref" href="#fnref:camenzind" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:camenzind" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:is-default">
+<p>SPICE里NPN管 <script type="math/tex">I_\mathrm{S}</script> 的默认值是 <script type="math/tex">10^{-16}</script> A，即0.1 fA，比这里设的小一个数量级。&#160;<a class="footnote-backref" href="#fnref:is-default" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:widlar67">
+<p>Robert J. Widlar, “An exact expression for the thermal variation of the emitter base voltage of bi-polar transistors,” <em>Proceedings of the IEEE</em>, vol. 55, no. 1, pp. 96-97, 1967. <a href="https://ieeexplore.ieee.org/document/1447326">https://ieeexplore.ieee.org/document/1447326</a>&#160;<a class="footnote-backref" href="#fnref:widlar67" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:widlar65">
+<p>Robert J. Widlar, “Some circuit design techniques for linear integrated circuits,” <em>IEEE Transactions on Circuit Theory</em>, 1965. <a href="https://ieeexplore.ieee.org/abstract/document/1082512">https://ieeexplore.ieee.org/abstract/document/1082512</a>&#160;<a class="footnote-backref" href="#fnref:widlar65" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:an42">
+<p>National Semiconductor AN-42, “IC Provides On-Card Regulation for Logic Circuits,” 1971年2月，收入1972年的《Linear Applications Handbook》。同一个电路也是Widlar同年发表在 <em>IEEE Journal of Solid-State Circuits</em>（vol. SC-6, no. 1, pp. 2-7）上的论文“New developments in IC voltage regulators”的Fig. 2。AN-42现在可以从TI下载：<a href="http://www.ti.com/lit/an/snva512b/snva512b.pdf">http://www.ti.com/lit/an/snva512b/snva512b.pdf</a>；论文见<a href="https://ieeexplore.ieee.org/document/1050151">https://ieeexplore.ieee.org/document/1050151</a>。&#160;<a class="footnote-backref" href="#fnref:an42" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:an42" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:an42" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:brokaw74">
+<p>A. Paul Brokaw, “A simple three-terminal IC bandgap reference,” <em>IEEE Journal of Solid-State Circuits</em>, vol. SC-9, no. 6, pp. 388-393, 1974年12月。<a href="https://ieeexplore.ieee.org/document/1050532">https://ieeexplore.ieee.org/document/1050532</a>&#160;<a class="footnote-backref" href="#fnref:brokaw74" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ams1117">
+<p>手册上的电路不一定是芯片的实际电路，AMS1117是否照抄了LT1083也无从确认，但原理上是说得通的。&#160;<a class="footnote-backref" href="#fnref:ams1117" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lm317">
+<p>现在的LM317手册只有框图，早期的National手册才有详细电路。俄亥俄州立大学（<a href="https://www.osu.edu/">https://www.osu.edu/</a>）ECE 327实验课的讲义“Bandgap Voltage Reference Example: LM317”把其中的带隙基准部分标了出来，任课教师见<a href="https://pavliclab.org/about-the-pi/">https://pavliclab.org/about-the-pi/</a>。&#160;<a class="footnote-backref" href="#fnref:lm317" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ad581">
+<p>Analog Devices, AD581手册（Rev. C）, Figure 5 “Typical Temperature Characteristic”。<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ad581.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ad581.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ad581" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ref34">
+<p>Texas Instruments, REF34-Q1手册（SBAS901C）, Figure 8-3。纵轴是输出电压的相对误差（%），横轴从 <script type="math/tex">-50</script> °C到125 °C。<a href="https://www.ti.com/lit/ds/symlink/ref34-q1.pdf">https://www.ti.com/lit/ds/symlink/ref34-q1.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ref34" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ams1117-temp">
+<p>AMS1117是个例外。AMS公司的手册上，它的温度特性曲线既不是抛物线也不是S形，像是经过了相当复杂的补偿；可AMS1117并不是精密器件，我不太理解何必下这么大的力气。友台半导体（UMW）的AMS1117手册上的曲线是一条S形曲线，看起来更真实一些。AMS1117手册：<a href="http://www.advanced-monolithic.com/pdf/ds1117.pdf">http://www.advanced-monolithic.com/pdf/ds1117.pdf</a>（Temperature Stability一图）；UMW AMS1117手册：<a href="https://www.umw-ic.com/en/product?search_key=ams1117">https://www.umw-ic.com/en/product?search_key=ams1117</a>（Figure 1）。&#160;<a class="footnote-backref" href="#fnref:ams1117-temp" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pease">
+<p>Robert A. Pease, “The Design of Band-Gap Reference Circuits: Trials and Tribulations,” 原载 <em>Proceedings of the 1990 IEEE Bipolar Circuits and Technology Meeting</em>。<a href="https://ieeexplore.ieee.org/document/171166">https://ieeexplore.ieee.org/document/171166</a>。Bob Pease是LM337的设计者。&#160;<a class="footnote-backref" href="#fnref:pease" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:pease" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lt1083">
+<p>Linear Technology（现属Analog Devices）, LT1083/LT1084/LT1085手册, Block Diagram。<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf</a>&#160;<a class="footnote-backref" href="#fnref:lt1083" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ns1971">
+<p>National Semiconductor, <em>Linear Integrated Circuits</em>, 1971。<a href="https://bitsavers.org/components/national/_dataBooks/1971_National_Linear_Integrated_Circuits.pdf">https://bitsavers.org/components/national/_dataBooks/1971_National_Linear_Integrated_Circuits.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ns1971" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_HTML"></script>
+
+        <div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
