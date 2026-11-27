@@ -570,4 +570,4 @@ $Q_6$ 的电流密度比 $Q_7$ 大得多，$R_4$ 上是 $\Delta V_\mathrm{BE}$�
 
 [^lt1083]: Linear Technology（现属Analog Devices）, LT1083/LT1084/LT1085手册, Block Diagram。<https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf>
 
-[^ns1971]: National Semiconductor, *Linear Integrated Circuits*, 1971。<https://bitsavers.org/components/national/_dataBooks/1971_National_Linear_Integrated_Circuits.pdf>
+[^ns1971]: LM109/LM209与LM309的手册，摘自National Semiconductor 1971年的《Linear Integrated Circuits》。<https://nuedc.org/img/lm109-1971.pdf>
