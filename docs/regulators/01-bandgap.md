@@ -24,7 +24,7 @@ V_\mathrm{OUT} = V_\mathrm{BE(on)} + M V_\mathrm{T}, \qquad M \approx \frac{2\ \
 $$
 
 <figure id="fig-gray-meyer" markdown="1">
-![图1-1](img/ch1/gray-meyer-fig4-44.jpg)
+![图1-1](img/ch1/gray-meyer-fig4-44.png){: style="width: 832px"}
 <figcaption markdown="1">图1-1　带隙基准的思路：$V_\mathrm{BE}$ 与 $M$ 倍的 $V_\mathrm{T}$ 相加（Gray、Hurst、Lewis、Meyer《Analysis and Design of Analog Integrated Circuits》第316页Figure 4.44）</figcaption>
 </figure>
 
@@ -42,7 +42,7 @@ $$
 $n$ 取大了，黑线向右上倾斜，温度系数为正；取小了则为负。
 
 <figure id="fig-camenzind" markdown="1">
-![图1-2](img/ch1/camenzind-fig7-2.jpg)
+![图1-2](img/ch1/camenzind-fig7-2.png){: style="width: 471px"}
 <figcaption markdown="1">图1-2　带隙基准的原理：$V_\mathrm{BE}$ 加上 $n\Delta V_\mathrm{BE}$（Camenzind《Designing Analog Chips》Fig. 7-2）</figcaption>
 </figure>
 
@@ -142,7 +142,7 @@ $$
 
 [图1-3](#fig-ptat)是产生PTAT电压的两种接法：左边两管面积相同，靠电流比；右边可以电流相同，靠面积比，也可以两者并用。
 集成电路里设定电流比要靠电阻比或电流镜，面积比则是在版图上画出来的，不需要额外的电流。
-后面要分析的芯片里，TL431的两个三极管面积之比是1:3（第6章），LM2940也是1:3（第3章）。
+后面要分析的芯片里，TL431的两个三极管面积之比是1:3（第5章），LM2940也是1:3（[第2章](02-ua78l05.md)）。
 
 <figure id="fig-ptat" markdown="1">
 ![图1-3](img/ch1/ptat.svg){: style="width: 479px"}
@@ -252,7 +252,7 @@ $I_2=\Delta V_\mathrm{BE}/R_\mathrm{E}$ 与绝对温度成正比，涨得快；$
 两管电流相差10倍有点浪费，总电流789 μA，九成多花在 $Q_1$ 上。
 第1.2节说过，面积比和电流比的作用相同。
 把 $Q_2$ 的面积做成3倍，$R_1$ 改为3 kΩ，电流比只需4左右：仿真得 $I_1$ = 250.7 μA，$I_2$ = 63.4 μA，$\Delta V_\mathrm{BE}$ = 63.99 mV，与原来几乎一样，温度系数1.846 mV/°C，总电流却降到314 μA，只有原来的四成。
-后面分析的TL431就是靠面积比来产生 $\Delta V_\mathrm{BE}$ 的（第6章）。
+后面分析的TL431就是靠面积比来产生 $\Delta V_\mathrm{BE}$ 的（第5章）。
 
 ### Widlar带隙基准
 
@@ -383,10 +383,10 @@ $Q_1$、$Q_2$ 既是带隙基准，又是误差放大器的输入级，整个环
 [图1-10](#fig-lt1083)是低压差稳压器LT1083的内部电路[^lt1083]，红框里就是Brokaw型的带隙基准：上面一个镜像电流源让两管电流相等，下面左边的三极管画了两个发射极，表示面积大。
 右边一大块在我看来都属于运放，它调整输出，使 $V_\mathrm{OUT}$ 与 $V_\mathrm{ADJ}$ 之差等于参考电压。
 AMS1117的框图与LT1083一模一样[^ams1117]，LM317的带隙基准也是Brokaw型的[^lm317]。
-第4章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。
+第3章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。
 
 <figure id="fig-lt1083" markdown="1">
-![图1-10](img/ch1/lt1083.jpg)
+![图1-10](img/ch1/lt1083.png){: style="width: 1050px"}
 <figcaption markdown="1">图1-10　LT1083的内部电路，红框是带隙基准，为笔者所加（Linear Technology LT1083/LT1084/LT1085手册Block Diagram）</figcaption>
 </figure>
 
@@ -477,14 +477,14 @@ Analog Devices的AD581是一颗10 V的精密基准，七八十年代的产品�
 在我看来这说明它的二次项已经补偿掉了，剩下的是三次项。
 
 <figure id="fig-ad581" markdown="1">
-![图1-11](img/ch1/ad581-fig5.jpg)
+![图1-11](img/ch1/ad581-fig5.png){: style="width: 504px"}
 <figcaption markdown="1">图1-11　AD581的输出电压随温度的变化，S形曲线（AD581手册Figure 5）</figcaption>
 </figure>
 
 TI的REF34是现在的精密基准，[图1-12](#fig-ref34)的曲线在25 °C到75 °C之间几乎是平的，既不像抛物线，也不像S形，看起来二次、三次甚至更高次的项都补偿过了[^ref34]。
 
 <figure id="fig-ref34" markdown="1">
-![图1-12](img/ch1/ref34-fig8-3.jpg)
+![图1-12](img/ch1/ref34-fig8-3.png){: style="width: 531px"}
 <figcaption markdown="1">图1-12　REF34的输出电压精度随温度的变化（TI REF34-Q1手册Figure 8-3）</figcaption>
 </figure>
 
@@ -526,7 +526,7 @@ Widlar早先反对这样做，理由之一是调整管发热会让芯片温度�
 Widlar在论文里说，要温度漂移最小，实际的输出要设得比理论值略高一些，以补偿推导中没有考虑的低阶项，这与第1.5节的[式(1-16)](#eq-vref-zero-tc)是一回事。
 
 <figure id="fig-widlar1971-fig3" markdown="1">
-![图1-13](img/ch1/widlar1971-fig3.jpg)
+![图1-13](img/ch1/widlar1971-fig3.png){: style="width: 458px"}
 <figcaption markdown="1">图1-13　Widlar带隙基准的温度特性（Widlar 1971年论文Fig. 3）</figcaption>
 </figure>
 
@@ -535,10 +535,10 @@ LM109本身没有分压电阻，5 V输出是怎么来的？
 输出到地之间串着 $Q_3$、$Q_4$、$Q_5$ 三个二极管接法的三极管，再加上 $Q_8$ 的发射结，一共4个 $V_\mathrm{BE}$，这是负温度系数的部分；
 $Q_6$ 的电流密度比 $Q_7$ 大得多，$R_4$ 上是 $\Delta V_\mathrm{BE}$，$R_3$ 上的电压与它成正比，这是正温度系数的部分。
 两部分加起来约为带隙电压的4倍，正好是5 V左右。
-第4章的μA7805也是4个 $V_\mathrm{BE}$，而National自己后来的LM340（LM7805）用的是3个 $V_\mathrm{BE}$ 再加分压电阻，第5章再比较。
+第3章的μA7805也是4个 $V_\mathrm{BE}$，而National自己后来的LM340（LM7805）用的是3个 $V_\mathrm{BE}$ 再加分压电阻，第4章再比较。
 
 <figure id="fig-an42-fig2" markdown="1">
-![图1-14](img/ch1/an42-fig2.jpg)
+![图1-14](img/ch1/an42-fig2.png){: style="width: 424px"}
 <figcaption markdown="1">图1-14　LM109的简化电路，输出电压由4个 $V_\mathrm{BE}$ 和 $R_3$ 上的电压组成（AN-42 Figure 2）</figcaption>
 </figure>
 

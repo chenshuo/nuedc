@@ -1,5 +1,6 @@
 *.swp
 .ipynb_checkpoints/
+.cache/
 __pycache__/
 site/
 
