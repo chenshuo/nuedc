@@ -8,7 +8,7 @@
         <meta name="author" content="陈硕">
         <link rel="canonical" href="https://nuedc.org/regulators/01-bandgap/">
         <link rel="shortcut icon" href="../../img/favicon.ico">
-        <title>1 原理：带隙基准 - 全国大学生电子设计竞赛</title>
+        <title>第1章：带隙基准原理 - 全国大学生电子设计竞赛</title>
         <link href="../../css/bootstrap.min.css" rel="stylesheet">
         <link href="../../css/fontawesome.min.css" rel="stylesheet">
         <link href="../../css/brands.min.css" rel="stylesheet">
@@ -93,11 +93,15 @@
                                 <ul class="dropdown-menu">
                                     
 <li>
-    <a href="./" class="dropdown-item active" aria-current="page">1 原理：带隙基准</a>
+    <a href="./" class="dropdown-item active" aria-current="page">第1章：带隙基准原理</a>
 </li>
                                     
 <li>
-    <a href="../02-ua78l05/" class="dropdown-item">2 μA78L05</a>
+    <a href="../02-ua78l05/" class="dropdown-item">第2章：μA78L05</a>
+</li>
+                                    
+<li>
+    <a href="../03-ua7805/" class="dropdown-item">第3章：μA7805</a>
 </li>
                                 </ul>
                             </li>
@@ -138,7 +142,7 @@
     <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
         <ul class="nav flex-column">
             
-            <li class="nav-item" data-bs-level="1"><a href="#1" class="nav-link">1 原理：带隙基准</a>
+            <li class="nav-item" data-bs-level="1"><a href="#1" class="nav-link">第1章 带隙基准原理</a>
               <ul class="nav flex-column">
             <li class="nav-item" data-bs-level="2"><a href="#11" class="nav-link">1.1 基本思路</a>
               <ul class="nav flex-column">
@@ -171,7 +175,7 @@
 </div></div>
                     <div class="col-md-9" role="main">
 
-<h1 id="1">1 原理：带隙基准</h1>
+<h1 id="1">第1章 带隙基准原理</h1>
 <p>本章对应视频：<a href="https://www.bilibili.com/video/BV19F4m1c72Y">集成稳压电路（二）：带隙电压基准</a></p>
 <p>三端稳压器和TL431的输出电压都要跟一个内部的参考电压比较，参考电压随温度漂移多少，输出电压就跟着漂移多少。
 这个参考电压由带隙基准（bandgap reference，也称能隙基准）产生，后面几章分析的几颗芯片都是如此。
@@ -334,7 +338,7 @@ V_\mathrm{BE} = V_\mathrm{T} \ln\frac{I_\mathrm{E}}{I_\mathrm{S}}
 </figure>
 <h3 id="pn">PN结的温度系数</h3>
 <p>
-<script type="math/tex">V_\mathrm{BE}</script> 随温度变化的精确表达式由Widlar在1967年发表<sup id="fnref:widlar67"><a class="footnote-ref" href="#fn:widlar67">4</a></sup>，其主要部分是</p>
+<script type="math/tex">V_\mathrm{BE}</script> 随温度变化的精确表达式由Widlar在1967年发表<sup id="fnref:widlar67"><a class="footnote-ref" href="#fn:widlar67">5</a></sup>，其主要部分是</p>
 <p><span id="eq-tempco"></span>
 <script type="math/tex; mode=display">
 \frac{\mathrm{d}V_\mathrm{BE}}{\mathrm{d}T} \approx \frac{V_\mathrm{BE} - V_\mathrm{G0}}{T}
@@ -358,7 +362,9 @@ V_\mathrm{BE} = V_\mathrm{T} \ln\frac{I_\mathrm{E}}{I_\mathrm{S}}
 </figure>
 <p>交点不是1.205 V，是SPICE模型的缘故。
 SPICE二极管模型默认的禁带宽度参数EG是1.11 eV，温度指数XTI是3，按模型公式，直线外推的交点大约是 <script type="math/tex">1.11+3V_\mathrm{T}\approx 1.188</script> V，再加上一点弯曲的影响，就是1.193 V。
-1.205 V是教科书上的值。
+1.205 V是教科书上的值，它也不是一个物理常数。
+硅的带隙电压随温度的变化并不是直线，外推到0 K的值取决于在哪个温度作切线：Tsividis算出在0 °C作切线是1.2013 V，1.205 V大概是从高温段外推的<sup id="fnref:tsividis"><a class="footnote-ref" href="#fn:tsividis">4</a></sup>。
+实际三极管的基区重掺杂，有效的带隙还会窄一些，SPICE模型里的EG、XTI一般是按实测的 <script type="math/tex">V_\mathrm{BE}</script> 随温度的变化拟合出来的。
 对本文的分析来说，二者的差别无关紧要，重要的是不同电流的直线交于同一点。</p>
 <h3 id="_2">电流密度</h3>
 <p>除了调电流，还可以调面积。
@@ -405,7 +411,7 @@ SPICE二极管模型默认的禁带宽度参数EG是1.11 eV，温度指数XTI是
 <h2 id="13-widlar">1.3 Widlar带隙基准</h2>
 <p>第1.2节的结论是：<script type="math/tex">\Delta V_\mathrm{BE}</script> 有正温度系数，但还要放大10倍左右。
 放大一个电压，最简单的办法是让它的电流流过一个大电阻。
-Widlar在1965年发表的微电流源<sup id="fnref:widlar65"><a class="footnote-ref" href="#fn:widlar65">5</a></sup>正好提供了这样一个电流，四年后他把它发展成了带隙基准。</p>
+Widlar在1965年发表的微电流源<sup id="fnref:widlar65"><a class="footnote-ref" href="#fn:widlar65">6</a></sup>正好提供了这样一个电流，四年后他把它发展成了带隙基准。</p>
 <h3 id="_3">微电流源</h3>
 <p><a href="#fig-widlar-source">图1-5</a>(a)是Widlar微电流源，它比普通的镜像电流源只多一个发射极电阻 <script type="math/tex">R_\mathrm{E}</script>。
 <script type="math/tex">Q_1</script> 和 <script type="math/tex">Q_2</script> 的基极接在一起，两管 <script type="math/tex">V_\mathrm{BE}</script> 之差全部落在 <script type="math/tex">R_\mathrm{E}</script> 上：</p>
@@ -455,7 +461,7 @@ V_{R_\mathrm{C}} = \frac{R_\mathrm{C}}{R_\mathrm{E}}\,\Delta V_\mathrm{BE}
 后面分析的TL431就是靠面积比来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的（第5章）。</p>
 <h3 id="widlar">Widlar带隙基准</h3>
 <p>在<a href="#fig-widlar-source">图1-5</a>(b)的基础上再加一个三极管 <script type="math/tex">Q_3</script>，用它的 <script type="math/tex">V_\mathrm{BE}</script> 把 <script type="math/tex">Q_2</script> 的集电极电压固定下来，就得到了<a href="#fig-widlar-bandgap">图1-6</a>的带隙基准。
-这正是Widlar在National的应用笔记AN-42里的Figure 1<sup id="fnref:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>，阻值也照抄：<script type="math/tex">R_1=R_\mathrm{E}=600</script> Ω，<script type="math/tex">R_\mathrm{C}=6</script> kΩ。
+这正是Widlar在National的应用笔记AN-42里的Figure 1<sup id="fnref:an42"><a class="footnote-ref" href="#fn:an42">7</a></sup>，阻值也照抄：<script type="math/tex">R_1=R_\mathrm{E}=600</script> Ω，<script type="math/tex">R_\mathrm{C}=6</script> kΩ。
 电路由电流源 <script type="math/tex">I_0</script> 供电，输出电压 <script type="math/tex">V_\mathrm{REF}</script> 就是 <script type="math/tex">I_0</script> 两端的电压。</p>
 <figure id="fig-widlar-bandgap">
 <p><img alt="图1-6" src="../img/ch1/widlar-bandgap.svg" style="width: 370px" /></p>
@@ -524,7 +530,7 @@ AN-42的阻值600 Ω和6 kΩ正好是1:10。</p>
 <p>还要注意，温度系数最好的时候，输出电压是1.382 V，不是一个整数。
 要温度系数好，就不能同时要求参考电压是个好看的数，除非再调别的参数。</p>
 <h2 id="14-brokaw">1.4 Brokaw带隙基准</h2>
-<p>1974年，Analog Devices的Paul Brokaw发表了另一种带隙基准<sup id="fnref:brokaw74"><a class="footnote-ref" href="#fn:brokaw74">7</a></sup>，后来用得很广。
+<p>1974年，Analog Devices的Paul Brokaw发表了另一种带隙基准<sup id="fnref:brokaw74"><a class="footnote-ref" href="#fn:brokaw74">8</a></sup>，后来用得很广。
 他在论文里先指出了Widlar那种电路的两个问题。
 一是输出端的 <script type="math/tex">Q_3</script> 要流过一个随温度变化的大电流，输出电压不方便做得比带隙电压高，要更高的电压只能把几个这样的电路串起来。
 二是基极电流流过电阻会引入误差，而且这个误差随工艺和温度变化，<script type="math/tex">Q_2</script> 的电流比 <script type="math/tex">Q_1</script> 小得越多，问题越严重。
@@ -564,11 +570,11 @@ V_\mathrm{OUT} = V_\mathrm{BE1} + 2\frac{R_1}{R_2}\Delta V_\mathrm{BE} = V_\math
 这正是论文里的Fig. 3，输出可以高于带隙电压，也不用把几个基准串起来。</p>
 <p>这样一来，电路里并没有一个“先产生1.2 V，再拿输出去跟它比较”的节点。
 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 既是带隙基准，又是误差放大器的输入级，整个环路的作用是让输出稳定在使两管电流相等的那个电压上。
-我把这种用法叫做带隙基准“反着用”。</p>
-<p><a href="#fig-lt1083">图1-10</a>是低压差稳压器LT1083的内部电路<sup id="fnref:lt1083"><a class="footnote-ref" href="#fn:lt1083">14</a></sup>，红框里就是Brokaw型的带隙基准：上面一个镜像电流源让两管电流相等，下面左边的三极管画了两个发射极，表示面积大。
+Ken Shirriff分析7805的芯片时，把这种用法叫做带隙基准“backwards”<sup id="fnref:shirriff"><a class="footnote-ref" href="#fn:shirriff">15</a></sup>，我译作“反着用”。</p>
+<p><a href="#fig-lt1083">图1-10</a>是低压差稳压器LT1083的内部电路<sup id="fnref:lt1083"><a class="footnote-ref" href="#fn:lt1083">16</a></sup>，红框里就是Brokaw型的带隙基准：上面一个镜像电流源让两管电流相等，下面左边的三极管画了两个发射极，表示面积大。
 右边一大块在我看来都属于运放，它调整输出，使 <script type="math/tex">V_\mathrm{OUT}</script> 与 <script type="math/tex">V_\mathrm{ADJ}</script> 之差等于参考电压。
-AMS1117的框图与LT1083一模一样<sup id="fnref:ams1117"><a class="footnote-ref" href="#fn:ams1117">8</a></sup>，LM317的带隙基准也是Brokaw型的<sup id="fnref:lm317"><a class="footnote-ref" href="#fn:lm317">9</a></sup>。
-第3章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。</p>
+AMS1117的框图与LT1083一模一样<sup id="fnref:ams1117"><a class="footnote-ref" href="#fn:ams1117">9</a></sup>，LM317的带隙基准也是Brokaw型的<sup id="fnref:lm317"><a class="footnote-ref" href="#fn:lm317">10</a></sup>。
+<a href="../03-ua7805/">第3章</a>的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。</p>
 <figure id="fig-lt1083">
 <p><img alt="图1-10" src="../img/ch1/lt1083.png" style="width: 1050px" /></p>
 <figcaption>
@@ -577,9 +583,10 @@ AMS1117的框图与LT1083一模一样<sup id="fnref:ams1117"><a class="footnote-
 </figure>
 <h2 id="15">1.5 一阶补偿之后</h2>
 <p>第1.3节和第1.4节调到最平的时候，输出也不是一条水平线，而是一条开口向下的抛物线。
-本节先说这条抛物线从哪里来，再看精密基准怎样把它也补偿掉。</p>
+本节先说这条抛物线从哪里来，再看精密基准怎样把它也补偿掉。
+本节的推导比较繁琐，跳过它不影响阅读后面各章，只要记住上面这个结论就行。</p>
 <h3 id="_7">抛物线从哪里来</h3>
-<p>AN-42里给出了 <script type="math/tex">V_\mathrm{BE}</script> 随温度变化的完整表达式<sup id="fnref2:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>：</p>
+<p>AN-42里给出了 <script type="math/tex">V_\mathrm{BE}</script> 随温度变化的完整表达式<sup id="fnref2:an42"><a class="footnote-ref" href="#fn:an42">7</a></sup>：</p>
 <p><span id="eq-vbe-exact"></span>
 <script type="math/tex; mode=display">
 V_\mathrm{BE} = V_\mathrm{G0}\left(1-\frac{T}{T_0}\right) + V_\mathrm{BE0}\frac{T}{T_0}
@@ -643,7 +650,7 @@ Widlar电路的顶点在53 °C，套这个公式得1.243 V，与仿真的1.3
 <p>既然剩下的主要是二次项，就可以再加一个弯曲方向相反的电压把它抵消掉。
 二次项补偿掉以后，剩下的三次项是一条S形曲线；如有必要，还可以继续补偿。</p>
 <p>Analog Devices的AD581是一颗10 V的精密基准，七八十年代的产品。
-它的手册说输出随温度的变化“consistently follows the S-curve”，见<a href="#fig-ad581">图1-11</a><sup id="fnref:ad581"><a class="footnote-ref" href="#fn:ad581">10</a></sup>：从 <script type="math/tex">-55</script> °C到125 °C，输出在9.996 V到10.004 V之间，左端低、右端高，中间先升后降。
+它的手册说输出随温度的变化“consistently follows the S-curve”，见<a href="#fig-ad581">图1-11</a><sup id="fnref:ad581"><a class="footnote-ref" href="#fn:ad581">11</a></sup>：从 <script type="math/tex">-55</script> °C到125 °C，输出在9.996 V到10.004 V之间，左端低、右端高，中间先升后降。
 在我看来这说明它的二次项已经补偿掉了，剩下的是三次项。</p>
 <figure id="fig-ad581">
 <p><img alt="图1-11" src="../img/ch1/ad581-fig5.png" style="width: 504px" /></p>
@@ -651,7 +658,7 @@ Widlar电路的顶点在53 °C，套这个公式得1.243 V，与仿真的1.3
 <p>图1-11　AD581的输出电压随温度的变化，S形曲线（AD581手册Figure 5）</p>
 </figcaption>
 </figure>
-<p>TI的REF34是现在的精密基准，<a href="#fig-ref34">图1-12</a>的曲线在25 °C到75 °C之间几乎是平的，既不像抛物线，也不像S形，看起来二次、三次甚至更高次的项都补偿过了<sup id="fnref:ref34"><a class="footnote-ref" href="#fn:ref34">11</a></sup>。</p>
+<p>TI的REF34是现在的精密基准，<a href="#fig-ref34">图1-12</a>的曲线在25 °C到75 °C之间几乎是平的，既不像抛物线，也不像S形，看起来二次、三次甚至更高次的项都补偿过了<sup id="fnref:ref34"><a class="footnote-ref" href="#fn:ref34">12</a></sup>。</p>
 <figure id="fig-ref34">
 <p><img alt="图1-12" src="../img/ch1/ref34-fig8-3.png" style="width: 531px" /></p>
 <figcaption>
@@ -659,15 +666,15 @@ Widlar电路的顶点在53 °C，套这个公式得1.243 V，与仿真的1.3
 </figcaption>
 </figure>
 <p>这样的补偿一般只有精密基准才值得做。
-三端稳压器对温度系数的要求没有那么高，后面几章分析的芯片都只做了一阶补偿<sup id="fnref:ams1117-temp"><a class="footnote-ref" href="#fn:ams1117-temp">12</a></sup>。
-具体怎样用电路实现二次补偿，Bob Pease的文章《The Design of Band-Gap Reference Circuits: Trials and Tribulations》里有两个附加电路，分别改善高温和低温时的弯曲（Figure 8a、8b）<sup id="fnref:pease"><a class="footnote-ref" href="#fn:pease">13</a></sup>，这里不展开了。</p>
+三端稳压器对温度系数的要求没有那么高，后面几章分析的芯片都只做了一阶补偿<sup id="fnref:ams1117-temp"><a class="footnote-ref" href="#fn:ams1117-temp">13</a></sup>。
+具体怎样用电路实现二次补偿，Bob Pease的文章《The Design of Band-Gap Reference Circuits: Trials and Tribulations》里有两个附加电路，分别改善高温和低温时的弯曲（Figure 8a、8b）<sup id="fnref:pease"><a class="footnote-ref" href="#fn:pease">14</a></sup>，这里不展开了。</p>
 <h2 id="16-widlarlm109">1.6 历史插曲：Widlar与LM109</h2>
 <p>带隙基准是Widlar在National设计5 V稳压器LM109时发明的，一般说是1969年。
-他的论文《New developments in IC voltage regulators》1970年3月投稿，1971年2月发表在 <em>IEEE Journal of Solid-State Circuits</em> 上，内容与同年2月National的应用笔记AN-42基本相同<sup id="fnref3:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>。
+他的论文《New developments in IC voltage regulators》1970年3月投稿，1971年2月发表在 <em>IEEE Journal of Solid-State Circuits</em> 上，内容与同年2月National的应用笔记AN-42基本相同<sup id="fnref3:an42"><a class="footnote-ref" href="#fn:an42">7</a></sup>。
 AN-42没有署名，不过它引用了Widlar自己的几篇论文，可以肯定是他写的。
-1971年的National线性电路手册已经收录了LM109<sup id="fnref:ns1971"><a class="footnote-ref" href="#fn:ns1971">15</a></sup>。</p>
+1971年的National线性电路手册已经收录了LM109<sup id="fnref:ns1971"><a class="footnote-ref" href="#fn:ns1971">17</a></sup>。</p>
 <div class="admonition aside">
-<p>Bob Pease在1990年的文章里说，第一颗带隙基准是Widlar在1971年推出的LM113，输出1.220 V<sup id="fnref2:pease"><a class="footnote-ref" href="#fn:pease">13</a></sup>。
+<p>Bob Pease在1990年的文章里说，第一颗带隙基准是Widlar在1971年推出的LM113，输出1.220 V<sup id="fnref2:pease"><a class="footnote-ref" href="#fn:pease">14</a></sup>。
 两种说法并不矛盾：LM109是把带隙基准做在稳压器里面，LM113是第一颗单独的带隙基准芯片。</p>
 </div>
 <div class="admonition aside">
@@ -700,7 +707,7 @@ Widlar在论文里说，要温度漂移最小，实际的输出要设得比理�
 输出到地之间串着 <script type="math/tex">Q_3</script>、<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script> 三个二极管接法的三极管，再加上 <script type="math/tex">Q_8</script> 的发射结，一共4个 <script type="math/tex">V_\mathrm{BE}</script>，这是负温度系数的部分；
 <script type="math/tex">Q_6</script> 的电流密度比 <script type="math/tex">Q_7</script> 大得多，<script type="math/tex">R_4</script> 上是 <script type="math/tex">\Delta V_\mathrm{BE}</script>，<script type="math/tex">R_3</script> 上的电压与它成正比，这是正温度系数的部分。
 两部分加起来约为带隙电压的4倍，正好是5 V左右。
-第3章的μA7805也是4个 <script type="math/tex">V_\mathrm{BE}</script>，而National自己后来的LM340（LM7805）用的是3个 <script type="math/tex">V_\mathrm{BE}</script> 再加分压电阻，第4章再比较。</p>
+<a href="../03-ua7805/">第3章</a>的μA7805也是4个 <script type="math/tex">V_\mathrm{BE}</script>，而National自己后来的LM340（LM7805）用的是3个 <script type="math/tex">V_\mathrm{BE}</script> 再加分压电阻，第4章再比较。</p>
 <figure id="fig-an42-fig2">
 <p><img alt="图1-14" src="../img/ch1/an42-fig2.png" style="width: 424px" /></p>
 <figcaption>
@@ -719,41 +726,47 @@ Widlar在论文里说，要温度漂移最小，实际的输出要设得比理�
 <li id="fn:is-default">
 <p>SPICE里NPN管 <script type="math/tex">I_\mathrm{S}</script> 的默认值是 <script type="math/tex">10^{-16}</script> A，即0.1 fA，比这里设的小一个数量级。&#160;<a class="footnote-backref" href="#fnref:is-default" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
+<li id="fn:tsividis">
+<p>Yannis P. Tsividis, “Accurate analysis of temperature effects in <script type="math/tex">I_\mathrm{C}</script>-<script type="math/tex">V_\mathrm{BE}</script> characteristics with application to bandgap reference sources,” <em>IEEE Journal of Solid-State Circuits</em>, vol. SC-15, no. 6, pp. 1076-1084, 1980. 原文：“The value of <script type="math/tex">V_\mathrm{G0r}</script> is not unique, but instead depends on the temperature <script type="math/tex">T_r</script> at which the straight line is tangent to the exact curve”。<a href="https://doi.org/10.1109/JSSC.1980.1051519">https://doi.org/10.1109/JSSC.1980.1051519</a>&#160;<a class="footnote-backref" href="#fnref:tsividis" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
 <li id="fn:widlar67">
-<p>Robert J. Widlar, “An exact expression for the thermal variation of the emitter base voltage of bi-polar transistors,” <em>Proceedings of the IEEE</em>, vol. 55, no. 1, pp. 96-97, 1967. <a href="https://ieeexplore.ieee.org/document/1447326">https://ieeexplore.ieee.org/document/1447326</a>&#160;<a class="footnote-backref" href="#fnref:widlar67" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Robert J. Widlar, “An exact expression for the thermal variation of the emitter base voltage of bi-polar transistors,” <em>Proceedings of the IEEE</em>, vol. 55, no. 1, pp. 96-97, 1967. <a href="https://ieeexplore.ieee.org/document/1447326">https://ieeexplore.ieee.org/document/1447326</a>&#160;<a class="footnote-backref" href="#fnref:widlar67" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:widlar65">
-<p>Robert J. Widlar, “Some circuit design techniques for linear integrated circuits,” <em>IEEE Transactions on Circuit Theory</em>, 1965. <a href="https://ieeexplore.ieee.org/abstract/document/1082512">https://ieeexplore.ieee.org/abstract/document/1082512</a>&#160;<a class="footnote-backref" href="#fnref:widlar65" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p>Robert J. Widlar, “Some circuit design techniques for linear integrated circuits,” <em>IEEE Transactions on Circuit Theory</em>, 1965. <a href="https://ieeexplore.ieee.org/abstract/document/1082512">https://ieeexplore.ieee.org/abstract/document/1082512</a>&#160;<a class="footnote-backref" href="#fnref:widlar65" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:an42">
-<p>National Semiconductor AN-42, “IC Provides On-Card Regulation for Logic Circuits,” 1971年2月，收入1972年的《Linear Applications Handbook》。同一个电路也是Widlar同年发表在 <em>IEEE Journal of Solid-State Circuits</em>（vol. SC-6, no. 1, pp. 2-7）上的论文“New developments in IC voltage regulators”的Fig. 2。AN-42现在可以从TI下载：<a href="http://www.ti.com/lit/an/snva512b/snva512b.pdf">http://www.ti.com/lit/an/snva512b/snva512b.pdf</a>；论文见<a href="https://ieeexplore.ieee.org/document/1050151">https://ieeexplore.ieee.org/document/1050151</a>。&#160;<a class="footnote-backref" href="#fnref:an42" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:an42" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:an42" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>National Semiconductor AN-42, “IC Provides On-Card Regulation for Logic Circuits,” 1971年2月，收入1972年的《Linear Applications Handbook》。同一个电路也是Widlar同年发表在 <em>IEEE Journal of Solid-State Circuits</em>（vol. SC-6, no. 1, pp. 2-7）上的论文“New developments in IC voltage regulators”的Fig. 2。AN-42现在可以从TI下载：<a href="http://www.ti.com/lit/an/snva512b/snva512b.pdf">http://www.ti.com/lit/an/snva512b/snva512b.pdf</a>；论文见<a href="https://ieeexplore.ieee.org/document/1050151">https://ieeexplore.ieee.org/document/1050151</a>。&#160;<a class="footnote-backref" href="#fnref:an42" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:an42" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:an42" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 <li id="fn:brokaw74">
-<p>A. Paul Brokaw, “A simple three-terminal IC bandgap reference,” <em>IEEE Journal of Solid-State Circuits</em>, vol. SC-9, no. 6, pp. 388-393, 1974年12月。<a href="https://ieeexplore.ieee.org/document/1050532">https://ieeexplore.ieee.org/document/1050532</a>&#160;<a class="footnote-backref" href="#fnref:brokaw74" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>A. Paul Brokaw, “A simple three-terminal IC bandgap reference,” <em>IEEE Journal of Solid-State Circuits</em>, vol. SC-9, no. 6, pp. 388-393, 1974年12月。<a href="https://ieeexplore.ieee.org/document/1050532">https://ieeexplore.ieee.org/document/1050532</a>&#160;<a class="footnote-backref" href="#fnref:brokaw74" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ams1117">
-<p>手册上的电路不一定是芯片的实际电路，AMS1117是否照抄了LT1083也无从确认，但原理上是说得通的。&#160;<a class="footnote-backref" href="#fnref:ams1117" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+<p>手册上的电路不一定是芯片的实际电路，AMS1117是否照抄了LT1083也无从确认，但原理上是说得通的。&#160;<a class="footnote-backref" href="#fnref:ams1117" title="Jump back to footnote 9 in the text">&#8617;</a></p>
 </li>
 <li id="fn:lm317">
-<p>现在的LM317手册只有框图，早期的National手册才有详细电路。俄亥俄州立大学（<a href="https://www.osu.edu/">https://www.osu.edu/</a>）ECE 327实验课的讲义“Bandgap Voltage Reference Example: LM317”把其中的带隙基准部分标了出来，任课教师见<a href="https://pavliclab.org/about-the-pi/">https://pavliclab.org/about-the-pi/</a>。&#160;<a class="footnote-backref" href="#fnref:lm317" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p>现在的LM317手册只有框图，早期的National手册才有详细电路。俄亥俄州立大学（<a href="https://www.osu.edu/">https://www.osu.edu/</a>）ECE 327实验课的讲义“Bandgap Voltage Reference Example: LM317”把其中的带隙基准部分标了出来，任课教师见<a href="https://pavliclab.org/about-the-pi/">https://pavliclab.org/about-the-pi/</a>。&#160;<a class="footnote-backref" href="#fnref:lm317" title="Jump back to footnote 10 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ad581">
-<p>Analog Devices, AD581手册（Rev. C）, Figure 5 “Typical Temperature Characteristic”。<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ad581.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ad581.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ad581" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+<p>Analog Devices, AD581手册（Rev. C）, Figure 5 “Typical Temperature Characteristic”。<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ad581.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ad581.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ad581" title="Jump back to footnote 11 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ref34">
-<p>Texas Instruments, REF34-Q1手册（SBAS901C）, Figure 8-3。纵轴是输出电压的相对误差（%），横轴从 <script type="math/tex">-50</script> °C到125 °C。<a href="https://www.ti.com/lit/ds/symlink/ref34-q1.pdf">https://www.ti.com/lit/ds/symlink/ref34-q1.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ref34" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+<p>Texas Instruments, REF34-Q1手册（SBAS901C）, Figure 8-3。纵轴是输出电压的相对误差（%），横轴从 <script type="math/tex">-50</script> °C到125 °C。<a href="https://www.ti.com/lit/ds/symlink/ref34-q1.pdf">https://www.ti.com/lit/ds/symlink/ref34-q1.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ref34" title="Jump back to footnote 12 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ams1117-temp">
-<p>AMS1117是个例外。AMS公司的手册上，它的温度特性曲线既不是抛物线也不是S形，像是经过了相当复杂的补偿；可AMS1117并不是精密器件，我不太理解何必下这么大的力气。友台半导体（UMW）的AMS1117手册上的曲线是一条S形曲线，看起来更真实一些。AMS1117手册：<a href="http://www.advanced-monolithic.com/pdf/ds1117.pdf">http://www.advanced-monolithic.com/pdf/ds1117.pdf</a>（Temperature Stability一图）；UMW AMS1117手册：<a href="https://www.umw-ic.com/en/product?search_key=ams1117">https://www.umw-ic.com/en/product?search_key=ams1117</a>（Figure 1）。&#160;<a class="footnote-backref" href="#fnref:ams1117-temp" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+<p>AMS1117是个例外。AMS公司的手册上，它的温度特性曲线既不是抛物线也不是S形，像是经过了相当复杂的补偿；可AMS1117并不是精密器件，我不太理解何必下这么大的力气。友台半导体（UMW）的AMS1117手册上的曲线是一条S形曲线，看起来更真实一些。AMS1117手册：<a href="http://www.advanced-monolithic.com/pdf/ds1117.pdf">http://www.advanced-monolithic.com/pdf/ds1117.pdf</a>（Temperature Stability一图）；UMW AMS1117手册：<a href="https://www.umw-ic.com/en/product?search_key=ams1117">https://www.umw-ic.com/en/product?search_key=ams1117</a>（Figure 1）。&#160;<a class="footnote-backref" href="#fnref:ams1117-temp" title="Jump back to footnote 13 in the text">&#8617;</a></p>
 </li>
 <li id="fn:pease">
-<p>Robert A. Pease, “The Design of Band-Gap Reference Circuits: Trials and Tribulations,” 原载 <em>Proceedings of the 1990 IEEE Bipolar Circuits and Technology Meeting</em>。<a href="https://ieeexplore.ieee.org/document/171166">https://ieeexplore.ieee.org/document/171166</a>。Bob Pease是LM337的设计者。&#160;<a class="footnote-backref" href="#fnref:pease" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:pease" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+<p>Robert A. Pease, “The Design of Band-Gap Reference Circuits: Trials and Tribulations,” 原载 <em>Proceedings of the 1990 IEEE Bipolar Circuits and Technology Meeting</em>。<a href="https://ieeexplore.ieee.org/document/171166">https://ieeexplore.ieee.org/document/171166</a>。Bob Pease是LM337的设计者。&#160;<a class="footnote-backref" href="#fnref:pease" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:pease" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shirriff">
+<p>Ken Shirriff, <em>Reverse-engineering a counterfeit 7805 voltage regulator</em>, 2014年9月。原文：“the 7805's bandgap works "backwards"”“the entire chip becomes the feedback loop”。<a href="https://www.righto.com/2014/09/reverse-engineering-counterfeit-7805.html">https://www.righto.com/2014/09/reverse-engineering-counterfeit-7805.html</a>&#160;<a class="footnote-backref" href="#fnref:shirriff" title="Jump back to footnote 15 in the text">&#8617;</a></p>
 </li>
 <li id="fn:lt1083">
-<p>Linear Technology（现属Analog Devices）, LT1083/LT1084/LT1085手册, Block Diagram。<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf</a>&#160;<a class="footnote-backref" href="#fnref:lt1083" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+<p>Linear Technology（现属Analog Devices）, LT1083/LT1084/LT1085手册, Block Diagram。<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf</a>&#160;<a class="footnote-backref" href="#fnref:lt1083" title="Jump back to footnote 16 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ns1971">
-<p>LM109/LM209与LM309的手册，摘自National Semiconductor 1971年的《Linear Integrated Circuits》。<a href="https://nuedc.org/img/lm109-1971.pdf">https://nuedc.org/img/lm109-1971.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ns1971" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+<p>LM109/LM209与LM309的手册，摘自National Semiconductor 1971年的《Linear Integrated Circuits》。<a href="https://nuedc.org/img/lm109-1971.pdf">https://nuedc.org/img/lm109-1971.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ns1971" title="Jump back to footnote 17 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div></div>
