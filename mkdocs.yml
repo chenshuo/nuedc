@@ -42,6 +42,7 @@ nav:
    - 二极管基础电路与仿真: diode.ipynb
    - BJT 三极管基础知识复习: bjt-basics.ipynb
  - 集成稳压IC:
-   - '1 原理：带隙基准': regulators/01-bandgap.md
-   - '2 μA78L05': regulators/02-ua78l05.md
+   - '第1章：带隙基准原理': regulators/01-bandgap.md
+   - '第2章：μA78L05': regulators/02-ua78l05.md
+   - '第3章：μA7805': regulators/03-ua7805.md
  - 关于: 'about.md'

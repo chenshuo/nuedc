@@ -1,4 +1,4 @@
-# 1 原理：带隙基准
+# 第1章 带隙基准原理
 
 本章对应视频：[集成稳压电路（二）：带隙电压基准](https://www.bilibili.com/video/BV19F4m1c72Y)
 
@@ -176,7 +176,9 @@ $V_\mathrm{BE}$ 只有零点几伏，分子是负的，所以温度系数为负�
 
 交点不是1.205 V，是SPICE模型的缘故。
 SPICE二极管模型默认的禁带宽度参数EG是1.11 eV，温度指数XTI是3，按模型公式，直线外推的交点大约是 $1.11+3V_\mathrm{T}\approx 1.188$ V，再加上一点弯曲的影响，就是1.193 V。
-1.205 V是教科书上的值。
+1.205 V是教科书上的值，它也不是一个物理常数。
+硅的带隙电压随温度的变化并不是直线，外推到0 K的值取决于在哪个温度作切线：Tsividis算出在0 °C作切线是1.2013 V，1.205 V大概是从高温段外推的[^tsividis]。
+实际三极管的基区重掺杂，有效的带隙还会窄一些，SPICE模型里的EG、XTI一般是按实测的 $V_\mathrm{BE}$ 随温度的变化拟合出来的。
 对本文的分析来说，二者的差别无关紧要，重要的是不同电流的直线交于同一点。
 
 ### 电流密度
@@ -378,12 +380,12 @@ Brokaw电路的运放输出不一定直接接到基极。
 
 这样一来，电路里并没有一个“先产生1.2 V，再拿输出去跟它比较”的节点。
 $Q_1$、$Q_2$ 既是带隙基准，又是误差放大器的输入级，整个环路的作用是让输出稳定在使两管电流相等的那个电压上。
-我把这种用法叫做带隙基准“反着用”。
+Ken Shirriff分析7805的芯片时，把这种用法叫做带隙基准“backwards”[^shirriff]，我译作“反着用”。
 
 [图1-10](#fig-lt1083)是低压差稳压器LT1083的内部电路[^lt1083]，红框里就是Brokaw型的带隙基准：上面一个镜像电流源让两管电流相等，下面左边的三极管画了两个发射极，表示面积大。
 右边一大块在我看来都属于运放，它调整输出，使 $V_\mathrm{OUT}$ 与 $V_\mathrm{ADJ}$ 之差等于参考电压。
 AMS1117的框图与LT1083一模一样[^ams1117]，LM317的带隙基准也是Brokaw型的[^lm317]。
-第3章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。
+[第3章](03-ua7805.md)的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。
 
 <figure id="fig-lt1083" markdown="1">
 ![图1-10](img/ch1/lt1083.png){: style="width: 1050px"}
@@ -394,6 +396,7 @@ AMS1117的框图与LT1083一模一样[^ams1117]，LM317的带隙基准也是Brok
 
 第1.3节和第1.4节调到最平的时候，输出也不是一条水平线，而是一条开口向下的抛物线。
 本节先说这条抛物线从哪里来，再看精密基准怎样把它也补偿掉。
+本节的推导比较繁琐，跳过它不影响阅读后面各章，只要记住上面这个结论就行。
 
 ### 抛物线从哪里来
 
@@ -535,7 +538,7 @@ LM109本身没有分压电阻，5 V输出是怎么来的？
 输出到地之间串着 $Q_3$、$Q_4$、$Q_5$ 三个二极管接法的三极管，再加上 $Q_8$ 的发射结，一共4个 $V_\mathrm{BE}$，这是负温度系数的部分；
 $Q_6$ 的电流密度比 $Q_7$ 大得多，$R_4$ 上是 $\Delta V_\mathrm{BE}$，$R_3$ 上的电压与它成正比，这是正温度系数的部分。
 两部分加起来约为带隙电压的4倍，正好是5 V左右。
-第3章的μA7805也是4个 $V_\mathrm{BE}$，而National自己后来的LM340（LM7805）用的是3个 $V_\mathrm{BE}$ 再加分压电阻，第4章再比较。
+[第3章](03-ua7805.md)的μA7805也是4个 $V_\mathrm{BE}$，而National自己后来的LM340（LM7805）用的是3个 $V_\mathrm{BE}$ 再加分压电阻，第4章再比较。
 
 <figure id="fig-an42-fig2" markdown="1">
 ![图1-14](img/ch1/an42-fig2.png){: style="width: 424px"}
@@ -547,6 +550,8 @@ $Q_6$ 的电流密度比 $Q_7$ 大得多，$R_4$ 上是 $\Delta V_\mathrm{BE}$�
 [^camenzind]: Hans Camenzind, *Designing Analog Chips*, 2005年2月版, 第7章“Bandgap References”, Fig. 7-2。作者生前把这本书放在网上供免费下载：<https://www.designinganalogchips.com/>
 
 [^is-default]: SPICE里NPN管 $I_\mathrm{S}$ 的默认值是 $10^{-16}$ A，即0.1 fA，比这里设的小一个数量级。
+
+[^tsividis]: Yannis P. Tsividis, “Accurate analysis of temperature effects in $I_\mathrm{C}$-$V_\mathrm{BE}$ characteristics with application to bandgap reference sources,” *IEEE Journal of Solid-State Circuits*, vol. SC-15, no. 6, pp. 1076-1084, 1980. 原文：“The value of $V_\mathrm{G0r}$ is not unique, but instead depends on the temperature $T_r$ at which the straight line is tangent to the exact curve”。<https://doi.org/10.1109/JSSC.1980.1051519>
 
 [^widlar67]: Robert J. Widlar, “An exact expression for the thermal variation of the emitter base voltage of bi-polar transistors,” *Proceedings of the IEEE*, vol. 55, no. 1, pp. 96-97, 1967. <https://ieeexplore.ieee.org/document/1447326>
 
@@ -567,6 +572,8 @@ $Q_6$ 的电流密度比 $Q_7$ 大得多，$R_4$ 上是 $\Delta V_\mathrm{BE}$�
 [^ams1117-temp]: AMS1117是个例外。AMS公司的手册上，它的温度特性曲线既不是抛物线也不是S形，像是经过了相当复杂的补偿；可AMS1117并不是精密器件，我不太理解何必下这么大的力气。友台半导体（UMW）的AMS1117手册上的曲线是一条S形曲线，看起来更真实一些。AMS1117手册：<http://www.advanced-monolithic.com/pdf/ds1117.pdf>（Temperature Stability一图）；UMW AMS1117手册：<https://www.umw-ic.com/en/product?search_key=ams1117>（Figure 1）。
 
 [^pease]: Robert A. Pease, “The Design of Band-Gap Reference Circuits: Trials and Tribulations,” 原载 *Proceedings of the 1990 IEEE Bipolar Circuits and Technology Meeting*。<https://ieeexplore.ieee.org/document/171166>。Bob Pease是LM337的设计者。
+
+[^shirriff]: Ken Shirriff, *Reverse-engineering a counterfeit 7805 voltage regulator*, 2014年9月。原文：“the 7805's bandgap works "backwards"”“the entire chip becomes the feedback loop”。<https://www.righto.com/2014/09/reverse-engineering-counterfeit-7805.html>
 
 [^lt1083]: Linear Technology（现属Analog Devices）, LT1083/LT1084/LT1085手册, Block Diagram。<https://www.analog.com/media/en/technical-documentation/data-sheets/108345fh.pdf>
 
