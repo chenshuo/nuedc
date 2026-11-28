@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="陈硕">
+        <link rel="canonical" href="https://nuedc.org/regulators/02-ua78l05/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>2 μA78L05 - 全国大学生电子设计竞赛</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../extra.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF122GXJGS"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', "G-KF122GXJGS");
+        </script>
+   
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0584609129354619" crossorigin="anonymous"></script>
+
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">全国大学生电子设计竞赛</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">首页</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../problems/" class="nav-link">历届试题</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../datasheets/" class="nav-link">器件手册</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">资料笔记</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../notes/" class="dropdown-item">资料</a>
+</li>
+                                    
+<li>
+    <a href="../../regulator/" class="dropdown-item">稳压与基准</a>
+</li>
+                                    
+<li>
+    <a href="../../741/" class="dropdown-item">741 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../rc4558/" class="dropdown-item">RC4558 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-circuits/" class="dropdown-item">定性使用 BJT 三极管</a>
+</li>
+                                    
+<li>
+    <a href="../../diode/" class="dropdown-item">二极管基础知识复习</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-basics/" class="dropdown-item">BJT 三极管基础知识复习</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">集成稳压IC</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../01-bandgap/" class="dropdown-item">1 原理：带隙基准</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">2 μA78L05</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../about/" class="nav-link">关于</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                            <li class="nav-item">
+                                <a rel="prev" href="../01-bandgap/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../about/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/chenshuo/nuedc" class="nav-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#2-a78l05" class="nav-link">2 μA78L05</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#21" class="nav-link">2.1 找一张有诚意的电路图</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#22" class="nav-link">2.2 电路结构与负反馈</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#23" class="nav-link">2.3 带隙基准</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#24" class="nav-link">2.4 加上误差放大器和输出级</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#25-r_5-r_6" class="nav-link">2.5 统调：先调 R_5，再调 R_6</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#26" class="nav-link">2.6 和手册对照</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#27-lm2940" class="nav-link">2.7 对照：LM2940的带隙基准</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#28" class="nav-link">2.8 稳压器要什么样的温度特性</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="2-a78l05">2 μA78L05</h1>
+<p>本章对应视频：<a href="https://www.bilibili.com/video/BV1sz421f7a3">集成稳压电路（三）：μA78L05</a></p>
+<p>μA78L05是7800系列里的小个子，输出电流只有100 mA，电路比7805简单得多，正好用来练手。
+本章先找一张带阻值的电路图，读懂它的结构和负反馈，再分两步仿真：先单独仿真带隙基准，再加上误差放大器和输出级，最后把仿真结果和手册对照。
+本章末尾顺便看一下低压差稳压器LM2940的带隙基准，以及三端稳压器应该要什么样的温度特性。</p>
+<h2 id="21">2.1 找一张有诚意的电路图</h2>
+<p>现在TI的UA78L05手册里也画了内部电路，见<a href="#fig-ti-fbd">图2-1</a>，但是只标了三个阻值，三极管也没有编号，拿来分析不够用。</p>
+<figure id="fig-ti-fbd">
+<p><img alt="图2-1" src="../img/ch2/ti2023-ua78l-fbd.png" style="width: 721px" /></p>
+<figcaption>
+<p>图2-1　UA78L系列的内部电路（TI UA78L手册第7.2节Functional Block Diagram）</p>
+</figcaption>
+</figure>
+<p>要找阻值齐全的图，得翻七十年代的老手册。
+Signetics 1977年的《Analog Data Manual》第160页有一张μA78L00系列的等效电路<sup id="fnref:signetics77"><a class="footnote-ref" href="#fn:signetics77">1</a></sup>，三极管和电阻都有编号，阻值也标得清清楚楚，见<a href="#fig-signetics">图2-2</a>。
+它一共有14个三极管，外加一个画成稳压管的 <script type="math/tex">Q_{15}</script>，乍一看挺复杂，其实不难分析。
+两张图的结构相同，TI图上的三个阻值20 kΩ、1 kΩ to 14 kΩ、1.4 kΩ，也正是Signetics图上的 <script type="math/tex">R_{13}</script>、<script type="math/tex">R_6</script>、<script type="math/tex">R_7</script>。</p>
+<figure id="fig-signetics">
+<p><img alt="图2-2" src="../img/ch2/signetics1977-ua78l00.png" style="width: 664px" /></p>
+<figcaption>
+<p>图2-2　μA78L00系列的等效电路（Signetics 1977年《Analog Data Manual》第160页）</p>
+</figcaption>
+</figure>
+<div class="admonition aside">
+<p>Signetics最出名的产品大概是NE555和NE5532，后来被飞利浦收购。
+同样叫78L05，各家的设计并不相同：National的LM78L05似乎用的是齐纳管基准，Fairchild的μA78L05（现在ST的L78L05）是另一套电路。
+本章分析的是Signetics这一种，也就是现在TI的UA78L05。
+TI 2023年的手册<sup id="fnref:ti2023"><a class="footnote-ref" href="#fn:ti2023">2</a></sup>把UA78L分成“legacy chip”和“new chip”两种，指标不同，第2.6节对照的是legacy chip。</p>
+</div>
+<p>图上的阻值当然重要，三极管的编号也透露了一些信息。
+一般人画完图，会从左上角开始依次编号，可是图中左上角那个管子是 <script type="math/tex">Q_{10}</script>，不是 <script type="math/tex">Q_1</script>。
+<script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_4</script> 在左下角，是带隙基准；<script type="math/tex">Q_5</script> 到 <script type="math/tex">Q_8</script> 在中间，是误差放大器；<script type="math/tex">Q_{12}</script>、<script type="math/tex">Q_{14}</script> 在右上角，是输出管；其余的是保护和启动电路。
+我猜编号反映的是设计的先后：稳压器最要紧的是电压基准，所以先设计带隙基准，再设计误差放大器和输出级，最后补上保护和启动。
+那时候电路图是手画的，改编号很麻烦，所以先设计的部分先占了小号。</p>
+<h2 id="22">2.2 电路结构与负反馈</h2>
+<p><a href="#fig-ua78l05">图2-3</a>是按Signetics的编号重画的电路，阻值照抄。
+如果先不看保护和启动电路，剩下的直流通路就是一个很规整的串联型稳压电路，见<a href="#fig-ua78l05-a">图2-4</a>，其中带隙基准画成了一个电压源。</p>
+<figure id="fig-ua78l05">
+<p><img alt="图2-3" src="../img/ch2/ua78l05.svg" style="width: 772px" /></p>
+<figcaption>
+<p>图2-3　按Signetics的编号重画的μA78L05</p>
+</figcaption>
+</figure>
+<p>
+<script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_3</script> 和 <script type="math/tex">R_1</script> 到 <script type="math/tex">R_3</script> 组成带隙基准，<script type="math/tex">R_1:R_2:R_3=1:10:1</script>，与<a href="../01-bandgap/">第1章</a>第1.3节的Widlar带隙基准是同一个结构。
+<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 是差分输入对，<script type="math/tex">R_8</script> 是它们的尾电阻，<script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 是镜像电流源，做差分对的有源负载。
+<script type="math/tex">Q_{12}</script>、<script type="math/tex">Q_{14}</script> 接成达林顿管，是输出级，可以看成一个大功率的三极管。
+<script type="math/tex">R_6</script>、<script type="math/tex">R_7</script> 把输出电压分压后送到 <script type="math/tex">Q_7</script> 的基极。
+再简化一步，就是<a href="#fig-ua78l05-b">图2-5</a>：一个电压基准、一个运放、一个调整管，运放让分压后的反馈电压 <script type="math/tex">V_\mathrm{FB}</script> 等于参考电压 <script type="math/tex">V_\mathrm{REF}</script>。</p>
+<figure id="fig-ua78l05-a">
+<p><img alt="图2-4" src="../img/ch2/ua78l05-a.svg" style="width: 349px" /></p>
+<figcaption>
+<p>图2-4　μA78L05的直流通路，带隙基准（<script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_4</script>、<script type="math/tex">R_1</script> 到 <script type="math/tex">R_4</script>）画成电压源</p>
+</figcaption>
+</figure>
+<figure id="fig-ua78l05-b">
+<p><img alt="图2-5" src="../img/ch2/ua78l05-b.svg" style="width: 223px" /></p>
+<figcaption>
+<p>图2-5　μA78L05的等效电路：基准、运放和调整管</p>
+</figcaption>
+</figure>
+<p>参考电压是多少？
+<a href="#fig-signetics">图2-2</a>上 <script type="math/tex">R_7</script> 是1.4 kΩ，<script type="math/tex">R_6</script> 标的是“1k TO 14k”，可见不同的输出电压是靠改 <script type="math/tex">R_6</script> 得到的。
+78L00系列最高的输出电压是15 V，我猜那时 <script type="math/tex">R_6</script> 正好取最大值14 kΩ，与 <script type="math/tex">R_7</script> 成10:1，于是</p>
+<p><span id="eq-vref-guess"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{REF} = V_\mathrm{FB} = \frac{V_\mathrm{OUT}}{1 + R_6/R_7} = \frac{15\ \mathrm{V}}{11} \approx 1.364\ \mathrm{V}
+\tag{2-1}
+</script>
+</p>
+<p>这个数比<a href="../01-bandgap/">第1章</a>里Widlar电路的1.38 V略低，是一个合理的带隙基准电压。</p>
+<p>带隙基准的工作电流从哪里来？
+从图上看，它经过 <script type="math/tex">R_5</script> 接到输出端，也就是说，基准用的是稳压器自己输出的5 V。
+<script type="math/tex">R_5</script> 标的是“500 TO 7k”，它决定基准的工作电流，进而决定基准的温度系数；<script type="math/tex">R_6</script> 决定输出电压。
+这两个电阻各管一件事，可以分别调：先调 <script type="math/tex">R_5</script> 让温度系数最好，再调 <script type="math/tex">R_6</script> 让输出电压合适。</p>
+<p>负反馈是这样起作用的。
+假如输出电压下降，<script type="math/tex">Q_7</script> 的基极电压随之下降，它的集电极电流减小。
+<script type="math/tex">Q_8</script> 的基极接在基准上，电流基本不变，<script type="math/tex">Q_5</script> 镜像 <script type="math/tex">Q_6</script> 的电流，也基本不变。
+<script type="math/tex">Q_5</script> 的电流原本分给 <script type="math/tex">Q_7</script> 和 <script type="math/tex">Q_{12}</script> 的基极，现在 <script type="math/tex">Q_7</script> 拿得少了，<script type="math/tex">Q_{12}</script> 的基极电流就多了，经过 <script type="math/tex">Q_{12}</script>、<script type="math/tex">Q_{14}</script> 两级放大，输出电流增加，把输出电压拉回来：</p>
+<p>
+<script type="math/tex; mode=display">
+V_\mathrm{OUT}\downarrow \to V_\mathrm{B7}\downarrow \to I_\mathrm{C7}\downarrow \to I_\mathrm{B12}\uparrow \to I_\mathrm{B14}\uparrow\uparrow \to I_\mathrm{E14}\uparrow\uparrow\uparrow \to V_\mathrm{OUT}\uparrow
+</script>
+</p>
+<p>用运放的眼光看，<script type="math/tex">Q_7</script> 的基极是反相输入端，接反馈电压；<script type="math/tex">Q_8</script> 的基极是同相输入端，接参考电压。</p>
+<p>剩下的几个管子是辅助电路。
+<script type="math/tex">Q_{13}</script> 限流：输出电流在2 Ω的 <script type="math/tex">R_{10}</script> 上的压降，加上 <script type="math/tex">R_{11}</script>、<script type="math/tex">R_{12}</script> 对 <script type="math/tex">Q_{14}</script> 发射结电压的分压，大到一定程度就让 <script type="math/tex">Q_{13}</script> 导通，分走 <script type="math/tex">Q_{12}</script> 的基极电流。
+<script type="math/tex">Q_9</script> 和 <script type="math/tex">Q_{15}</script> 做过热保护：<script type="math/tex">Q_{15}</script> 画成稳压管，大概是用三极管的发射结做的，所以编号是Q；它的击穿电压是正温度系数，<script type="math/tex">Q_9</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 是负温度系数，温度高到一定程度 <script type="math/tex">Q_9</script> 导通，同样去拉 <script type="math/tex">Q_{12}</script> 的基极。
+可见 <script type="math/tex">Q_{12}</script> 的基极这一个节点既是限流的控制点，也是过热保护的控制点。
+<script type="math/tex">Q_{10}</script>、<script type="math/tex">Q_{11}</script> 是启动电路：刚上电时整个电路可能停在所有管子都截止、输出为0的状态，需要有人推一把。
+<script type="math/tex">Q_4</script> 的作用我不太确定，后面的仿真显示它正常工作时并不导通，我猜它在 <script type="math/tex">V_\mathrm{REF}</script> 异常升高时起保护作用。</p>
+<h2 id="23">2.3 带隙基准</h2>
+<p>先把带隙基准单独拿出来仿真，见<a href="#fig-ua78l05-c">图2-6</a>虚线左边的部分。
+输出端用一个5 V电压源代替，<script type="math/tex">R_5</script> 先取4 kΩ。
+三极管模型沿用我的英文笔记里的参数<sup id="fnref:model"><a class="footnote-ref" href="#fn:model">3</a></sup>，NPN管 <script type="math/tex">\beta=120</script>，PNP管 <script type="math/tex">\beta=60</script>。</p>
+<figure id="fig-ua78l05-c">
+<p><img alt="图2-6" src="../img/ch2/ua78l05-c.svg" style="width: 473px" /></p>
+<figcaption>
+<p>图2-6　单独仿真的带隙基准（虚线左边）</p>
+</figcaption>
+</figure>
+<p><a href="#fig-ua78l05-cq">图2-7</a>是仿真得到的工作点。
+<script type="math/tex">V_\mathrm{REF}</script> = 1352.2 mV，<script type="math/tex">R_5</script> 上的电流是912.0 μA。
+<script type="math/tex">R_1</script> 支路591.2 μA，<script type="math/tex">R_2</script> 支路61.24 μA，两者之比是9.65，接近10。
+<script type="math/tex">R_3</script> 上的电压，也就是 <script type="math/tex">\Delta V_\mathrm{BE}</script>，是59.55 mV，与 <script type="math/tex">V_\mathrm{T}\ln 10=59.56</script> mV几乎相等，比 <script type="math/tex">V_\mathrm{T}\ln 9.65=58.64</script> mV还大一些。
+这是因为 <script type="math/tex">R_2</script> 支路的电流里有2.19 μA是 <script type="math/tex">Q_3</script> 的基极电流，扣掉以后 <script type="math/tex">Q_2</script> 的集电极电流是59.05 μA，<script type="math/tex">Q_1</script> 的是585.8 μA，集电极电流之比是9.92，更接近10。
+<script type="math/tex">R_2</script> 上的电压是612.4 mV，加上 <script type="math/tex">Q_3</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 739.8 mV，正好是1352.2 mV。
+它比 <script type="math/tex">10\Delta V_\mathrm{BE}=595.5</script> mV多了16.9 mV，正是 <script type="math/tex">Q_3</script>、<script type="math/tex">Q_2</script> 的基极电流之差在 <script type="math/tex">R_2</script> 上的压降，和<a href="../01-bandgap/">第1章</a>第1.3节说的基极电流误差是一回事。</p>
+<figure id="fig-ua78l05-cq">
+<p><img alt="图2-7" src="../img/ch2/ua78l05-cq.svg" style="width: 391px" /></p>
+<figcaption>
+<p>图2-7　带隙基准的工作点，<script type="math/tex">R_5</script> = 4 kΩ（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>这里的道理和<a href="../01-bandgap/">第1章</a>第1.3节一样。
+<script type="math/tex">R_1</script> 下端是 <script type="math/tex">Q_1</script> 的 <script type="math/tex">V_\mathrm{BE}</script>（761.0 mV），<script type="math/tex">R_2</script> 下端是 <script type="math/tex">Q_3</script> 的 <script type="math/tex">V_\mathrm{BE}</script>（739.8 mV），两者相差不多，<script type="math/tex">R_1</script>、<script type="math/tex">R_2</script> 上的电压也就差不多，阻值差10倍，电流就差10倍左右。
+电流比不是正好10，原因就是这两个 <script type="math/tex">V_\mathrm{BE}</script> 差了21 mV。
+<script type="math/tex">Q_4</script> 的基极是833.3 mV，与发射极（<script type="math/tex">V_\mathrm{REF}</script>）相差519 mV，不足以导通，仿真中它的集电极电流只有0.05 μA。</p>
+<p>
+<script type="math/tex">R_5</script> 决定了基准的工作电流，也就决定了温度系数。
+把 <script type="math/tex">R_5</script> 从3.5 kΩ扫到4.4 kΩ，在0~75 °C之间看 <script type="math/tex">V_\mathrm{REF}</script> 的变化。
+<script type="math/tex">R_5</script> 小时电流大，补偿过头，温度系数为正：3.5 kΩ时0 °C到75 °C上升10.14 mV。
+<script type="math/tex">R_5</script> 大时温度系数为负：4.4 kΩ时下降8.86 mV。
+<script type="math/tex">R_5</script> = 3.85 kΩ时最平，0~75 °C内只变化2.19 mV，27 °C时 <script type="math/tex">V_\mathrm{REF}</script> = 1.359 V，见<a href="#fig-bandgap-r5">图2-8</a>。
+这个电压与<a href="#eq-vref-guess">式(2-1)</a>从 <script type="math/tex">R_6</script>、<script type="math/tex">R_7</script> 推出的1.364 V只差5 mV。</p>
+<figure id="fig-bandgap-r5">
+<p><img alt="图2-8" src="../img/ch2/bandgap-r5.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图2-8　不同 <script type="math/tex">R_5</script> 下带隙基准随温度的变化，纵轴是相对于27 °C的变化量，粗线是 <script type="math/tex">R_5</script> = 3.85 kΩ（SPICE仿真）</p>
+</figcaption>
+</figure>
+<h2 id="24">2.4 加上误差放大器和输出级</h2>
+<p>接下来仿真完整的电路，包括保护和启动部分，输入10 V，负载1 kΩ，<script type="math/tex">R_5</script> 取3.92 kΩ，<script type="math/tex">R_6</script> 取3.81 kΩ（这两个值怎么来的，第2.5节再说）。
+<a href="#fig-ua78l05-f">图2-9</a>是直流通路的工作点，<a href="#fig-ua78l05-op">图2-10</a>把启动电路也画上了。</p>
+<figure id="fig-ua78l05-f">
+<p><img alt="图2-9" src="../img/ch2/ua78l05-f.svg" style="width: 457px" /></p>
+<figcaption>
+<p>图2-9　μA78L05直流通路的工作点，<script type="math/tex">V_\mathrm{IN}</script> = 10 V，负载1 kΩ（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>输出5.049 V，比5 V高1%，这是有意调的。
+<script type="math/tex">V_\mathrm{REF}</script> = 1.358 V，<script type="math/tex">Q_7</script> 的基极是1.356 V，两者差2 mV，因为 <script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 的电流不相等（76.2 μA和84.9 μA）。</p>
+<p>
+<script type="math/tex">Q_{12}</script> 的基极是6.599 V，比输出高1.55 V，是 <script type="math/tex">Q_{12}</script>、<script type="math/tex">Q_{14}</script> 两个 <script type="math/tex">V_\mathrm{BE}</script> 再加上 <script type="math/tex">R_{10}</script> 上的一点压降。
+<script type="math/tex">Q_5</script> 要给 <script type="math/tex">Q_{12}</script> 的基极供电，它的集电极电压又不能高过输入电压，所以输入电压至少要比输出高出这么多，电路才能正常工作。
+这种电路不是低压差稳压器。</p>
+<p>
+<script type="math/tex">Q_{12}</script> 的基极电流只有9.1 μA，<script type="math/tex">Q_{12}</script> 的发射极电流1.132 mA里，46.8 μA是 <script type="math/tex">Q_{14}</script> 的基极电流，其余1.085 mA经 <script type="math/tex">R_{11}</script>、<script type="math/tex">R_{12}</script> 流到输出端。
+这些电流最后都汇入输出端，没有白白流到地。</p>
+<p>输入电流8.293 mA，负载电流5.049 mA，静态电流是3.24 mA。
+它主要花在四处：<script type="math/tex">R_5</script> 给带隙基准的0.94 mA，<script type="math/tex">R_6</script>、<script type="math/tex">R_7</script> 分压网络的0.97 mA，这两路都从输出取电；启动电路的1.17 mA（<script type="math/tex">Q_{10}</script> 的0.95 mA加上 <script type="math/tex">R_{13}</script> 的0.22 mA）；误差放大器尾电阻 <script type="math/tex">R_8</script> 上的0.16 mA。
+Signetics手册给的静态电流典型值是3.8 mA，最大6.0 mA。</p>
+<figure id="fig-ua78l05-op">
+<p><img alt="图2-10" src="../img/ch2/ua78l05-op.svg" style="width: 722px" /></p>
+<figcaption>
+<p>图2-10　μA78L05完整电路的工作点，包括启动电路（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>有一个现象很有意思。
+把输入电压从10 V提高到15 V，<script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 的基极（也就是 <script type="math/tex">Q_6</script> 的集电极）跟着上升了5.0009 V，始终比输入低0.71 V；
+其余各点几乎不动，变化最大的是启动电路里的两点，约20 mV，输出也只变了15.9 mV。
+也就是说，输入电压的变化几乎全由 <script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 的基极这一个节点承担，其余节点的电压都只取决于输出。
+<script type="math/tex">Q_{10}</script> 的基极接在稳压管 <script type="math/tex">Q_{15}</script> 上，也基本不随输入变化。</p>
+<h2 id="25-r_5-r_6">2.5 统调：先调 <script type="math/tex">R_5</script>，再调 <script type="math/tex">R_6</script>
+</h2>
+<p>单独仿真带隙基准时，<script type="math/tex">R_5</script> = 3.85 kΩ最好。
+接上后面的电路以后还是这样吗？
+在完整电路里把 <script type="math/tex">R_5</script> 从3.80 kΩ扫到4.04 kΩ，看输出电压在0~75 °C之间的变化，见<a href="#fig-vout-r5">图2-11</a>。</p>
+<figure id="fig-vout-r5">
+<p><img alt="图2-11" src="../img/ch2/vout-r5.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图2-11　不同 <script type="math/tex">R_5</script> 下输出电压随温度的变化，粗线是 <script type="math/tex">R_5</script> = 3.92 kΩ（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>3.85 kΩ附近输出变化约14 mV，并不是最好的；最平的在3.92 kΩ到3.94 kΩ之间，变化分别是10.57 mV和9.99 mV。
+两者相差不到1 mV，远小于模型本身的误差，本文取3.92 kΩ。
+最佳值变了，有两个原因。
+一是 <script type="math/tex">R_5</script> 上端接的是输出，单独仿真时是5 V，现在是5.049 V，同样的 <script type="math/tex">R_5</script> 电流就大了一些；单独仿真带隙基准时把电源也改成5.049 V，最佳值就从3.85 kΩ移到了3.90 kΩ，这已经占了一大半。
+二是后面电路里的管子也有温度系数，比如 <script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 电流不等，两管的 <script type="math/tex">V_\mathrm{BE}</script> 之差也随温度变，这个差值还要被 <script type="math/tex">1+R_6/R_7</script> 放大后加到输出上。
+所以分块调好以后，合起来还得再调一遍。</p>
+<p>输出电压在0~75 °C内变化10.57 mV，相对于5 V是0.21%，按分压比折算到参考电压上是2.84 mV。
+仿真中 <script type="math/tex">V_\mathrm{REF}</script> 本身的变化是2.85 mV，比单独仿真时的2.19 mV大一些，因为 <script type="math/tex">R_5</script> 已经不在带隙基准自己的最佳值上。
+两者相近只是巧合，输出的变化里还有误差放大器的一份。</p>
+<p>
+<script type="math/tex">R_5</script> 定下来以后再调 <script type="math/tex">R_6</script>。
+目标是5.05 V，比5 V高1%，由<a href="#eq-vref-guess">式(2-1)</a>反过来算：</p>
+<p>
+<script type="math/tex; mode=display">
+R_6 = R_7\left(\frac{V_\mathrm{OUT}}{V_\mathrm{REF}} - 1\right) = 1.4\ \mathrm{k\Omega}\times\left(\frac{5.05}{1.358} - 1\right) \approx 3.81\ \mathrm{k\Omega}
+</script>
+</p>
+<p>仿真得输出5.049 V。
+当然这只是在我的模型上调出来的阻值，实际芯片的三极管参数无从得知，Signetics手册上也只标了“500 TO 7k”和“1k TO 14k”。</p>
+<h2 id="26">2.6 和手册对照</h2>
+<p>用调好的电路仿真输入调整率、负载调整率、限流和压差，与Signetics 1977年手册和TI 2023年手册（legacy chip）上78L05AC的指标对照。
+两份手册除负载调整率以外都是在输出40 mA下测的，仿真也按这个条件，负载取125 Ω。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>条件</th>
+<th>仿真</th>
+<th>Signetics典型值</th>
+<th>TI典型值</th>
+<th>最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入调整率</td>
+<td>
+<script type="math/tex">V_\mathrm{IN}</script> 7~20 V</td>
+<td>42.4 mV</td>
+<td>55 mV</td>
+<td>32 mV</td>
+<td>150 mV</td>
+</tr>
+<tr>
+<td>输入调整率</td>
+<td>
+<script type="math/tex">V_\mathrm{IN}</script> 8~20 V</td>
+<td>38.8 mV</td>
+<td>45 mV</td>
+<td>26 mV</td>
+<td>100 mV</td>
+</tr>
+<tr>
+<td>负载调整率</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 1~100 mA</td>
+<td>12.5 mV</td>
+<td>11 mV</td>
+<td>15 mV</td>
+<td>60 mV</td>
+</tr>
+<tr>
+<td>负载调整率</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 1~40 mA</td>
+<td>5.65 mV</td>
+<td>5.0 mV</td>
+<td>8 mV</td>
+<td>30 mV</td>
+</tr>
+<tr>
+<td>静态电流</td>
+<td></td>
+<td>3.24 mA</td>
+<td>3.8 mA</td>
+<td>3.8 mA</td>
+<td>6.0 mA</td>
+</tr>
+<tr>
+<td>压差</td>
+<td></td>
+<td>1.74 V</td>
+<td>1.7 V</td>
+<td>1.7 V</td>
+<td></td>
+</tr>
+<tr>
+<td>短路电流</td>
+<td></td>
+<td>227 mA</td>
+<td>140 mA</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>两家的最大值相同，典型值却不一样，输入调整率差得最多。
+除了短路电流，仿真值都和手册的典型值相近：调整率落在两家的典型值之间，静态电流略小，压差略大。
+短路电流差得多，我估计是模型的问题：限流点取决于 <script type="math/tex">Q_{14}</script> 和 <script type="math/tex">Q_{13}</script> 的发射结电压，以及 <script type="math/tex">R_{10}</script> 上的压降，模型里的 <script type="math/tex">I_\mathrm{S}</script> 和 <script type="math/tex">\beta</script> 与实际芯片未必一样。</p>
+<figure id="fig-line">
+<p><img alt="图2-12" src="../img/ch2/line.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图2-12　输入调整率：输出电压随输入电压的变化，负载125 Ω（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p><a href="#fig-line">图2-12</a>里输出电压随输入电压升高而升高，7 V到20 V升高42.4 mV，约3 mV/V。
+负载调整率见<a href="#fig-load">图2-13</a>：负载电流从1 mA增加到100 mA，输出下降12.5 mV，相当于输出电阻约0.13 Ω。</p>
+<figure id="fig-load">
+<p><img alt="图2-13" src="../img/ch2/load.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图2-13　负载调整率：输出电压随负载电流的变化，<script type="math/tex">V_\mathrm{IN}</script> = 10 V（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>压差的仿真：输入从0扫到8 V，输入6.73 V时输出达到8 V时的99%，压差1.74 V，与第2.4节说的“两个 <script type="math/tex">V_\mathrm{BE}</script> 再加一点”一致。
+负载换成1 kΩ时压差是1.61 V，负载电流小，<script type="math/tex">Q_{14}</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 和 <script type="math/tex">R_{10}</script> 上的压降都小一些。</p>
+<h2 id="27-lm2940">2.7 对照：LM2940的带隙基准</h2>
+<p>LM2940是1 A的低压差稳压器，电路比78L05复杂得多，见<a href="#fig-lm2940-ti">图2-14</a><sup id="fnref:lm2940"><a class="footnote-ref" href="#fn:lm2940">5</a></sup>。
+它的带隙基准（图中红框）也是Widlar型的，但有一处不同：<script type="math/tex">Q_2</script> 的面积是 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_3</script> 的3倍。</p>
+<figure id="fig-lm2940-ti">
+<p><img alt="图2-14" src="../img/ch2/ti2006-lm2940.png" style="width: 1088px" /></p>
+<figcaption>
+<p>图2-14　LM2940的简化电路，红框是带隙基准，为笔者所加（TI LM2940手册SLVS634第2页Simplified Schematic）</p>
+</figcaption>
+</figure>
+<p><a href="#fig-lm2940">图2-15</a>是从中摘出来仿真用的电路，阻值照抄手册。
+手册上 <script type="math/tex">R_2</script> 画成了可调电阻，标称19 kΩ，说明它在出厂时要修调，和μA78L05的 <script type="math/tex">R_5</script> 一样，是用来调温度系数的。
+手册里带隙基准的偏置电流来自左边那组带100 Ω电阻的电流源，并不是恒流；仿真时简化成恒流源 <script type="math/tex">I_0</script>。
+三极管模型也没有用本章前面的参数，而是沿用<a href="../01-bandgap/">第1章</a>的 <script type="math/tex">I_\mathrm{S}</script> = 1 fA模型，换成本章的模型，最佳偏置电流会不同。</p>
+<figure id="fig-lm2940">
+<p><img alt="图2-15" src="../img/ch2/lm2940-bandgap.svg" style="width: 362px" /></p>
+<figcaption>
+<p>图2-15　LM2940的带隙基准，<script type="math/tex">Q_2</script> 的面积是3倍（仿真电路）</p>
+</figcaption>
+</figure>
+<p>如果三管面积相同，按1:1:10的套路，<script type="math/tex">R_1</script> 应该与 <script type="math/tex">R_3</script> 相等。
+<script type="math/tex">Q_2</script> 的面积乘3以后，电流密度之比多了3倍，<script type="math/tex">R_1</script> 可以相应放大，这里 <script type="math/tex">R_1</script> = 6 kΩ，<script type="math/tex">R_3</script> = 1.8 kΩ。
+偏置电流 <script type="math/tex">I_0</script> = 0.28 mA时（下面会看到这是最平的点），<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 的电流分别是107.2 μA和32.6 μA，电流比只有3.29，<script type="math/tex">\Delta V_\mathrm{BE}</script> 却有59.22 mV，正好是 <script type="math/tex">V_\mathrm{T}\ln(3\times 3.29)</script>，和1:1:10的μA78L05差不多。
+和<a href="../01-bandgap/">第1章</a>第1.3节一样，用面积比代替一部分电流比，可以省电流。</p>
+<p>偏置电流同样决定温度系数。
+<script type="math/tex">I_0</script> 从1 mA扫到0.2 mA，0.28 mA时最平，0~100 °C内只变化2.44 mV，此时27 °C的参考电压是1.308 V；
+1 mA时变化33.90 mV，0.2 mA时变化22.12 mV。
+第5章的TL431也用了不等面积的三极管来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script>。</p>
+<h2 id="28">2.8 稳压器要什么样的温度特性</h2>
+<p>前面调 <script type="math/tex">R_5</script> 时，目标是让输出在工作温度范围内变化最小。
+对电压基准来说这没错，对三端稳压器却未必。
+Signetics手册上78L05的“Output temperature drift”典型值是 <script type="math/tex">-0.65</script> mV/°C，是负的。
+同一本手册上78M12的曲线更明显，见<a href="#fig-78m12">图2-16</a>：抛物线的顶点在 <script type="math/tex">-50</script> °C附近，几乎就是工作温度范围的低端，从25 °C到150 °C，输出电压从约12.00 V降到约11.88 V，温度系数大约是 <script type="math/tex">-1</script> mV/°C<sup id="fnref:signetics78m"><a class="footnote-ref" href="#fn:signetics78m">4</a></sup>。</p>
+<figure id="fig-78m12">
+<p><img alt="图2-16" src="../img/ch2/signetics1977-78m12-temp.png" style="width: 324px" /></p>
+<figcaption>
+<p>图2-16　78M12的输出电压随结温的变化（Signetics 1977年《Analog Data Manual》第173页）</p>
+</figcaption>
+</figure>
+<p>我认为这是有意为之。
+温度升高时输出电压略微下降，负载上的功率随之下降，整机的发热也略微减少；
+如果温度系数是正的，越热输出越高，负载功率越大，负载更热。
+稳压器和负载通常装在同一块电路板上、同一个机箱里，彼此有热耦合，负载更热，稳压器也跟着更热，输出又更高，形成正反馈。
+不过这个效应在量级上很小。
+<script type="math/tex">-0.65</script> mV/°C只是输出电压的0.013%/°C，电阻负载的功率与电压的平方成正比，变化率也只有0.026%/°C，温度升高100 °C，负载功率只变化2.6%，远不至于让温度越升越高，形成热失控（thermal runaway）。
+所以略负的温度系数只是在方向上偏保守，对三端稳压器，宁可要这样一个温度系数。
+第3章修正μA7805的温度系数时，也以此为目标。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:signetics77">
+<p>Signetics, <em>Analog Data Manual</em>, 1977, 第160页（μA78L00系列等效电路）、第161页（DC electrical characteristics）。摘录：<a href="https://nuedc.org/img/uA78L00-sig1977.pdf">https://nuedc.org/img/uA78L00-sig1977.pdf</a>&#160;<a class="footnote-backref" href="#fnref:signetics77" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ti2023">
+<p>Texas Instruments, <em>UA78L Series Positive-Voltage Linear Regulators</em>, SLVS010X, 2023年6月，第6.7节（UA78L05的指标）、第7.2节（内部电路）。<a href="https://www.ti.com/lit/ds/symlink/ua78l.pdf">https://www.ti.com/lit/ds/symlink/ua78l.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ti2023" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:model">
+<p>英文笔记见<a href="https://chenshuo.github.io/notes/UA78L05/">https://chenshuo.github.io/notes/UA78L05/</a>。NPN：<code>BF=120 VAF=80 VAR=50 Rb=40</code>，PNP：<code>BF=60 VAF=70 VAR=40 Rb=80</code>，其余为默认值。输出管 <script type="math/tex">Q_{14}</script> 的面积取10倍，<script type="math/tex">Q_{15}</script> 用击穿电压5.6 V的稳压管代替。阻值全部取自Signetics手册，其中 <script type="math/tex">R_{11}</script> 是500 Ω；<script type="math/tex">R_5</script>、<script type="math/tex">R_6</script> 是可调电阻，取值由仿真确定。&#160;<a class="footnote-backref" href="#fnref:model" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:signetics78m">
+<p>Signetics, <em>Analog Data Manual</em>, 1977, 第173页（μA78M00系列Typical Performance Characteristics）。摘录：<a href="https://nuedc.org/img/uA78M00-sig1977.pdf">https://nuedc.org/img/uA78M00-sig1977.pdf</a>&#160;<a class="footnote-backref" href="#fnref:signetics78m" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lm2940">
+<p>Texas Instruments, <em>LM2940 1-A Low-Dropout Voltage Regulator</em>, SLVS634, 2006年5月，第2页。<a href="https://nuedc.org/img/lm2940-ti.pdf">https://nuedc.org/img/lm2940-ti.pdf</a>&#160;<a class="footnote-backref" href="#fnref:lm2940" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_HTML"></script>
+
+        <div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

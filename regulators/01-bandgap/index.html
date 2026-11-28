@@ -95,6 +95,10 @@
 <li>
     <a href="./" class="dropdown-item active" aria-current="page">1 原理：带隙基准</a>
 </li>
+                                    
+<li>
+    <a href="../02-ua78l05/" class="dropdown-item">2 μA78L05</a>
+</li>
                                 </ul>
                             </li>
                             <li class="nav-item">
@@ -109,7 +113,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" href="../../about/" class="nav-link">
+                                <a rel="next" href="../02-ua78l05/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -187,7 +191,7 @@ V_\mathrm{OUT} = V_\mathrm{BE(on)} + M V_\mathrm{T}, \qquad M \approx \frac{2\ \
 </script>
 </p>
 <figure id="fig-gray-meyer">
-<p><img alt="图1-1" src="../img/ch1/gray-meyer-fig4-44.jpg" /></p>
+<p><img alt="图1-1" src="../img/ch1/gray-meyer-fig4-44.png" style="width: 832px" /></p>
 <figcaption>
 <p>图1-1　带隙基准的思路：<script type="math/tex">V_\mathrm{BE}</script> 与 <script type="math/tex">M</script> 倍的 <script type="math/tex">V_\mathrm{T}</script> 相加（Gray、Hurst、Lewis、Meyer《Analysis and Design of Analog Integrated Circuits》第316页Figure 4.44）</p>
 </figcaption>
@@ -204,7 +208,7 @@ V_\mathrm{OUT} = V_\mathrm{BE(on)} + M V_\mathrm{T}, \qquad M \approx \frac{2\ \
 换句话说，补偿好的带隙基准输出的就是 <script type="math/tex">V_\mathrm{BE}</script> 外推到0 K的值，也就是硅的带隙电压，“带隙基准”由此得名。
 <script type="math/tex">n</script> 取大了，黑线向右上倾斜，温度系数为正；取小了则为负。</p>
 <figure id="fig-camenzind">
-<p><img alt="图1-2" src="../img/ch1/camenzind-fig7-2.jpg" /></p>
+<p><img alt="图1-2" src="../img/ch1/camenzind-fig7-2.png" style="width: 471px" /></p>
 <figcaption>
 <p>图1-2　带隙基准的原理：<script type="math/tex">V_\mathrm{BE}</script> 加上 <script type="math/tex">n\Delta V_\mathrm{BE}</script>（Camenzind《Designing Analog Chips》Fig. 7-2）</p>
 </figcaption>
@@ -321,7 +325,7 @@ V_\mathrm{BE} = V_\mathrm{T} \ln\frac{I_\mathrm{E}}{I_\mathrm{S}}
 </p>
 <p><a href="#fig-ptat">图1-3</a>是产生PTAT电压的两种接法：左边两管面积相同，靠电流比；右边可以电流相同，靠面积比，也可以两者并用。
 集成电路里设定电流比要靠电阻比或电流镜，面积比则是在版图上画出来的，不需要额外的电流。
-后面要分析的芯片里，TL431的两个三极管面积之比是1:3（第6章），LM2940也是1:3（第3章）。</p>
+后面要分析的芯片里，TL431的两个三极管面积之比是1:3（第5章），LM2940也是1:3（<a href="../02-ua78l05/">第2章</a>）。</p>
 <figure id="fig-ptat">
 <p><img alt="图1-3" src="../img/ch1/ptat.svg" style="width: 479px" /></p>
 <figcaption>
@@ -448,7 +452,7 @@ V_{R_\mathrm{C}} = \frac{R_\mathrm{C}}{R_\mathrm{E}}\,\Delta V_\mathrm{BE}
 <p>两管电流相差10倍有点浪费，总电流789 μA，九成多花在 <script type="math/tex">Q_1</script> 上。
 第1.2节说过，面积比和电流比的作用相同。
 把 <script type="math/tex">Q_2</script> 的面积做成3倍，<script type="math/tex">R_1</script> 改为3 kΩ，电流比只需4左右：仿真得 <script type="math/tex">I_1</script> = 250.7 μA，<script type="math/tex">I_2</script> = 63.4 μA，<script type="math/tex">\Delta V_\mathrm{BE}</script> = 63.99 mV，与原来几乎一样，温度系数1.846 mV/°C，总电流却降到314 μA，只有原来的四成。
-后面分析的TL431就是靠面积比来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的（第6章）。</p>
+后面分析的TL431就是靠面积比来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的（第5章）。</p>
 <h3 id="widlar">Widlar带隙基准</h3>
 <p>在<a href="#fig-widlar-source">图1-5</a>(b)的基础上再加一个三极管 <script type="math/tex">Q_3</script>，用它的 <script type="math/tex">V_\mathrm{BE}</script> 把 <script type="math/tex">Q_2</script> 的集电极电压固定下来，就得到了<a href="#fig-widlar-bandgap">图1-6</a>的带隙基准。
 这正是Widlar在National的应用笔记AN-42里的Figure 1<sup id="fnref:an42"><a class="footnote-ref" href="#fn:an42">6</a></sup>，阻值也照抄：<script type="math/tex">R_1=R_\mathrm{E}=600</script> Ω，<script type="math/tex">R_\mathrm{C}=6</script> kΩ。
@@ -564,9 +568,9 @@ V_\mathrm{OUT} = V_\mathrm{BE1} + 2\frac{R_1}{R_2}\Delta V_\mathrm{BE} = V_\math
 <p><a href="#fig-lt1083">图1-10</a>是低压差稳压器LT1083的内部电路<sup id="fnref:lt1083"><a class="footnote-ref" href="#fn:lt1083">14</a></sup>，红框里就是Brokaw型的带隙基准：上面一个镜像电流源让两管电流相等，下面左边的三极管画了两个发射极，表示面积大。
 右边一大块在我看来都属于运放，它调整输出，使 <script type="math/tex">V_\mathrm{OUT}</script> 与 <script type="math/tex">V_\mathrm{ADJ}</script> 之差等于参考电压。
 AMS1117的框图与LT1083一模一样<sup id="fnref:ams1117"><a class="footnote-ref" href="#fn:ams1117">8</a></sup>，LM317的带隙基准也是Brokaw型的<sup id="fnref:lm317"><a class="footnote-ref" href="#fn:lm317">9</a></sup>。
-第4章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。</p>
+第3章的μA7805虽然用的是Widlar型的带隙基准，也是这样反着用的。</p>
 <figure id="fig-lt1083">
-<p><img alt="图1-10" src="../img/ch1/lt1083.jpg" /></p>
+<p><img alt="图1-10" src="../img/ch1/lt1083.png" style="width: 1050px" /></p>
 <figcaption>
 <p>图1-10　LT1083的内部电路，红框是带隙基准，为笔者所加（Linear Technology LT1083/LT1084/LT1085手册Block Diagram）</p>
 </figcaption>
@@ -642,14 +646,14 @@ Widlar电路的顶点在53 °C，套这个公式得1.243 V，与仿真的1.3
 它的手册说输出随温度的变化“consistently follows the S-curve”，见<a href="#fig-ad581">图1-11</a><sup id="fnref:ad581"><a class="footnote-ref" href="#fn:ad581">10</a></sup>：从 <script type="math/tex">-55</script> °C到125 °C，输出在9.996 V到10.004 V之间，左端低、右端高，中间先升后降。
 在我看来这说明它的二次项已经补偿掉了，剩下的是三次项。</p>
 <figure id="fig-ad581">
-<p><img alt="图1-11" src="../img/ch1/ad581-fig5.jpg" /></p>
+<p><img alt="图1-11" src="../img/ch1/ad581-fig5.png" style="width: 504px" /></p>
 <figcaption>
 <p>图1-11　AD581的输出电压随温度的变化，S形曲线（AD581手册Figure 5）</p>
 </figcaption>
 </figure>
 <p>TI的REF34是现在的精密基准，<a href="#fig-ref34">图1-12</a>的曲线在25 °C到75 °C之间几乎是平的，既不像抛物线，也不像S形，看起来二次、三次甚至更高次的项都补偿过了<sup id="fnref:ref34"><a class="footnote-ref" href="#fn:ref34">11</a></sup>。</p>
 <figure id="fig-ref34">
-<p><img alt="图1-12" src="../img/ch1/ref34-fig8-3.jpg" /></p>
+<p><img alt="图1-12" src="../img/ch1/ref34-fig8-3.png" style="width: 531px" /></p>
 <figcaption>
 <p>图1-12　REF34的输出电压精度随温度的变化（TI REF34-Q1手册Figure 8-3）</p>
 </figcaption>
@@ -686,7 +690,7 @@ Widlar早先反对这样做，理由之一是调整管发热会让芯片温度�
 这个电压比1.205 V高30多mV。
 Widlar在论文里说，要温度漂移最小，实际的输出要设得比理论值略高一些，以补偿推导中没有考虑的低阶项，这与第1.5节的<a href="#eq-vref-zero-tc">式(1-16)</a>是一回事。</p>
 <figure id="fig-widlar1971-fig3">
-<p><img alt="图1-13" src="../img/ch1/widlar1971-fig3.jpg" /></p>
+<p><img alt="图1-13" src="../img/ch1/widlar1971-fig3.png" style="width: 458px" /></p>
 <figcaption>
 <p>图1-13　Widlar带隙基准的温度特性（Widlar 1971年论文Fig. 3）</p>
 </figcaption>
@@ -696,9 +700,9 @@ Widlar在论文里说，要温度漂移最小，实际的输出要设得比理�
 输出到地之间串着 <script type="math/tex">Q_3</script>、<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script> 三个二极管接法的三极管，再加上 <script type="math/tex">Q_8</script> 的发射结，一共4个 <script type="math/tex">V_\mathrm{BE}</script>，这是负温度系数的部分；
 <script type="math/tex">Q_6</script> 的电流密度比 <script type="math/tex">Q_7</script> 大得多，<script type="math/tex">R_4</script> 上是 <script type="math/tex">\Delta V_\mathrm{BE}</script>，<script type="math/tex">R_3</script> 上的电压与它成正比，这是正温度系数的部分。
 两部分加起来约为带隙电压的4倍，正好是5 V左右。
-第4章的μA7805也是4个 <script type="math/tex">V_\mathrm{BE}</script>，而National自己后来的LM340（LM7805）用的是3个 <script type="math/tex">V_\mathrm{BE}</script> 再加分压电阻，第5章再比较。</p>
+第3章的μA7805也是4个 <script type="math/tex">V_\mathrm{BE}</script>，而National自己后来的LM340（LM7805）用的是3个 <script type="math/tex">V_\mathrm{BE}</script> 再加分压电阻，第4章再比较。</p>
 <figure id="fig-an42-fig2">
-<p><img alt="图1-14" src="../img/ch1/an42-fig2.jpg" /></p>
+<p><img alt="图1-14" src="../img/ch1/an42-fig2.png" style="width: 424px" /></p>
 <figcaption>
 <p>图1-14　LM109的简化电路，输出电压由4个 <script type="math/tex">V_\mathrm{BE}</script> 和 <script type="math/tex">R_3</script> 上的电压组成（AN-42 Figure 2）</p>
 </figcaption>
