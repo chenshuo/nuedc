@@ -2,74 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://nuedc.org/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/741/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/about/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/bjt-basics/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/bjt-circuits/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/books/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/datasheets/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/diode/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/notes/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/problems/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/rc4558/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/regulator/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/ngspyce/__init__/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/ngspyce/ngspyce/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/ngspyce/sharedspice/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/regulators/01-bandgap/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/regulators/02-ua78l05/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
     </url>
     <url>
          <loc>https://nuedc.org/regulators/03-ua7805/</loc>
-         <lastmod>2026-11-28</lastmod>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://nuedc.org/regulators/04-lm7805/</loc>
+         <lastmod>2026-11-29</lastmod>
     </url>
 </urlset>

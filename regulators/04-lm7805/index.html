@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="陈硕">
+        <link rel="canonical" href="https://nuedc.org/regulators/04-lm7805/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>第4章：LM7805 - 全国大学生电子设计竞赛</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../extra.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF122GXJGS"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', "G-KF122GXJGS");
+        </script>
+   
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0584609129354619" crossorigin="anonymous"></script>
+
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">全国大学生电子设计竞赛</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">首页</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../problems/" class="nav-link">历届试题</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../datasheets/" class="nav-link">器件手册</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">资料笔记</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../notes/" class="dropdown-item">资料</a>
+</li>
+                                    
+<li>
+    <a href="../../regulator/" class="dropdown-item">稳压与基准</a>
+</li>
+                                    
+<li>
+    <a href="../../741/" class="dropdown-item">741 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../rc4558/" class="dropdown-item">RC4558 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-circuits/" class="dropdown-item">定性使用 BJT 三极管</a>
+</li>
+                                    
+<li>
+    <a href="../../diode/" class="dropdown-item">二极管基础知识复习</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-basics/" class="dropdown-item">BJT 三极管基础知识复习</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">集成稳压IC</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../01-bandgap/" class="dropdown-item">第1章：带隙基准原理</a>
+</li>
+                                    
+<li>
+    <a href="../02-ua78l05/" class="dropdown-item">第2章：μA78L05</a>
+</li>
+                                    
+<li>
+    <a href="../03-ua7805/" class="dropdown-item">第3章：μA7805</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">第4章：LM7805</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../about/" class="nav-link">关于</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                            <li class="nav-item">
+                                <a rel="prev" href="../03-ua7805/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../about/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/chenshuo/nuedc" class="nav-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#4-lm7805" class="nav-link">第4章 LM7805</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#41-lm109lm340" class="nav-link">4.1 来历：从LM109到LM340</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#42" class="nav-link">4.2 读图</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#43" class="nav-link">4.3 电路组成与负反馈</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#44" class="nav-link">4.4 手算直流工作点</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#45" class="nav-link">4.5 手算温度系数</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#46" class="nav-link">4.6 仿真</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#47-7805" class="nav-link">4.7 两颗7805的对比</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="4-lm7805">第4章 LM7805</h1>
+<p>本章没有对应的视频：讲课的材料我准备好了，一直没有机会录，这里是第一次发表。</p>
+<p>LM7805是National公司的5 V三端稳压器，和<a href="../03-ua7805/">第3章</a>的μA7805引脚相同、指标相近，可以直接互换，内部电路却很不一样。
+最主要的差别在基准：μA7805的参考电压由4个 <script type="math/tex">V_\mathrm{BE}</script> 和一个正温度系数的电压组成，约5 V，输出几乎不用分压；LM7805只用3个 <script type="math/tex">V_\mathrm{BE}</script>，参考电压约4 V，再由电阻分压得到5 V。
+本章先讲它的来历和电路图的版本，再按<a href="../03-ua7805/">第3章</a>的顺序分析电路、手算工作点和温度系数、与仿真对照，最后把两颗7805放在一起比较。
+对历史不感兴趣的读者，可以直接跳到<a href="#fig-lm7805">图4-3</a>看完整的电路，接着从第4.2节往下读。</p>
+<h2 id="41-lm109lm340">4.1 来历：从LM109到LM340</h2>
+<p>National的第一颗三端稳压器是Widlar设计的LM109，只有5 V一种输出，基准是4个 <script type="math/tex">V_\mathrm{BE}</script> 加上 <script type="math/tex">R_3</script> 上的电压，没有分压电阻（<a href="../01-bandgap/">第1章</a>第1.6节）。
+1972年的National线性电路手册收录了LM340<sup id="fnref:ns1972"><a class="footnote-ref" href="#fn:ns1972">1</a></sup>，输出电压有5 V、6 V、8 V、12 V、15 V、18 V、24 V七种，与Fairchild 1971年推出的μA7800系列对应。
+LM140是同一电路的军用温度范围型号。
+后来National也照Fairchild的叫法出了LM78XX系列，LM7800就是LM340的马甲，芯片还是这一颗（型号的来历见第4.7节末的旁注）。
+LM340的设计者是George Cleveland，Bob Pease在1995年的专栏文章里写道<sup id="fnref:pease95"><a class="footnote-ref" href="#fn:pease95">2</a></sup>：</p>
+<blockquote>
+<p>We also had an LM140, designed by George Cleveland. It had a much smaller die size and would do at 1.5 A at room temperature, but only 1 A at all temperatures. It was designed to be competitive commercially, especially when competing with Fairchild's UA7805.</p>
+</blockquote>
+<p>1974年3月，National发表了介绍LM340内部电路的应用笔记AN-103<sup id="fnref:an103"><a class="footnote-ref" href="#fn:an103">3</a></sup>，署名是Nello Sevastopoulos、George Cleveland和Jim Sherwin，后来重印的版本只留了Cleveland一个人的名字。
+其中讲基准的一段是：</p>
+<blockquote>
+<p>Here (<script type="math/tex">J_\mathrm{Q2}</script>, <script type="math/tex">J_\mathrm{Q3}</script>) &gt; (<script type="math/tex">J_\mathrm{Q4}</script>, <script type="math/tex">J_\mathrm{Q5}</script>) and a positive TC <script type="math/tex">\Delta V_\mathrm{BE}</script> appears across R6. This is amplified by 17, (R6/R6 = 17) and is temperature compensated by the <script type="math/tex">V_\mathrm{BE}</script> of Q6, Q7, Q8 to develop the reference voltage. R17 is changed to get the various fixed output voltages.</p>
+</blockquote>
+<p>括号里的R6/R6应为R7/R6，那一版的 <script type="math/tex">R_7</script> 是17 kΩ，<script type="math/tex">R_6</script> 是1 kΩ。
+也就是说，<script type="math/tex">R_6</script> 上的电压与 <script type="math/tex">\Delta V_\mathrm{BE}</script> 成正比，放大17倍后与 <script type="math/tex">Q_6</script>、<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 三个 <script type="math/tex">V_\mathrm{BE}</script> 相加，得到参考电压；输出电压再由 <script type="math/tex">R_{17}</script> 和下面的电阻分压后反馈，换一个 <script type="math/tex">R_{17}</script> 就是另一种输出电压。</p>
+<p>从LM109到LM340，基准少了一个 <script type="math/tex">V_\mathrm{BE}</script>，多了分压电阻。
+John Linsley Hood 1982年在 <em>Wireless World</em> 上介绍LM109的文章里<sup id="fnref:jlh1982"><a class="footnote-ref" href="#fn:jlh1982">4</a></sup>，对这一步有一个解释：</p>
+<blockquote>
+<p>the success of this design was such that it was extended to cover higher-output fixed voltage units, such as the 78** and 78M** series, covering the voltage range 5-24 volts, by the simple expedient of replacing the upper two diodes in the voltage reference chain (<script type="math/tex">\mathrm{Tr}_{11}</script> and <script type="math/tex">\mathrm{Tr}_{12}</script> in Fig. 5), by a conventional voltage divider, as in Fig. 1 (<script type="math/tex">R_a</script> and <script type="math/tex">R_b</script>), and an emitter follower output, (<script type="math/tex">\mathrm{Tr}_x</script>).</p>
+</blockquote>
+<p>去掉两个二极管，加一个射极跟随器 <script type="math/tex">\mathrm{Tr}_x</script>，基准链上净少一个 <script type="math/tex">V_\mathrm{BE}</script>，见<a href="#fig-jlh1982-fig12">图4-1</a>。
+这是他对演变过程的推想，并不是National的资料，阻值也只标了一个；不过思路与LM340一致。
+为什么要从4个 <script type="math/tex">V_\mathrm{BE}</script> 改成3个，第4.7节再讨论。</p>
+<figure id="fig-jlh1982-fig12">
+<p><img alt="图4-1" src="../img/ch4/jlh1982-fig12.png" style="width: 676px" /></p>
+<figcaption>
+<p>图4-1　Linsley Hood对LM109的修改，输出电压由分压电阻 <script type="math/tex">R_a</script>、<script type="math/tex">R_b</script> 决定（<em>Wireless World</em> 1982年3月，Fig. 12）</p>
+</figcaption>
+</figure>
+<p>LM340的电路图前后有两版。
+1972年的手册和1974年的AN-103是前一版，16个三极管，<script type="math/tex">R_7</script> 是17 kΩ。
+1980年的National线性电路手册里，两版同时出现<sup id="fnref:ns1980"><a class="footnote-ref" href="#fn:ns1980">8</a></sup>：LM78XX系列（第1-136页）仍是前一版；LM140/LM340系列（第1-79页）是后一版，见<a href="#fig-ns1980-lm340">图4-2</a>，18个三极管，<script type="math/tex">R_7</script> 改成了16.5 kΩ，启动电路和保护电路也改了。
+两版的基准和误差放大器（<script type="math/tex">Q_2</script> 到 <script type="math/tex">Q_{10}</script>，<script type="math/tex">R_2</script> 到 <script type="math/tex">R_9</script>）直流结构相同，阻值除 <script type="math/tex">R_7</script> 外也相同，我认为是同一颗芯片前后的修订，两份手册没有同步更新。
+本章分析后一版，SPICE模型也是按它建立的<sup id="fnref:kafana"><a class="footnote-ref" href="#fn:kafana">9</a></sup>，手册上没有标的 <script type="math/tex">R_{20}</script> 取640 Ω。</p>
+<figure id="fig-ns1980-lm340">
+<p><img alt="图4-2" src="../img/ch4/ns1980-lm340.png" style="width: 879px" /></p>
+<figcaption>
+<p>图4-2　LM140/LM340的等效电路（National 1980年《Linear Databook》第1-79页）</p>
+</figcaption>
+</figure>
+<h2 id="42">4.2 读图</h2>
+<p><a href="#fig-lm7805">图4-3</a>是按1980年的版本重画的电路，编号和阻值照抄。
+按功能，大致可以分成四块。
+<script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_{10}</script> 是带隙基准和误差放大器，参考电压在 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_6</script> 的基极，也就是 <script type="math/tex">R_{20}</script>、<script type="math/tex">R_{21}</script> 的分压点。
+<script type="math/tex">Q_{11}</script> 是PNP电流镜，给 <script type="math/tex">Q_{15}</script>、<script type="math/tex">Q_{16}</script> 组成的达林顿输出管提供基极电流。
+<script type="math/tex">Q_{13}</script> 是过热保护，<script type="math/tex">Q_{14}</script> 是限流，<script type="math/tex">R_{16}</script> 是电流采样电阻，<script type="math/tex">D_2</script>、<script type="math/tex">R_{17}</script> 在输入输出压差大时降低限流值。
+<script type="math/tex">D_1</script>、<script type="math/tex">R_1</script>、<script type="math/tex">Q_{12}</script> 产生一个与输入电压基本无关的电压，经 <script type="math/tex">R_{12}</script>、<script type="math/tex">R_{11}</script>、<script type="math/tex">R_{13}</script> 分压，给启动用的 <script type="math/tex">Q_{17}</script>、<script type="math/tex">Q_{18}</script> 和过热保护的 <script type="math/tex">Q_{13}</script> 提供基极电压。</p>
+<p>输入10 V、负载100 Ω时，输出5.003 V，参考电压4.025 V；<script type="math/tex">Q_{13}</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 只有316 mV，<script type="math/tex">Q_{14}</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 只有167 mV，都截止；<script type="math/tex">Q_{18}</script> 也截止，它只在启动时起作用，第4.6节再看。</p>
+<figure id="fig-lm7805">
+<p><img alt="图4-3" src="../img/ch4/lm7805.svg" style="width: 763px" /></p>
+<figcaption>
+<p>图4-3　按National 1980年的版本重画的LM7805，<script type="math/tex">R_{20}</script> 手册上没有标值，仿真取640 Ω</p>
+</figcaption>
+</figure>
+<p>两版电路的编号也支持“同一颗芯片的修订”这个看法。
+前一版的三极管是 <script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_{16}</script>，后一版多出来的两个是 <script type="math/tex">Q_{17}</script>、<script type="math/tex">Q_{18}</script>，编号接在最后，其余的位置和作用大体不变。
+电阻 <script type="math/tex">R_2</script> 到 <script type="math/tex">R_{10}</script>、<script type="math/tex">R_{14}</script> 到 <script type="math/tex">R_{16}</script> 的编号两版也相同（<script type="math/tex">R_{10}</script>、<script type="math/tex">R_{14}</script> 到 <script type="math/tex">R_{16}</script> 的阻值改了）；其余的电阻因为增删元件重排了编号，输出分压电阻从前一版的 <script type="math/tex">R_{17}</script>、<script type="math/tex">R_{18}</script> 顺延成了 <script type="math/tex">R_{20}</script>、<script type="math/tex">R_{21}</script>。
+看来修订时保留了核心部分的编号，只给新加的元件接着往后编。</p>
+<h2 id="43">4.3 电路组成与负反馈</h2>
+<p><a href="#fig-lm7805-a">图4-4</a>是LM7805的直流通路，省略了启动和保护电路。
+<script type="math/tex">Q_{15}</script>、<script type="math/tex">Q_{16}</script> 合画成一个三极管，<script type="math/tex">Q_1</script> 上面的 <script type="math/tex">Q_{17}</script> 没有画；<script type="math/tex">Q_{10}</script> 和 <script type="math/tex">R_9</script> 也没有画，<script type="math/tex">Q_8</script> 的集电极用虚线连到 <script type="math/tex">R_{10}</script> 的下端。
+26 Ω的 <script type="math/tex">R_3</script> 接在 <script type="math/tex">R_2</script> 的下端与 <script type="math/tex">Q_3</script> 的集电极之间，图上也省略了，后面会看到它的压降不能忽略。
+图上 <script type="math/tex">R_6</script>、<script type="math/tex">R_7</script> 旁标的 <script type="math/tex">2\Delta V_\mathrm{BE}</script>、<script type="math/tex">33\Delta V_\mathrm{BE}</script> 是我讲义里的粗略写法：两个 <script type="math/tex">\Delta V_\mathrm{BE}</script> 看成相等，不计 <script type="math/tex">R_3</script>，<script type="math/tex">2\times 16.5=33</script>；准确的计算见第4.4节。</p>
+<figure id="fig-lm7805-a">
+<p><img alt="图4-4" src="../img/ch4/lm7805-a.svg" style="width: 473px" /></p>
+<figcaption>
+<p>图4-4　LM7805的直流通路，省略了启动、保护电路以及 <script type="math/tex">Q_{10}</script>、<script type="math/tex">Q_{17}</script>、<script type="math/tex">R_3</script>、<script type="math/tex">R_9</script>
+</p>
+</figcaption>
+</figure>
+<p>各部分的作用如下，数字是输入10 V、负载100 Ω时的仿真值。</p>
+<ul>
+<li>
+<script type="math/tex">Q_{15}</script>、<script type="math/tex">Q_{16}</script> 接成达林顿管，是输出调整管。</li>
+<li>
+<script type="math/tex">Q_{11}</script> 是PNP镜像电流源，输出1.427 mA，其中1.412 mA经 <script type="math/tex">R_{10}</script>、<script type="math/tex">Q_{10}</script> 流到地，进入 <script type="math/tex">Q_{15}</script> 基极的只有15 μA。</li>
+<li>
+<script type="math/tex">Q_1</script> 是射极跟随器，基极接参考电压，发射极给 <script type="math/tex">Q_2</script>、<script type="math/tex">R_2</script> 供电，集电极电流1.481 mA是 <script type="math/tex">Q_{11}</script> 电流镜的输入。</li>
+<li>
+<script type="math/tex">Q_2</script> 到 <script type="math/tex">Q_5</script>、<script type="math/tex">R_2</script> 到 <script type="math/tex">R_6</script> 产生正温度系数的电压：<script type="math/tex">Q_2</script> 与 <script type="math/tex">Q_4</script>、<script type="math/tex">Q_3</script> 与 <script type="math/tex">Q_5</script> 是两对电流不等的三极管，两个 <script type="math/tex">\Delta V_\mathrm{BE}</script> 叠加在 <script type="math/tex">R_6</script> 上，第4.4节计算电流比。</li>
+<li>
+<script type="math/tex">Q_6</script>、<script type="math/tex">R_7</script>、<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 串起来构成参考电压；<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 接成达林顿管，同时也是误差放大器。<script type="math/tex">Q_9</script>、<script type="math/tex">R_8</script> 是 <script type="math/tex">Q_7</script> 发射极的泄流支路。</li>
+<li>
+<script type="math/tex">Q_{10}</script> 是PNP射极跟随器，把误差放大器的输出变成 <script type="math/tex">R_{10}</script> 上的电流，从 <script type="math/tex">Q_{11}</script> 的输出电流中分走一部分。</li>
+</ul>
+<p>参考电压是 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_6</script> 的基极电压，即 <script type="math/tex">R_{20}</script>、<script type="math/tex">R_{21}</script> 的分压点。
+从 <script type="math/tex">Q_6</script> 的基极往下，依次是 <script type="math/tex">Q_6</script> 的发射结、<script type="math/tex">R_7</script>、<script type="math/tex">Q_7</script> 和 <script type="math/tex">Q_8</script> 的发射结，到地：</p>
+<p><span id="eq-lm7805-vref"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{REF} = V_\mathrm{BE6} + V_\mathrm{R7} + V_\mathrm{BE7} + V_\mathrm{BE8},\qquad
+V_\mathrm{R7} \approx \frac{R_7}{R_6}\,V_\mathrm{R6}
+\tag{4-1}
+</script>
+</p>
+<p>
+<script type="math/tex">R_6</script> 上的电压决定 <script type="math/tex">Q_5</script> 的电流，这个电流流过 <script type="math/tex">R_7</script>，所以 <script type="math/tex">R_7</script> 上的电压是 <script type="math/tex">R_6</script> 上的 <script type="math/tex">R_7/R_6=16.5</script> 倍。
+<script type="math/tex">R_6</script> 上的电压由两对三极管的 <script type="math/tex">\Delta V_\mathrm{BE}</script> 组成，从地出发，经 <script type="math/tex">Q_3</script>、<script type="math/tex">Q_2</script> 的发射结到 <script type="math/tex">R_2</script> 的下端，再经 <script type="math/tex">R_3</script>、<script type="math/tex">Q_4</script> 和 <script type="math/tex">Q_5</script> 的发射结回到 <script type="math/tex">R_6</script> 的上端：</p>
+<p><span id="eq-lm7805-vr6"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{R6} = (V_\mathrm{BE2} - V_\mathrm{BE4}) + (V_\mathrm{BE3} - V_\mathrm{BE5}) - V_\mathrm{R3}
+\tag{4-2}
+</script>
+</p>
+<p>这就是AN-103说的“<script type="math/tex">\Delta V_\mathrm{BE}</script> appears across R6”和“amplified by 17”；正温度系数的电压与 <script type="math/tex">Q_6</script>、<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 三个 <script type="math/tex">V_\mathrm{BE}</script> 相加，得到参考电压。
+仿真的参考电压是4.025 V，其中 <script type="math/tex">V_\mathrm{BE6}</script> 是777.0 mV，<script type="math/tex">R_7</script> 上是1754.4 mV，<script type="math/tex">V_\mathrm{BE7}</script>、<script type="math/tex">V_\mathrm{BE8}</script> 分别是712.2 mV和781.2 mV。
+<script type="math/tex">R_6</script> 上是107.4 mV，由67.6 mV和60.7 mV两个 <script type="math/tex">\Delta V_\mathrm{BE}</script> 减去 <script type="math/tex">R_3</script> 上的20.9 mV得到；<script type="math/tex">R_7</script> 与 <script type="math/tex">R_6</script> 上的电压之比是16.34，比16.5略小，因为流过 <script type="math/tex">R_6</script> 的是 <script type="math/tex">Q_5</script> 的发射极电流，比集电极电流多了 <script type="math/tex">Q_5</script> 的基极电流。
+这几个 <script type="math/tex">V_\mathrm{BE}</script> 都比0.65 V大不少，原因见第4.4节。</p>
+<p>负反馈的过程是这样的：假如负载加重，输出电压下降，<script type="math/tex">Q_6</script> 的基极电压随之下降。
+<script type="math/tex">R_7</script> 上的电压由 <script type="math/tex">R_6</script> 上的电压决定，基本不变，于是 <script type="math/tex">Q_7</script> 的基极电压下降，<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 的电流减小，<script type="math/tex">Q_{10}</script> 的基极电压升高，<script type="math/tex">R_{10}</script> 上的电压和电流减小，<script type="math/tex">Q_{11}</script> 的输出电流有更多进入 <script type="math/tex">Q_{15}</script> 的基极，输出电压回升：</p>
+<p>
+<script type="math/tex; mode=display">
+V_\mathrm{OUT}\downarrow,\ V_\mathrm{B6}\downarrow,\ V_\mathrm{B7}\downarrow,\ I_\mathrm{C7}+I_\mathrm{C8}\downarrow\downarrow,\ V_\mathrm{B10}\uparrow\uparrow,\ I_\mathrm{E10}\downarrow,\ I_\mathrm{B15}\uparrow,\ I_\mathrm{E16}\uparrow\uparrow,\ V_\mathrm{OUT}\uparrow
+</script>
+</p>
+<p>负载从1 kΩ换成100 Ω，仿真的输出只下降了0.037 mV，参考电压下降0.030 mV；<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 的电流合计减小0.134 μA，<script type="math/tex">Q_{10}</script> 的基极电压却升高了101 mV，发射极电流减小7.22 μA，<script type="math/tex">Q_{15}</script> 的基极电流增加7.25 μA，发射极电流增加587 μA，其中555 μA进入 <script type="math/tex">Q_{16}</script> 的基极。
+<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 这一级的增益这么大，是因为它的负载阻抗很高。
+<script type="math/tex">R_9</script> 接在 <script type="math/tex">Q_{10}</script> 的基极和发射极之间，两端电压就是 <script type="math/tex">Q_{10}</script> 的 <script type="math/tex">V_\mathrm{EB}</script>，基本不变，所以 <script type="math/tex">R_9</script> 的电流几乎恒定：<script type="math/tex">Q_{10}</script> 的基极电压变了101 mV，<script type="math/tex">R_9</script> 的电流只变了0.045 μA，相当于2.3 MΩ的电阻，而 <script type="math/tex">R_9</script> 本身只有4 kΩ。
+这种接法叫自举（bootstrap）。</p>
+<p>和μA7805一样，LM7805也没有一个单独的参考电压节点：<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 一方面放大误差信号，一方面它们的 <script type="math/tex">V_\mathrm{BE}</script> 又是参考电压的一部分，也是把带隙基准“反着用”。</p>
+<h2 id="44">4.4 手算直流工作点</h2>
+<p>手算的假设和第3.4节相同：所有三极管的 <script type="math/tex">V_\mathrm{BE}\approx 0.65</script> V，忽略基极电流，27 °C时 <script type="math/tex">V_\mathrm{T}</script> = 25.86 mV。
+和μA7805不同，这里要算两对三极管的电流比，思路是看每个三极管的电流由哪个电阻决定：<script type="math/tex">R_4</script> 决定 <script type="math/tex">Q_2</script> 的电流，<script type="math/tex">R_5</script> 决定 <script type="math/tex">Q_4</script> 的电流，<script type="math/tex">R_2</script> 决定 <script type="math/tex">Q_3</script> 的电流，<script type="math/tex">R_7</script> 决定 <script type="math/tex">Q_5</script> 的电流。</p>
+<ol>
+<li>
+<script type="math/tex">Q_2</script> 的发射极电流流过 <script type="math/tex">R_4</script>，<script type="math/tex">R_4</script> 上的电压是 <script type="math/tex">V_\mathrm{BE3}</script>；<script type="math/tex">Q_4</script> 的发射极电流流过 <script type="math/tex">R_5</script>，<script type="math/tex">R_5</script> 上的电压是 <script type="math/tex">V_\mathrm{BE5}</script> 加上 <script type="math/tex">R_6</script> 上的电压，先忽略后者。两个电阻上的电压近似相等，所以 <script type="math/tex">I_\mathrm{E2}/I_\mathrm{E4}\approx R_5/R_4=10.08</script>，<script type="math/tex">V_\mathrm{BE2}-V_\mathrm{BE4}=V_\mathrm{T}\ln 10.08\approx 59.8</script> mV。</li>
+<li>
+<script type="math/tex">R_2</script> 的上端是 <script type="math/tex">V_\mathrm{REF}-V_\mathrm{BE1}</script>，下端是 <script type="math/tex">V_\mathrm{BE2}+V_\mathrm{BE3}</script>；<script type="math/tex">R_7</script> 的上端是 <script type="math/tex">V_\mathrm{REF}-V_\mathrm{BE6}</script>，下端是 <script type="math/tex">V_\mathrm{BE7}+V_\mathrm{BE8}</script>。各管的 <script type="math/tex">V_\mathrm{BE}</script> 都取0.65 V，两个电阻上的电压相等。<script type="math/tex">R_2</script> 的电流流进 <script type="math/tex">Q_3</script> 的集电极，<script type="math/tex">R_7</script> 的电流就是 <script type="math/tex">Q_5</script> 的集电极电流，所以 <script type="math/tex">I_\mathrm{C3}/I_\mathrm{C5}\approx R_7/R_2=8.68</script>，<script type="math/tex">V_\mathrm{BE3}-V_\mathrm{BE5}=V_\mathrm{T}\ln 8.68\approx 55.9</script> mV。</li>
+<li>按<a href="#eq-lm7805-vr6">式(4-2)</a>，不计 <script type="math/tex">R_3</script>，<script type="math/tex">V_\mathrm{R6}=V_\mathrm{T}\ln\dfrac{R_5R_7}{R_4R_2}=V_\mathrm{T}\ln 87.6\approx 115.7</script> mV。</li>
+<li>
+<script type="math/tex">V_\mathrm{R7}=16.5V_\mathrm{R6}\approx 1.909</script> V，<script type="math/tex">V_\mathrm{REF}\approx 1.909+3\times 0.65\approx 3.86</script> V。</li>
+</ol>
+<p>我的讲义和英文笔记就算到这一步。
+注意第2步得出的电流比与参考电压无关：<script type="math/tex">R_2</script> 和 <script type="math/tex">R_7</script> 上的电压同升同降。</p>
+<p>
+<script type="math/tex">R_3</script> 只有26 Ω，看起来可以忽略，其实不然。
+<script type="math/tex">R_3</script> 上流过的是 <script type="math/tex">R_2</script> 的电流，<script type="math/tex">I_\mathrm{R2}\approx V_\mathrm{R7}/R_2</script>，所以 <script type="math/tex">R_3</script> 上的电压是 <script type="math/tex">\dfrac{R_3}{R_2}V_\mathrm{R7}=\dfrac{R_3R_7}{R_2R_6}V_\mathrm{R6}\approx 0.226V_\mathrm{R6}</script>，与 <script type="math/tex">V_\mathrm{R6}</script> 成正比，代入<a href="#eq-lm7805-vr6">式(4-2)</a>：</p>
+<p><span id="eq-lm7805-vr6-hand"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{R6} = \frac{V_\mathrm{T}\ln\dfrac{R_5R_7}{R_4R_2}}{1+\dfrac{R_3R_7}{R_2R_6}} = \frac{115.7\ \mathrm{mV}}{1.226} \approx 94.4\ \mathrm{mV}
+\tag{4-3}
+</script>
+</p>
+<p>
+<script type="math/tex">R_3</script> 上是21.3 mV，<script type="math/tex">R_2</script> 的电流是0.820 mA，<script type="math/tex">V_\mathrm{R7}\approx 1.557</script> V，<script type="math/tex">V_\mathrm{REF}\approx 1.557+1.95\approx 3.51</script> V，比不计 <script type="math/tex">R_3</script> 时低了0.35 V。
+要输出5 V，<script type="math/tex">R_{20}=R_{21}(5/3.51-1)\approx 1.14</script> kΩ。</p>
+<p>仿真的参考电压是4.025 V（第4.3节），比手算高0.5 V；各管的 <script type="math/tex">V_\mathrm{BE}</script> 在0.71 V到0.78 V之间，<script type="math/tex">R_6</script> 上是107.4 mV，也都比手算大。
+主要原因是kafana模型的发射系数NF = 1.16。
+三极管的集电极电流是 <script type="math/tex">I_\mathrm{S}e^{V_\mathrm{BE}/(nV_\mathrm{T})}</script>，NF就是式中的 <script type="math/tex">n</script>；<script type="math/tex">n</script> = 1.16时，同样的电流比产生的 <script type="math/tex">\Delta V_\mathrm{BE}</script> 大16%，<script type="math/tex">V_\mathrm{BE}</script> 本身也大不少。
+把模型的NF改成1，其余不变，仿真的参考电压是3.458 V，<script type="math/tex">R_6</script> 上是92.6 mV，<script type="math/tex">R_7</script> 上是1.512 V，<script type="math/tex">V_\mathrm{BE6}</script> 是666 mV，与手算接近。
+NF = 1.16时的参考电压、<script type="math/tex">V_\mathrm{R6}</script>、<script type="math/tex">V_\mathrm{BE6}</script> 分别是NF = 1时的1.164、1.160、1.167倍，可见仿真比手算高，几乎全是NF的缘故。
+手册没有印 <script type="math/tex">R_{20}</script> 的阻值，模型取640 Ω，正好配合4.025 V的参考电压输出5 V；NF = 1时要1.19 kΩ才输出5 V。</p>
+<p>剩下的差别来自电流比：仿真的 <script type="math/tex">I_\mathrm{E2}/I_\mathrm{E4}</script> 是9.50，<script type="math/tex">I_\mathrm{C3}/I_\mathrm{C5}</script> 是7.57，NF是1还是1.16都一样，与NF无关。
+原因是第1、2步的“近似相等”不够准。
+以NF = 1为例，<script type="math/tex">R_5</script> 上的电压加上了 <script type="math/tex">R_6</script> 上的电压，是745 mV，而 <script type="math/tex">R_4</script> 上是705 mV。
+<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script>、<script type="math/tex">Q_3</script> 的电流比 <script type="math/tex">Q_6</script>、<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 大，<script type="math/tex">V_\mathrm{BE}</script> 也大，所以 <script type="math/tex">R_2</script> 上只有1331 mV，而 <script type="math/tex">R_7</script> 上是1512 mV。
+好在电流比在对数里，<script type="math/tex">R_6</script> 上的电压手算94.4 mV，仿真92.6 mV，差别不大。</p>
+<h2 id="45">4.5 手算温度系数</h2>
+<p>本节推导参考电压的温度系数，结论很简单：参考电压越接近 <script type="math/tex">3V_\mathrm{G0}\approx 3.62</script> V，温度系数越小。
+只关心结论的读者，可以跳过本节，直接读第4.6节。</p>
+<p>温度系数的算法和第3.5节相同。
+<a href="#eq-lm7805-vr6-hand">式(4-3)</a>里只有电阻比和 <script type="math/tex">V_\mathrm{T}</script>，所以 <script type="math/tex">R_6</script>、<script type="math/tex">R_7</script> 上的电压与绝对温度成正比，温度系数是 <script type="math/tex">V_\mathrm{R7}/T</script>；3个 <script type="math/tex">V_\mathrm{BE}</script> 的温度系数是 <script type="math/tex">3(V_\mathrm{BE}-V_\mathrm{G0})/T</script>，两者相加：</p>
+<p><span id="eq-lm7805-tempco"></span>
+<script type="math/tex; mode=display">
+\frac{\mathrm{d}V_\mathrm{REF}}{\mathrm{d}T} \approx \frac{V_\mathrm{REF}-3V_\mathrm{G0}}{T}
+\tag{4-4}
+</script>
+</p>
+<p>参考电压接近 <script type="math/tex">3V_\mathrm{G0}\approx 3.62</script> V时温度系数最小，μA7805则要接近 <script type="math/tex">4V_\mathrm{G0}</script>。
+手算的3.51 V比它低0.11 V，温度系数约为 <script type="math/tex">-0.36</script> mV/°C，折算到5 V输出是 <script type="math/tex">-0.51</script> mV/°C。
+1980年手册上LM140、LM340的5 V档，输出电压的平均温度系数典型值都是 <script type="math/tex">-0.6</script> mV/°C（输出5 mA）<sup id="fnref2:ns1980"><a class="footnote-ref" href="#fn:ns1980">8</a></sup>，与手算相近。
+如果不计 <script type="math/tex">R_3</script>，参考电压是3.86 V，比 <script type="math/tex">3V_\mathrm{G0}</script> 高，温度系数是 <script type="math/tex">+0.81</script> mV/°C，折算到5 V输出是 <script type="math/tex">+1.05</script> mV/°C，连符号都反了。
+所以 <script type="math/tex">R_3</script> 不能省略，它把参考电压拉低了0.35 V，也就把温度系数从正的拉到了负的。</p>
+<p>用仿真检验<a href="#eq-lm7805-tempco">式(4-4)</a>。
+NF = 1时，0到100 °C参考电压的温度系数是 <script type="math/tex">-0.554</script> mV/°C，由此推算温度系数为零的参考电压是 <script type="math/tex">3.458+300\times 0.000554\approx 3.624</script> V，即每个 <script type="math/tex">V_\mathrm{BE}</script> 外推到1.208 V，与 <script type="math/tex">V_\mathrm{G0}</script> 相符。
+kafana模型（NF = 1.16）的参考电压温度系数是 <script type="math/tex">-0.795</script> mV/°C，输出是 <script type="math/tex">-0.976</script> mV/°C；推算温度系数为零的参考电压是4.263 V，每个 <script type="math/tex">V_\mathrm{BE}</script> 外推到1.421 V，比 <script type="math/tex">V_\mathrm{G0}</script> 大了约18%。
+NF不但放大了 <script type="math/tex">V_\mathrm{BE}</script> 和 <script type="math/tex">\Delta V_\mathrm{BE}</script>，也放大了 <script type="math/tex">V_\mathrm{BE}</script> 外推到绝对零度的电压，所以kafana模型的温度系数不能直接拿来和手册比，第4.6节再谈。</p>
+<h2 id="46">4.6 仿真</h2>
+<p>下面把仿真结果与1980年手册上LM340-5.0的典型值对照（第1-77、1-78页）<sup id="fnref3:ns1980"><a class="footnote-ref" href="#fn:ns1980">8</a></sup>，除特别说明外，输入10 V，温度27 °C。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>条件</th>
+<th>仿真</th>
+<th>手册典型值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态电流</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 5 mA</td>
+<td>5.03 mA</td>
+<td>约5 mA（曲线），最大8 mA</td>
+</tr>
+<tr>
+<td>静态电流</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 1.5 A</td>
+<td>4.80 mA</td>
+<td></td>
+</tr>
+<tr>
+<td>压差</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 1 A</td>
+<td>1.94 V</td>
+<td>2.0 V</td>
+</tr>
+<tr>
+<td>压差</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 0.5 A</td>
+<td>1.78 V</td>
+<td></td>
+</tr>
+<tr>
+<td>压差</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 5 mA</td>
+<td>1.45 V</td>
+<td></td>
+</tr>
+<tr>
+<td>输入调整率</td>
+<td>
+<script type="math/tex">V_\mathrm{IN}</script> 7~25 V，<script type="math/tex">I_\mathrm{OUT}</script> 500 mA</td>
+<td>0.009 mV</td>
+<td>3 mV</td>
+</tr>
+<tr>
+<td>负载调整率</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 5 mA~1.5 A</td>
+<td>1.23 mV</td>
+<td>10 mV</td>
+</tr>
+</tbody>
+</table>
+<p>压差指输出比正常值低100 mV时的输入输出电压差。
+静态电流和压差与手册吻合，两项调整率仿真好得多。
+kafana模型的三极管没有设厄利电压（VAF），集电极电流不随 <script type="math/tex">V_\mathrm{CE}</script> 变化，输入电压的变化几乎传不到输出；模型里也没有封装引线和芯片上金属线的电阻。
+所以这个模型可以用来看工作点和各部分的作用，调整率的数值不能当真。</p>
+<h3 id="_1">启动电路</h3>
+<p><a href="#fig-lm7805-a">图4-4</a>省略的 <script type="math/tex">Q_{17}</script>、<script type="math/tex">Q_{18}</script> 是这一版新加的。
+<script type="math/tex">D_1</script> 是齐纳二极管，经 <script type="math/tex">R_1</script>（80 kΩ）供电，手册没有标它的击穿电压，1972年的版本标的是6.3 V，模型取5.6 V；<script type="math/tex">Q_{12}</script> 是射极跟随器，它的发射极电压（输入10 V时4.87 V）一方面接 <script type="math/tex">Q_{17}</script> 的基极，一方面经 <script type="math/tex">R_{12}</script>、<script type="math/tex">R_{11}</script>、<script type="math/tex">R_{13}</script> 分压，给 <script type="math/tex">Q_{18}</script>、<script type="math/tex">Q_{13}</script> 提供基极电压。
+<script type="math/tex">Q_{17}</script> 接在 <script type="math/tex">Q_1</script> 的集电极与 <script type="math/tex">Q_{11}</script> 电流镜的输入之间，是共基极接法，把 <script type="math/tex">Q_1</script> 的集电极固定在4.03 V左右，不随输入电压变化。
+<script type="math/tex">Q_{18}</script> 的集电极也接在 <script type="math/tex">Q_{11}</script> 电流镜的输入端，发射极经 <script type="math/tex">R_{18}</script> 接到 <script type="math/tex">Q_1</script> 的发射极。</p>
+<figure id="fig-lm7805-startup">
+<p><img alt="图4-5" src="../img/ch4/startup.svg" style="width: 922px" /></p>
+<figcaption>
+<p>图4-5　LM7805的启动过程：输入电压从0升到10 V，负载100 Ω（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>启动过程见<a href="#fig-lm7805-startup">图4-5</a>。
+输入电压低于3.4 V时，各管都不导通，输出为0。
+输入升到3.4 V以后，<script type="math/tex">Q_{18}</script> 开始导通，它的发射极电流经 <script type="math/tex">R_{18}</script> 流进 <script type="math/tex">Q_2</script> 到 <script type="math/tex">Q_5</script> 的基准部分，集电极电流经 <script type="math/tex">Q_{11}</script> 镜像后驱动输出管，输出电压慢慢升起来。
+<script type="math/tex">Q_{18}</script> 的电流最大只有7.24 μA，这时输入4.05 V，输出1.50 V。
+输入再升高一点，<script type="math/tex">Q_1</script> 导通，电流从0跳到374 μA，输出从1.50 V跳到2.56 V，<script type="math/tex">Q_{18}</script> 随即截止。
+此后输出跟着输入上升，输入超过6.45 V，输出与最终值相差不到100 mV。
+正常工作时，<script type="math/tex">Q_{18}</script> 的基极是2.21 V，发射极是3.18 V，发射结反偏约1 V，不影响电路，这就是第4.2节说的 <script type="math/tex">Q_{18}</script> 截止。</p>
+<h3 id="_2">保护电路</h3>
+<p>第4.2节说 <script type="math/tex">D_2</script>、<script type="math/tex">R_{17}</script> 在输入输出压差大时降低限流值，这里用仿真验证。
+<script type="math/tex">D_2</script> 也是齐纳二极管（模型取5.1 V），与 <script type="math/tex">R_{17}</script> 串联，从输入端接到 <script type="math/tex">Q_{14}</script> 的基极。
+输入输出压差超过6 V左右（AN-103也说6.0 V以下 <script type="math/tex">D_2</script> 中没有电流<sup id="fnref2:an103"><a class="footnote-ref" href="#fn:an103">3</a></sup>），<script type="math/tex">D_2</script> 击穿，电流经 <script type="math/tex">R_{17}</script>、<script type="math/tex">R_{14}</script> 流到 <script type="math/tex">Q_{16}</script> 的发射极，在 <script type="math/tex">R_{14}</script> 上产生附加的压降，与 <script type="math/tex">R_{16}</script> 上的采样电压叠加，使 <script type="math/tex">Q_{14}</script> 提前导通，于是压差越大，限流值越低。
+这样，压差大时调整管的功耗被限制住，叫做安全工作区（safe operating area）保护。</p>
+<figure id="fig-ns1980-peak-current">
+<p><img alt="图4-6" src="../img/ch4/ns1980-peak-current.png" style="width: 252px" /></p>
+<figcaption>
+<p>图4-6　1980年National线性电路手册第1-78页：峰值输出电流与输入输出压差的关系</p>
+</figcaption>
+</figure>
+<figure id="fig-lm7805-peak-current">
+<p><img alt="图4-7" src="../img/ch4/peak-current.svg" style="width: 691px" /></p>
+<figcaption>
+<p>图4-7　峰值输出电流（输出比正常值低100 mV）与输入输出压差的关系，27 °C（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>手册的典型特性曲线见<a href="#fig-ns1980-peak-current">图4-6</a>，仿真见<a href="#fig-lm7805-peak-current">图4-7</a>，峰值输出电流的定义与手册相同，都是输出电压下降100 mV时的输出电流。
+压差5 V时峰值电流是2.71 A，压差10 V时2.42 A，压差30 V时只有1.02 A；手册25 °C的曲线最高约2.4 A，压差30 V时约0.9 A，趋势一致。
+把 <script type="math/tex">R_{17}</script> 断开，峰值电流在压差3 V到30 V之间都是2.71 A，可见下降完全是 <script type="math/tex">D_2</script>、<script type="math/tex">R_{17}</script> 的作用。
+压差2 V时峰值电流只有1.51 A，那是调整管快饱和了，与保护电路无关。</p>
+<p>过热保护靠 <script type="math/tex">Q_{13}</script>：它的基极电压来自 <script type="math/tex">D_1</script> 稳压后的分压，基本不随温度变化，而导通所需的 <script type="math/tex">V_\mathrm{BE}</script> 随温度升高而下降。
+AN-103针对的是前一版电路，它说 <script type="math/tex">Q_{13}</script> 的基极电压钳在0.4 V，结温约175 °C时 <script type="math/tex">Q_{13}</script> 导通，关断输出<sup id="fnref3:an103"><a class="footnote-ref" href="#fn:an103">3</a></sup>；后一版的阻值不同，仿真中27 °C时 <script type="math/tex">Q_{13}</script> 的基极电压是316 mV。
+仿真中输出下降100 mV时的温度，kafana模型是162 °C，NF改成1是183 °C，都在175 °C附近。</p>
+<h3 id="_3">温度特性</h3>
+<figure id="fig-ns1980-vout-temp">
+<p><img alt="图4-8" src="../img/ch4/ns1980-vout-temp.png" style="width: 277px" /></p>
+<figcaption>
+<p>图4-8　1980年National线性电路手册第1-78页：输出电压随结温的变化，归一化到25 °C，阴影部分是LM340的温度范围</p>
+</figcaption>
+</figure>
+<p>手册的典型特性曲线见<a href="#fig-ns1980-vout-temp">图4-8</a>：输入输出压差5 V、输出5 mA，输出电压在25 °C到40 °C之间最高，往两边都下降，<script type="math/tex">-55</script> °C时是0.994，150 °C时是0.984。
+这条曲线从0 °C到150 °C的平均斜率约为 <script type="math/tex">-0.5</script> mV/°C，与表格里的 <script type="math/tex">-0.6</script> mV/°C相符。</p>
+<figure id="fig-lm7805-vout-temp">
+<p><img alt="图4-9" src="../img/ch4/vout-temp.svg" style="width: 691px" /></p>
+<figcaption>
+<p>图4-9　输出电压随温度的变化，归一化到25 °C，输入10 V，输出5 mA；虚线是从图<a href="#fig:ns1980-vout-temp"></a>读出的数据（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>仿真见<a href="#fig-lm7805-vout-temp">图4-9</a>。
+kafana模型按手册的 <script type="math/tex">R_7</script> = 16.5 kΩ，输出电压随温度单调下降，0 °C到150 °C平均 <script type="math/tex">-1.17</script> mV/°C，是手册的两倍，曲线的形状也不对。
+第4.5节说过，参考电压越接近温度系数为零的点，温度系数越小，所以要加大 <script type="math/tex">R_7</script>，提高正温度系数的部分。
+<script type="math/tex">R_7</script> 取18 kΩ时，曲线在15 °C最高，<script type="math/tex">-55</script> °C时是0.9967，150 °C时是0.9872，与手册的曲线相近；取18.5 kΩ时，0 °C到100 °C最平，我自己仿真时取的就是这个值，但150 °C时只降到0.9930，又比手册平了。
+把NF改成1，结果类似：<script type="math/tex">R_7</script> = 16.5 kΩ时平均 <script type="math/tex">-0.82</script> mV/°C，<script type="math/tex">R_7</script> 取17.5 kΩ到18 kΩ之间才与手册的曲线相近。</p>
+<p>这并不说明手册的16.5 kΩ印错了。
+和第3.7节的μA7805一样，最平的参考电压总在 <script type="math/tex">3V_\mathrm{G0}</script> 附近，但多大的 <script type="math/tex">R_7</script> 能调到那里，取决于三极管的 <script type="math/tex">V_\mathrm{BE}</script>，也就是工艺；kafana模型的NF和 <script type="math/tex">I_\mathrm{S}</script> 未必反映当年National的工艺。
+如果实际芯片的温度特性如手册所示，那么它的参考电压比模型更接近温度系数为零的点；模型的 <script type="math/tex">R_{20}</script> = 640 Ω只是让输出凑成5 V，不能用来推算实际芯片的参考电压。</p>
+<h2 id="47-7805">4.7 两颗7805的对比</h2>
+<p>两颗7805引脚兼容，可以互换，内部电路的差别比名字的差别大，但把两张直流通路图（<a href="../03-ua7805/#fig-ua7805-a">图3-7</a>和<a href="#fig-lm7805-a">图4-4</a>）放在一起看，后半部分几乎一样：</p>
+<ul>
+<li>误差放大器都是达林顿管（μA7805的 <script type="math/tex">Q_4</script>、<script type="math/tex">Q_3</script>，LM7805的 <script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script>），它们的两个 <script type="math/tex">V_\mathrm{BE}</script> 同时又是参考电压的一部分；</li>
+<li>误差放大器的负载都是PNP射极跟随器，基极和发射极之间接一个电阻（μA7805的 <script type="math/tex">Q_{11}</script> 和6 kΩ的 <script type="math/tex">R_{16}</script>，LM7805的 <script type="math/tex">Q_{10}</script> 和4 kΩ的 <script type="math/tex">R_9</script>），这个电阻的电流几乎不变，误差放大器电流的变化量大部分进了PNP管的基极（LM7805约三分之二），就是第4.3节说的自举；</li>
+<li>PNP管从镜像电流源的输出中分走一部分电流，余下的驱动达林顿输出管；</li>
+<li>达林顿管上面都是一个PTAT电压：μA7805是 <script type="math/tex">R_2</script> 上的电压，LM7805是 <script type="math/tex">R_7</script> 上的电压；</li>
+<li>按第3.8节的数法，环路里都有五级电流放大；两者都没有单独的参考电压节点，都是把带隙基准“反着用”。</li>
+</ul>
+<p>不同的只是PTAT电压的来历和上面串了几个 <script type="math/tex">V_\mathrm{BE}</script>，对照如下（手算，<script type="math/tex">V_\mathrm{BE}</script> = 0.65 V）。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>μA7805</th>
+<th>LM7805</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考电压中的 <script type="math/tex">V_\mathrm{BE}</script>
+</td>
+<td>4个：<script type="math/tex">Q_6</script>、<script type="math/tex">Q_5</script>、<script type="math/tex">Q_4</script>、<script type="math/tex">Q_3</script>
+</td>
+<td>3个：<script type="math/tex">Q_6</script>、<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script>
+</td>
+</tr>
+<tr>
+<td>产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的三极管</td>
+<td>1对：<script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script>，电流比20</td>
+<td>2对：<script type="math/tex">Q_2</script> 与 <script type="math/tex">Q_4</script>、<script type="math/tex">Q_3</script> 与 <script type="math/tex">Q_5</script>，电流比10.08和8.68</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">\Delta V_\mathrm{BE}</script> 合计</td>
+<td>
+<script type="math/tex">V_\mathrm{T}\ln 20 = 3.00V_\mathrm{T}</script>
+</td>
+<td>
+<script type="math/tex">V_\mathrm{T}\ln 87.6 = 4.47V_\mathrm{T}</script>
+</td>
+</tr>
+<tr>
+<td>放大倍数</td>
+<td>
+<script type="math/tex">R_2/R_3 = 20</script>
+</td>
+<td>
+<script type="math/tex">R_7/R_6 = 16.5</script>，计入 <script type="math/tex">R_3</script> 后13.46</td>
+</tr>
+<tr>
+<td>PTAT电压</td>
+<td>
+<script type="math/tex">59.9V_\mathrm{T}</script>
+</td>
+<td>
+<script type="math/tex">60.2V_\mathrm{T}</script>
+</td>
+</tr>
+<tr>
+<td>温度系数为零需要</td>
+<td>
+<script type="math/tex">4\times 21.46V_\mathrm{T} = 85.8V_\mathrm{T}</script>
+</td>
+<td>
+<script type="math/tex">3\times 21.46V_\mathrm{T} = 64.4V_\mathrm{T}</script>
+</td>
+</tr>
+<tr>
+<td>参考电压</td>
+<td>4.15 V</td>
+<td>3.51 V</td>
+</tr>
+<tr>
+<td>温度系数为零的参考电压</td>
+<td>
+<script type="math/tex">4V_\mathrm{G0}\approx 4.82</script> V</td>
+<td>
+<script type="math/tex">3V_\mathrm{G0}\approx 3.62</script> V</td>
+</tr>
+<tr>
+<td>参考电压的温度系数</td>
+<td>
+<script type="math/tex">-2.23</script> mV/°C</td>
+<td>
+<script type="math/tex">-0.36</script> mV/°C</td>
+</tr>
+</tbody>
+</table>
+<p>表中“需要”一行是这样算的：每个 <script type="math/tex">V_\mathrm{BE}</script> 离 <script type="math/tex">V_\mathrm{G0}</script> 差 <script type="math/tex">1.205-0.65=0.555</script> V，合21.46个 <script type="math/tex">V_\mathrm{T}</script>，要靠同样多的PTAT电压来抵消。
+两颗芯片的PTAT电压差不多，都是60个 <script type="math/tex">V_\mathrm{T}</script> 左右；LM7805只需要抵消3个 <script type="math/tex">V_\mathrm{BE}</script>，差得不多，温度系数是 <script type="math/tex">-0.36</script> mV/°C；μA7805要抵消4个，差了26个 <script type="math/tex">V_\mathrm{T}</script>，温度系数是 <script type="math/tex">-2.23</script> mV/°C。
+μA7805要做平，得把 <script type="math/tex">R_2</script> 从20 kΩ加大到26.3 kΩ左右（<script type="math/tex">R_2</script> 也在对数里，所以不用加大43%），或者像第3.5节说的，减小三极管的面积，让 <script type="math/tex">V_\mathrm{BE}</script> 变大。
+LM7805用两对三极管，把 <script type="math/tex">\Delta V_\mathrm{BE}</script> 从3.00个 <script type="math/tex">V_\mathrm{T}</script> 提高到4.47个，放大倍数只要13.46，少用1个 <script type="math/tex">V_\mathrm{BE}</script> 又少抵消21个 <script type="math/tex">V_\mathrm{T}</script>。</p>
+<p>代价是参考电压低。
+<script type="math/tex">3V_\mathrm{G0}</script> 只有3.6 V，要输出5 V，必须用 <script type="math/tex">R_{20}</script>、<script type="math/tex">R_{21}</script> 分压，按温度系数为零时算，分压比是1.383；μA7805的 <script type="math/tex">4V_\mathrm{G0}</script> 是4.8 V，5 V型号几乎不用分压，第3.1节说过，Fairchild本来就是把参考电压设计成5 V的。
+第3.8节说过，分压比越大，同样的放大器环路增益越小，所以5 V的LM7805在这一点上吃亏；不过6 V以上的型号两者都要分压，这点差别就不明显了。
+另一个常被想到的问题是压差：参考电压少一个 <script type="math/tex">V_\mathrm{BE}</script>，压差会不会小一点？
+不会，两颗芯片的压差都由输出级决定，输出级的结构相同，手册上的典型值都是2.0 V，仿真分别是1.95 V和1.94 V（输出1 A）。</p>
+<p>再看两份手册上5 V型号的典型值<sup id="fnref:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">5</a></sup><sup id="fnref4:ns1980"><a class="footnote-ref" href="#fn:ns1980">8</a></sup>。
+两份手册相隔7年，测试条件大体相同（输入10 V，输出500 mA，结温25 °C），但不能保证完全可比。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>条件</th>
+<th>μA7805C（1973年）</th>
+<th>LM340-5.0（1980年）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入调整率</td>
+<td>
+<script type="math/tex">V_\mathrm{IN}</script> 7~25 V</td>
+<td>3 mV</td>
+<td>3 mV</td>
+</tr>
+<tr>
+<td>负载调整率</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 5 mA~1.5 A</td>
+<td>15 mV</td>
+<td>10 mV</td>
+</tr>
+<tr>
+<td>静态电流</td>
+<td></td>
+<td>4.2 mA（最大8.0 mA）</td>
+<td>最大8 mA</td>
+</tr>
+<tr>
+<td>输出噪声电压</td>
+<td>10 Hz~100 kHz</td>
+<td>40 μV</td>
+<td>40 μV</td>
+</tr>
+<tr>
+<td>纹波抑制比</td>
+<td>120 Hz</td>
+<td>78 dB</td>
+<td>80 dB</td>
+</tr>
+<tr>
+<td>压差</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 1 A</td>
+<td>2.0 V</td>
+<td>2.0 V</td>
+</tr>
+<tr>
+<td>输出电阻</td>
+<td>1 kHz</td>
+<td>17 mΩ</td>
+<td>8 mΩ</td>
+</tr>
+<tr>
+<td>短路电流</td>
+<td></td>
+<td>750 mA</td>
+<td>2.1 A（输入10 V）</td>
+</tr>
+<tr>
+<td>峰值输出电流</td>
+<td></td>
+<td>2.2 A</td>
+<td>2.4 A</td>
+</tr>
+<tr>
+<td>输出电压的平均温度系数</td>
+<td>
+<script type="math/tex">I_\mathrm{OUT}</script> 5 mA</td>
+<td>
+<script type="math/tex">-1.1</script> mV/°C（0~125 °C）</td>
+<td>
+<script type="math/tex">-0.6</script> mV/°C（0~150 °C）</td>
+</tr>
+</tbody>
+</table>
+<p>大部分指标相差无几，两颗芯片是可以互换的。
+温度系数LM340小一半，与上面手算的结论方向一致；负载调整率和输出电阻LM340也好一些。
+短路电流看上去相差将近3倍，但测试条件多半不同：1973年的表里没写输入电压，Fairchild 1987年的手册<sup id="fnref:fairchild87"><a class="footnote-ref" href="#fn:fairchild87">6</a></sup>注明750 mA是输入35 V时的值；LM340的2.1 A按表头是输入10 V时的值。
+压差大时两颗芯片都会降低限流值，按<a href="#fig-ns1980-peak-current">图4-6</a>，压差30 V时LM340的峰值电流也只有0.9 A左右，所以这一项不能直接比较。</p>
+<p>至于National为什么从LM109的4个 <script type="math/tex">V_\mathrm{BE}</script> 改成3个，没有找到设计者的说法。
+第4.1节Linsley Hood的推想解释的是怎样改（为了多种输出电压，换上分压电阻和射极跟随器），没有说为什么要少一个 <script type="math/tex">V_\mathrm{BE}</script>。
+AN-103只说参考电压“especially designed for low noise and high predictability”<sup id="fnref4:an103"><a class="footnote-ref" href="#fn:an103">3</a></sup>；从上面的对比看，3个 <script type="math/tex">V_\mathrm{BE}</script> 让温度补偿更容易做平，这可能是原因之一，但这是我的推测。</p>
+<div class="admonition aside">
+<p>再说说型号。
+National的线性电路大体按设计的先后编号：LM101、LM109、LM140……，负压三端稳压器是LM320。
+Fairchild的三端稳压器叫μA7800（正压）和μA7900（负压），为什么取78和79，我没有找到Fairchild的说法；我猜是因为英文里eight与positive、nine与negative押韵，这纯粹是猜测。
+1975年的National线性电路手册里，带78的只有小电流的LM78LXX系列（第1-86页）；书前的交叉对照表把Motorola的MC7805CK、Fairchild的7805KM对应到National的LM340K-5.0，把Motorola的MC7905CP对应到LM320T-05<sup id="fnref:ns1975"><a class="footnote-ref" href="#fn:ns1975">7</a></sup>。
+到1980年的手册，已经有了LM78XX和LM79XX系列（第1-136、1-148页）<sup id="fnref5:ns1980"><a class="footnote-ref" href="#fn:ns1980">8</a></sup>，芯片还是LM340、LM320，型号却用了对手的。
+National打破自己的编号传统，大概是因为78xx、79xx已经成了通用的名字，用户按这个名字选型。
+我没有找到1979年以前的LM78XX手册，它具体是哪一年推出的，还不确定。</p>
+</div>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ns1972">
+<p>National Semiconductor, <em>Linear Integrated Circuits</em>, 1972, 第43页（LM340等效电路）。摘录：<a href="https://nuedc.org/img/lm340-1972.pdf">https://nuedc.org/img/lm340-1972.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ns1972" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pease95">
+<p>Robert A. Pease, “What's all this designer stuff, anyhow?” <em>Electronic Design</em>, 1995年1月。<a href="https://www.electronicdesign.com/archive/article/21801222/whats-all-this-designer-stuff-anyhow">https://www.electronicdesign.com/archive/article/21801222/whats-all-this-designer-stuff-anyhow</a>&#160;<a class="footnote-backref" href="#fnref:pease95" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:an103">
+<p>Nello Sevastopoulos, George Cleveland, Jim Sherwin, “LM340 series three terminal positive regulators,” National Semiconductor AN-103, 1974年3月，收入1976年的《Linear Applications》。重印本：<a href="https://nuedc.org/appnotes/an-103.pdf">https://nuedc.org/appnotes/an-103.pdf</a>&#160;<a class="footnote-backref" href="#fnref:an103" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:an103" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:an103" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:an103" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:jlh1982">
+<p>John L. Linsley Hood, “LM109 three-terminal voltage regulator,” <em>Wireless World</em>, 1982年3月，第41-44页，Fig. 12在第43页，引文在第44页的Appendix 2。<a href="https://nuedc.org/img/lm109-jlh1982.pdf">https://nuedc.org/img/lm109-jlh1982.pdf</a>&#160;<a class="footnote-backref" href="#fnref:jlh1982" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:fairchild73">
+<p>Fairchild, <em>Linear Integrated Circuits Data Catalog</em>, 1973, 第5-15页（7805的Electrical Characteristics）。摘录：<a href="https://nuedc.org/img/ua7800-1973.pdf">https://nuedc.org/img/ua7800-1973.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild73" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:fairchild87">
+<p>Fairchild, <em>Linear Data Book</em>, 1987, 第6-113页（μA7805C的Electrical Characteristics）。摘录：<a href="https://nuedc.org/img/ua7800-1987.pdf">https://nuedc.org/img/ua7800-1987.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild87" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ns1975">
+<p>National Semiconductor, <em>Linear Integrated Circuits</em>, 1975, 第1-86页（LM78LXX），书前的Motorola和Fairchild交叉对照表。<a href="https://bitsavers.org/components/national/_dataBooks/1975_National_Linear_Integrated_Circuits.pdf">https://bitsavers.org/components/national/_dataBooks/1975_National_Linear_Integrated_Circuits.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ns1975" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ns1980">
+<p>National Semiconductor, <em>Linear Databook</em>, 1980, 第1-74至1-81页（LM140/LM340）、第1-136页（LM78XX）、第1-148页（LM79XX）。摘录：<a href="https://nuedc.org/img/lm340-1980.pdf">https://nuedc.org/img/lm340-1980.pdf</a>、<a href="https://nuedc.org/img/lm7800-1980.pdf">https://nuedc.org/img/lm7800-1980.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ns1980" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ns1980" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ns1980" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:ns1980" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:ns1980" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kafana">
+<p>模型来自<a href="https://github.com/kafana/ltspice-misc/blob/master/models/regulators.lib">https://github.com/kafana/ltspice-misc/blob/master/models/regulators.lib</a>，阻值与1980年的手册一致。英文笔记见<a href="https://chenshuo.github.io/notes/LM7805/">https://chenshuo.github.io/notes/LM7805/</a>。&#160;<a class="footnote-backref" href="#fnref:kafana" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_HTML"></script>
+
+        <div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

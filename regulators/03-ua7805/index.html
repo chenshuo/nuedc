@@ -103,6 +103,10 @@
 <li>
     <a href="./" class="dropdown-item active" aria-current="page">第3章：μA7805</a>
 </li>
+                                    
+<li>
+    <a href="../04-lm7805/" class="dropdown-item">第4章：LM7805</a>
+</li>
                                 </ul>
                             </li>
                             <li class="nav-item">
@@ -117,7 +121,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" href="../../about/" class="nav-link">
+                                <a rel="next" href="../04-lm7805/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -186,12 +190,13 @@
 <h1 id="3-a7805">第3章 μA7805</h1>
 <p>本章对应视频：<a href="https://www.bilibili.com/video/BV1PK421a7ww">集成稳压电路（五）：μA7805</a></p>
 <p>μA7805是Fairchild公司1971年推出的μA7800系列里的5 V型号，输出电流1 A以上，至今还在大量使用。
-它和National的LM7805可以直接互换，但内部电路很不一样，LM7805留到第4章再讲。
+它和National的LM7805可以直接互换，但内部电路很不一样，LM7805留到<a href="../04-lm7805/">第4章</a>再讲。
 μA7805的电路比<a href="../02-ua78l05/">第2章</a>的μA78L05复杂，有17个三极管，带隙基准也不是单独的一块，而是和误差放大器合在一起，也就是<a href="../01-bandgap/">第1章</a>第1.4节说的“反着用”。
-本章先比较几个版本的手册，再从元件编号推测设计过程，然后手算工作点和温度系数，与仿真对照，最后和μA78L05比较，看看两者的性能为什么差这么多。</p>
+本章先比较几个版本的手册，再从元件编号推测设计过程，然后手算工作点和温度系数，与仿真对照，最后和μA78L05比较，看看两者的性能为什么差这么多。
+对历史考证不感兴趣的读者，可以直接跳到<a href="#fig-ua7805">图3-3</a>看完整的电路，接着从第3.2节往下读。</p>
 <h2 id="31">3.1 几个版本的手册</h2>
-<p>Fairchild 1971年的μA7800手册是第一版<sup id="fnref:fairchild71"><a class="footnote-ref" href="#fn:fairchild71">2</a></sup>，等效电路标了三极管编号和阻值。
-1973年的手册<sup id="fnref:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">3</a></sup>扫描得更清楚，见<a href="#fig-fairchild1973">图3-1</a>，本章以这一版为准。</p>
+<p>Fairchild 1971年的μA7800手册是第一版<sup id="fnref:fairchild71"><a class="footnote-ref" href="#fn:fairchild71">4</a></sup>，等效电路标了三极管编号和阻值。
+1973年的手册<sup id="fnref:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">5</a></sup>扫描得更清楚，见<a href="#fig-fairchild1973">图3-1</a>，本章以这一版为准。</p>
 <figure id="fig-fairchild1973">
 <p><img alt="图3-1" src="../img/ch3/fairchild1973-ua7800.png" style="width: 777px" /></p>
 <figcaption>
@@ -200,12 +205,12 @@
 </figure>
 <p>两版有两处不同。
 一是 <script type="math/tex">R_{16}</script>，1971年是2 kΩ，1973年是6 kΩ。
-Fairchild 1978年的《Voltage Regulator Handbook》<sup id="fnref:fairchild78"><a class="footnote-ref" href="#fn:fairchild78">5</a></sup>把两个数都标了：μA78M00（0.5 A）用6 kΩ，μA7800用2 kΩ。
+Fairchild 1978年的《Voltage Regulator Handbook》<sup id="fnref:fairchild78"><a class="footnote-ref" href="#fn:fairchild78">7</a></sup>把两个数都标了：μA78M00（0.5 A）用6 kΩ，μA7800用2 kΩ。
 本章取6 kΩ，第3.7节会看到，它对结果影响不大。
 二是 <script type="math/tex">R_{20}</script>，1971年标的是“0·25 kΩ”，中间是一个点；1973年变成了“0-25 kΩ”，中间是一个杠。</p>
 <p>输出电压由 <script type="math/tex">R_{20}</script> 和 <script type="math/tex">R_{19}</script> 分压后反馈，<script type="math/tex">V_\mathrm{OUT}=V_\mathrm{REF}(1+R_{20}/R_{19})</script>，<script type="math/tex">R_{19}</script> = 5 kΩ。
 7800系列从5 V到24 V共有七种输出电压，靠 <script type="math/tex">R_{20}</script> 的取值区分，所以等效电路上的 <script type="math/tex">R_{20}</script> 应该是一个范围。
-Fairchild 1974年的《Voltage Regulator Applications Handbook》<sup id="fnref:fairchild74"><a class="footnote-ref" href="#fn:fairchild74">4</a></sup>画成“0-25 k”，加了可变电阻的箭头；1978年和1987年<sup id="fnref:fairchild87"><a class="footnote-ref" href="#fn:fairchild87">6</a></sup>的版本改成了“0-19 kΩ”，见<a href="#fig-fairchild1987">图3-2</a>。</p>
+Fairchild 1974年的《Voltage Regulator Applications Handbook》<sup id="fnref:fairchild74"><a class="footnote-ref" href="#fn:fairchild74">6</a></sup>画成“0-25 k”，加了可变电阻的箭头；1978年和1987年<sup id="fnref:fairchild87"><a class="footnote-ref" href="#fn:fairchild87">8</a></sup>的版本改成了“0-19 kΩ”，见<a href="#fig-fairchild1987">图3-2</a>。</p>
 <figure id="fig-fairchild1987">
 <p><img alt="图3-2" src="../img/ch3/fairchild1987-ua7800.png" style="width: 648px" /></p>
 <figcaption>
@@ -214,31 +219,38 @@ Fairchild 1974年的《Voltage Regulator Applications Handbook》<sup id="fnref:
 </figure>
 <p>参考电压是多少，Fairchild自己的资料有几处线索。
 μA7800的设计者John W. Chu和Erwin J. Oswald 1972年发表的论文<sup id="fnref:chu72"><a class="footnote-ref" href="#fn:chu72">1</a></sup>说，<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 是为了把参考电压提高到5 V而加的，<script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 的取值使参考电压“is flat over the temperature range and, in addition, has a nominal value of 5V at room temperature”；论文里的等效电路已经把 <script type="math/tex">R_{20}</script> 画成了带箭头的可变电阻，标的是“0 25 kΩ”，中间的符号看不清。
-1974年和1978年的手册照抄了这段话，1978年的手册还说 <script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_7</script> 及其电阻组成“a temperature compensated reference of 5 V”。
+1974年和1978年的手册沿用了这句话，1978年的手册还说 <script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_7</script> 及其电阻组成“a temperature compensated reference of 5 V”。
 μA7824的 <script type="math/tex">R_{20}</script> 取上限19 kΩ时，参考电压是 <script type="math/tex">24\times 5/(5+19)=5.0</script> V。
 1978年的手册还提到一个13.8 V的型号μA78CB，除了 <script type="math/tex">R_{11}</script> 以外，只有 <script type="math/tex">R_{20}</script> 不同，取8 kΩ，由此算出参考电压是 <script type="math/tex">13.8\times 5/(5+8)\approx 5.31</script> V。
-照这些数字，参考电压约5 V，5 V型号的 <script type="math/tex">R_{20}</script> 应该接近0，“0-25 kΩ”是一个以0为下限的范围，1971年的点是印刷时的笔误；至于上限25 kΩ，24 V时对应的参考电压只有 <script type="math/tex">24\times 5/30=4.0</script> V，对不上，后来改成19 kΩ。</p>
+四端可调的μA78G更直接<sup id="fnref:ua78g"><a class="footnote-ref" href="#fn:ua78g">3</a></sup>：它的等效电路就是μA7800，基准部分同样是1 kΩ、20 kΩ、1 kΩ，只是片内没有 <script type="math/tex">R_{19}</script>、<script type="math/tex">R_{20}</script>，<script type="math/tex">Q_6</script> 的基极引出来作为控制端；手册上控制端电压在25 °C时最小4.8 V，典型5.0 V，最大5.2 V，还说“The nominal reference in the 78G is 5.0 V”。
+照这些数字，参考电压约5 V，5 V型号的 <script type="math/tex">R_{20}</script> 应该接近0，“0-25 kΩ”是一个以0为下限的范围，1971年的点是印刷时的笔误。
+上限25 kΩ也对得上：Chu和Oswald的论文说这个系列靠片内的电阻阵列覆盖5 V到30 V，30 V时参考电压是 <script type="math/tex">30\times 5/(5+25)=5.0</script> V；实际上市的型号最高只到24 V，1978年以后的手册把上限改成了19 kΩ。</p>
+<p>拆开的芯片也是这样。
+Richi's Lab拍过两颗第二货源的7805裸片<sup id="fnref:richi"><a class="footnote-ref" href="#fn:richi">2</a></sup>。
+Siemens TDB7805的电路结构与μA7800相同，片子边上预留了一排电阻，只有 <script type="math/tex">R_{19}</script> 接进了电路，省去了 <script type="math/tex">R_{20}</script>（Siemens的编号是 <script type="math/tex">R_{18}</script>），输出直接连到基准。
+Tesla MA7805也只有一个5 kΩ的下拉电阻起作用，其余的电阻留给其他电压的型号，改一层金属连线就能换一种输出电压。</p>
 <div class="admonition aside">
 <p>我原先把1971年的“0·25 kΩ”读作250 Ω，即5 V型号的 <script type="math/tex">R_{20}</script>，换算成参考电压是 <script type="math/tex">5\times 5/5.25\approx 4.762</script> V。
 那个点在原件上很清楚，“5 V”也可能只是一个名义值，4.76 V离它并不远。
 第3.7节会看到，按温度系数调出来的 <script type="math/tex">R_{20}</script> 也在250 Ω附近。
 Chu和Oswald论文里的Table I给出6 V型号的温度漂移是0.005%/°C，约0.3 mV/°C，没有写正负；如果是负的，按第3.5节的<a href="#eq-ua7805-tempco">式(3-2)</a>反推，参考电压约为4.75 V，与250 Ω对应的4.762 V很接近。
+不过Siemens和Tesla是第二货源，Fairchild自己最早的μA7805是不是也去掉了 <script type="math/tex">R_{20}</script>，我没有见到裸片。
 证据多半指向前一种读法，我仍然保留这个疑问。</p>
 </div>
-<p>1987年版的 <script type="math/tex">R_{16}</script> 是2 kΩ；<script type="math/tex">Q_{15}</script> 的基极与 <script type="math/tex">Q_{16}</script> 的发射极之间多了一个680 Ω的 <script type="math/tex">R_{21}</script>，1971年和1973年的版本里没有，1978年的版本里已经有了。
+<p>1987年版的 <script type="math/tex">R_{16}</script> 是2 kΩ；<script type="math/tex">Q_{15}</script> 的基极与 <script type="math/tex">Q_{16}</script> 的发射极之间多了一个680 Ω的 <script type="math/tex">R_{21}</script>，Fairchild 1971年、1973年和1974年的版本里没有，1978年的版本里已经有了。
 基准部分的 <script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 在各个版本里一直是1 kΩ、20 kΩ、1 kΩ，没有变过。</p>
 <div class="admonition aside">
-<p>TI 1977年的μA7800手册<sup id="fnref:ti77"><a class="footnote-ref" href="#fn:ti77">7</a></sup>也有一张等效电路，结构相同，阻值却很零碎：<script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 是1.65k、21.2k、640，<script type="math/tex">R_7</script> 是425，还有133、5.3k这样的数。
+<p>TI 1977年的μA7800手册<sup id="fnref:ti77"><a class="footnote-ref" href="#fn:ti77">9</a></sup>也有一张等效电路，结构相同，也有 <script type="math/tex">R_{21}</script>（标为470），阻值却很零碎：<script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 是1.65k、21.2k、640，<script type="math/tex">R_7</script> 是425，还有133、5.3k这样的数。
 Fairchild的阻值都很规整（1k、6k、3.3k、2.7k、500），我怀疑TI的这一组不是设计值，而是拿芯片实测后反推出来的；第3.7节会看到，它也许比Fairchild印的整数更接近实际芯片。
 TI图上的 <script type="math/tex">R_{20}</script> 写作“0 to 22 k”，<script type="math/tex">R_{19}</script> 是5.3 kΩ，24 V输出时对应的参考电压是 <script type="math/tex">24\times 5.3/(5.3+22)\approx 4.66</script> V。</p>
 </div>
-<p><a href="#fig-ua7805">图3-3</a>是按1973年的版本重画的电路，编号和阻值照抄，<script type="math/tex">Q_2</script>、<script type="math/tex">Q_4</script> 集电极之间的电容是30 pF的 <script type="math/tex">C_1</script>，图上没有标。
-<script type="math/tex">Q_{15}</script> 基极上的虚线电阻是1978年以后的版本才有的 <script type="math/tex">R_{21}</script>。
+<p><a href="#fig-ua7805">图3-3</a>是按1973年的版本重画的电路，除 <script type="math/tex">R_{20}</script> 外编号和阻值照抄，<script type="math/tex">Q_2</script>、<script type="math/tex">Q_4</script> 集电极之间的电容是30 pF的 <script type="math/tex">C_1</script>，图上没有标。
+<script type="math/tex">Q_{15}</script> 基极上的虚线电阻是Fairchild 1978年以后的版本才有的 <script type="math/tex">R_{21}</script>。
 过热保护管 <script type="math/tex">Q_{14}</script> 原来画在输出管旁边，表示两者有热耦合，我把它挪到了左下角，减少交叉的连线。</p>
 <figure id="fig-ua7805">
 <p><img alt="图3-3" src="../img/ch3/ua7805.svg" style="width: 646px" /></p>
 <figcaption>
-<p>图3-3　按Fairchild 1973年的版本重画的μA7805。<script type="math/tex">R_{16}^*</script> 在1971年和1987年的版本中是2 kΩ；<script type="math/tex">R_2^\dagger</script> 的取值见第3.7节；<script type="math/tex">R_{20}</script> 取1971年版本的250 Ω</p>
+<p>图3-3　按Fairchild 1973年的版本重画的μA7805。<script type="math/tex">R_{16}^*</script> 在1971年和1987年的版本中是2 kΩ；<script type="math/tex">R_2^\dagger</script> 的取值见第3.7节；<script type="math/tex">R_{20}</script> 按笔者对1971年版本的读法取250 Ω</p>
 </figcaption>
 </figure>
 <h2 id="32">3.2 从元件编号推测设计过程</h2>
@@ -312,20 +324,20 @@ V_\mathrm{REF} = V_\mathrm{BE3} + V_\mathrm{BE4} + V_\mathrm{R2} + V_\mathrm{BE5
 </script>
 </p>
 <p>其中 <script type="math/tex">R_2</script> 上的电压是 <script type="math/tex">R_3</script> 上 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的 <script type="math/tex">R_2/R_3</script> 倍，<script type="math/tex">\Delta V_\mathrm{BE}=V_\mathrm{T}\ln(I_\mathrm{C1}/I_\mathrm{C2})</script>，电流比等于 <script type="math/tex">R_2/R_1</script>。
-Fairchild 1974年的应用手册在简化电路Fig. 2-3下面给出了同样的式子，只是图上的编号有误：右边的输出分压电阻也叫 <script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>，与基准里的 <script type="math/tex">R_1</script>、<script type="math/tex">R_2</script> 重名，紧接着的输出电压公式 <script type="math/tex">V_\mathrm{REF}(R_1+R_2)/R_2</script> 用的又是这两个名字<sup id="fnref2:fairchild74"><a class="footnote-ref" href="#fn:fairchild74">4</a></sup>。
+Fairchild 1974年的应用手册在简化电路Fig. 2-3下面给出了同样的式子，只是图上的编号有误：右边的输出分压电阻也叫 <script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>，与基准里的 <script type="math/tex">R_1</script>、<script type="math/tex">R_2</script> 重名，紧接着的输出电压公式 <script type="math/tex">V_\mathrm{REF}(R_1+R_2)/R_2</script> 用的又是这两个名字<sup id="fnref2:fairchild74"><a class="footnote-ref" href="#fn:fairchild74">6</a></sup>。
 这张图上也标着“<script type="math/tex">V_\mathrm{REF}</script> = 5 V”。</p>
 <p>负反馈的过程是这样的：假如负载减轻，输出电压升高，<script type="math/tex">Q_6</script> 的基极电压随之升高，经过 <script type="math/tex">Q_6</script>、<script type="math/tex">Q_5</script> 两级射极跟随器，<script type="math/tex">R_2</script> 上端的电压也升高。
 <script type="math/tex">R_2</script> 上的电压由 <script type="math/tex">\Delta V_\mathrm{BE}</script> 决定，基本不变，于是 <script type="math/tex">Q_4</script> 的基极电压升高，<script type="math/tex">Q_4</script>、<script type="math/tex">Q_3</script> 的电流大增，经 <script type="math/tex">Q_{11}</script> 放大，从 <script type="math/tex">Q_9</script> 的输出电流中分走更多，<script type="math/tex">Q_{16}</script> 的基极电流减小，输出电压回落：</p>
 <p>
 <script type="math/tex; mode=display">
-V_\mathrm{OUT}\uparrow,\ V_\mathrm{B6}\uparrow,\ V_\mathrm{E5}\uparrow,\ V_\mathrm{B4}\uparrow,\ I_\mathrm{C3}+I_\mathrm{C4}\uparrow\uparrow,\ I_\mathrm{C11}\uparrow\uparrow,\ I_\mathrm{B16}\downarrow,\ V_\mathrm{OUT}\downarrow
+V_\mathrm{OUT}\uparrow,\ V_\mathrm{B6}\uparrow,\ V_\mathrm{E5}\uparrow,\ V_\mathrm{B4}\uparrow,\ I_\mathrm{C3}+I_\mathrm{C4}\uparrow\uparrow,\ I_\mathrm{E11}\uparrow\uparrow,\ I_\mathrm{B16}\downarrow,\ V_\mathrm{OUT}\downarrow
 </script>
 </p>
 <p>电路里没有一个先产生参考电压、再拿去和输出比较的地方。
 <script type="math/tex">Q_3</script>、<script type="math/tex">Q_4</script> 一方面放大误差信号，一方面它们的 <script type="math/tex">V_\mathrm{BE}</script> 又是参考电压的一部分。
 整个环路的作用是让输出稳定在“<script type="math/tex">R_1</script>、<script type="math/tex">R_2</script> 的电流之比正好使<a href="#eq-ua7805-vref">式(3-1)</a>成立”的那个电压上，这就是<a href="../01-bandgap/">第1章</a>第1.4节说的带隙基准“反着用”。</p>
 <p>国内仿制的W7800也是这个电路。
-北京半导体器件五厂的李龙文1983年在《电子技术应用》上的文章<sup id="fnref:li1983"><a class="footnote-ref" href="#fn:li1983">8</a></sup>，按基准、误差放大器、调整管分块讲解W7800，其中图6给出的参考电压是</p>
+北京半导体器件五厂的李龙文1983年在《电子技术应用》上的文章<sup id="fnref:li1983"><a class="footnote-ref" href="#fn:li1983">10</a></sup>，按基准、误差放大器、调整管分块讲解W7800，其中图6给出的参考电压是</p>
 <p>
 <script type="math/tex; mode=display">
 U_\mathrm{REF} = 4U_\mathrm{BE} + \frac{R_2}{R_3}\frac{kT}{q}\ln\frac{R_2}{R_1}
@@ -381,7 +393,7 @@ V_\mathrm{REF} = 20\Delta V_\mathrm{BE} + 4V_\mathrm{BE} \approx 4.15\ \mathrm{V
 <p>图3-9　手算的直流工作点，各管 <script type="math/tex">V_\mathrm{BE}</script> 取0.65 V</p>
 </figcaption>
 </figure>
-<p>仿真用1973年版本的阻值<sup id="fnref:model"><a class="footnote-ref" href="#fn:model">9</a></sup>，<script type="math/tex">R_2</script> = 20 kΩ，<script type="math/tex">R_{20}</script> 取1.25 kΩ，输入10 V，负载1 kΩ，结果见<a href="#fig-dc2">图3-10</a>：参考电压4.028 V，输出5.036 V。
+<p>仿真用1973年版本的阻值<sup id="fnref:model"><a class="footnote-ref" href="#fn:model">11</a></sup>，<script type="math/tex">R_2</script> = 20 kΩ，<script type="math/tex">R_{20}</script> 取1.25 kΩ，输入10 V，负载1 kΩ，结果见<a href="#fig-dc2">图3-10</a>：参考电压4.028 V，输出5.036 V。
 与手算比，<script type="math/tex">R_2</script> 上的电压是1.52 V（手算1.55 V），<script type="math/tex">Q_5</script> 的发射极是2.72 V（手算2.85 V），参考电压低了0.12 V。
 差别来自各管的 <script type="math/tex">V_\mathrm{BE}</script> 并不都是0.65 V：<script type="math/tex">Q_1</script> 的电流最大，1.42 mA，<script type="math/tex">V_\mathrm{BE}</script> 是682 mV；<script type="math/tex">Q_3</script> 的电流只有38.5 μA，<script type="math/tex">V_\mathrm{BE}</script> 是588 mV，所以 <script type="math/tex">Q_4</script> 的基极是1.20 V而不是1.3 V。
 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_2</script> 的电流比是18.92，不是20，<script type="math/tex">\Delta V_\mathrm{BE}</script> 是76.0 mV。
@@ -422,7 +434,7 @@ I_\mathrm{Q} = \underbrace{0.045}_{R_4} + \underbrace{0.737}_{Q_{12}} + \underbr
 </script>
 </p>
 <p>换个角度看：抵消一个 <script type="math/tex">V_\mathrm{BE}</script> 需要 <script type="math/tex">(1.205-0.65)/V_\mathrm{T}\approx 21.5</script> 个 <script type="math/tex">V_\mathrm{T}</script>，抵消4个需要86个，而 <script type="math/tex">R_2</script> 上只有60个，不够。
-折算到5 V输出是 <script type="math/tex">-2.24\times 5/4.15\approx -2.70</script> mV/°C，而手册上输出电压的平均温度系数典型值是 <script type="math/tex">-1.1</script> mV/°C（输出5 mA，0~150 °C）<sup id="fnref2:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">3</a></sup>。</p>
+折算到5 V输出是 <script type="math/tex">-2.24\times 5/4.15\approx -2.70</script> mV/°C，而手册上输出电压的平均温度系数典型值是 <script type="math/tex">-1.1</script> mV/°C（输出5 mA，0~150 °C）<sup id="fnref2:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">5</a></sup>。</p>
 <p>两部分的温度系数可以合成一个更简洁的式子。
 <script type="math/tex">R_2</script> 上的电压与绝对温度成正比，温度系数是 <script type="math/tex">V_\mathrm{R2}/T</script>；4个 <script type="math/tex">V_\mathrm{BE}</script> 的温度系数是 <script type="math/tex">4(V_\mathrm{BE}-V_\mathrm{G0})/T</script>，两者相加：</p>
 <p><span id="eq-ua7805-tempco"></span>
@@ -450,7 +462,7 @@ I_\mathrm{Q} = \underbrace{0.045}_{R_4} + \underbrace{0.737}_{Q_{12}} + \underbr
 这个启动电路的缺点是一直耗电：启动之后 <script type="math/tex">R_5</script> 那一路的0.746 mA就没用了，但始终流着。</p>
 <p><a href="#fig-startup">图3-12</a>是输入电压从0扫到10 V的仿真，负载1 kΩ。
 输入2.98 V时输出开始上升，3.81 V时超过0.1 V，此时 <script type="math/tex">Q_{13}</script> 正在导通；输入4.96 V时 <script type="math/tex">Q_{13}</script> 的电流最大，102 μA。
-输入5.155 V时输出从2.984 V跳到3.789 V：<script type="math/tex">Q_{10}</script> 的电流从25.2 μA跳到532 μA，<script type="math/tex">Q_{13}</script> 的电流从51.6 μA降到0，环路自己接管了偏置电流；输入5.5 V时 <script type="math/tex">Q_{13}</script> 的发射结已经反偏。
+输入5.155 V时输出从2.984 V跳到3.789 V：<script type="math/tex">Q_{10}</script> 的电流从3.0 μA跳到532 μA，<script type="math/tex">Q_{13}</script> 的电流从76.0 μA降到0，环路自己接管了偏置电流；输入超过5.5 V后 <script type="math/tex">Q_{13}</script> 的发射结反偏。
 输入6.43 V时输出达到正常值的99%，压差1.44 V。</p>
 <figure id="fig-startup">
 <p><img alt="图3-12" src="../img/ch3/startup.svg" style="width: 922px" /></p>
@@ -460,7 +472,7 @@ I_\mathrm{Q} = \underbrace{0.045}_{R_4} + \underbrace{0.737}_{Q_{12}} + \underbr
 </figure>
 <p>压差主要是 <script type="math/tex">Q_{16}</script>、<script type="math/tex">Q_{17}</script> 两个发射结，再加上 <script type="math/tex">Q_9</script> 和 <script type="math/tex">R_9</script> 上的一点压降。
 <script type="math/tex">Q_9</script> 是PNP管，它的集电极（<script type="math/tex">Q_{16}</script> 的基极）可以接近输入电压，所以 <script type="math/tex">Q_8</script>、<script type="math/tex">Q_9</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 并不完整地出现在压差里。
-负载1 A时，<script type="math/tex">R_{11}</script> 上还有0.3 V，压差增大到1.95 V，手册上的典型值是2.0 V（输出1 A）<sup id="fnref3:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">3</a></sup>。</p>
+负载1 A时，<script type="math/tex">R_{11}</script> 上还有0.3 V，压差增大到1.95 V，手册上的典型值是2.0 V（输出1 A）<sup id="fnref3:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">5</a></sup>。</p>
 <h2 id="37">3.7 温度特性</h2>
 <p>把1973年版本的阻值直接仿真，温度从0扫到100 °C，负载1 kΩ（与手册测温度系数的5 mA条件相同），输出从5.122 V降到4.787 V，降了335 mV，即 <script type="math/tex">-3.35</script> mV/°C，是手册典型值 <script type="math/tex">-1.1</script> mV/°C的3倍。
 参考电压的温度系数是 <script type="math/tex">-2.68</script> mV/°C，按<a href="#eq-ua7805-tempco">式(3-2)</a>估计是 <script type="math/tex">(4.028-4.82)/300\approx -2.64</script> mV/°C，相当接近。</p>
@@ -494,18 +506,17 @@ I_\mathrm{Q} = \underbrace{0.045}_{R_4} + \underbrace{0.737}_{Q_{12}} + \underbr
 那么手册上的 <script type="math/tex">R_2</script> = 20 kΩ是不是印错了，实际应该是27 kΩ？
 我原先是这么认为的，现在觉得不一定。</p>
 <p>按<a href="#eq-ua7805-tempco">式(3-2)</a>，温度系数由参考电压决定，最平的参考电压总在 <script type="math/tex">4V_\mathrm{G0}</script> 附近；可是要用多大的 <script type="math/tex">R_2</script> 才能把参考电压调到那里，还取决于 <script type="math/tex">V_\mathrm{BE}</script>，也就是工艺。
-我在英文笔记里试过<sup id="fnref2:model"><a class="footnote-ref" href="#fn:model">9</a></sup>：保持 <script type="math/tex">R_2</script> = 20 kΩ，把 <script type="math/tex">Q_3</script> 到 <script type="math/tex">Q_6</script> 的面积缩小到1/100，它们的 <script type="math/tex">V_\mathrm{BE}</script> 变大，参考电压升到4.586 V，0~100 °C的变化从335 mV减小到91 mV。
+我在英文笔记里试过<sup id="fnref2:model"><a class="footnote-ref" href="#fn:model">11</a></sup>：保持 <script type="math/tex">R_2</script> = 20 kΩ，把 <script type="math/tex">Q_3</script> 到 <script type="math/tex">Q_6</script> 的面积缩小到1/100，它们的 <script type="math/tex">V_\mathrm{BE}</script> 变大，参考电压升到4.586 V，0~100 °C的变化从335 mV减小到91 mV。
 1970年的工艺参数我们不知道，SPICE模型未必能反映当年芯片的温度特性。
-另一方面，<script type="math/tex">R_1</script> 上的电压约等于 <script type="math/tex">R_2</script> 上的电压，<script type="math/tex">R_2</script> 越大，整个偏置电路的电流越大：输入10 V、输出500 mA时，<script type="math/tex">R_2</script> = 20 kΩ的静态电流是4.53 mA，改成27 kΩ后是6.18 mA，超过了手册的最大值6.0 mA（典型值4.2 mA）<sup id="fnref4:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">3</a></sup>。
+另一方面，<script type="math/tex">R_1</script> 上的电压约等于 <script type="math/tex">R_2</script> 上的电压，<script type="math/tex">R_2</script> 越大，整个偏置电路的电流越大：输入10 V、输出500 mA时，<script type="math/tex">R_2</script> = 20 kΩ的静态电流是4.53 mA，改成27 kΩ后是6.18 mA，超过了手册的最大值6.0 mA（典型值4.2 mA）<sup id="fnref4:fairchild73"><a class="footnote-ref" href="#fn:fairchild73">5</a></sup>。
 所以仅凭仿真，还不能说手册的20 kΩ错了。</p>
-<p>Fairchild自己怎么说呢？1974年的应用手册写道<sup id="fnref3:fairchild74"><a class="footnote-ref" href="#fn:fairchild74">4</a></sup>：</p>
-<blockquote>
-<p>Resistors R1, R2 and R3 are selected so that the reference voltage is constant over the temperature range and also has a nominal value of 5 V at room temperature.</p>
-</blockquote>
-<p>可见设计者心目中的参考电压在5 V左右，而不是按1:20:1算出的4.15 V。
+<p>第3.1节引过设计者和手册的说法，参考电压在室温下的名义值是5 V，而不是按1:20:1算出的4.15 V。
+μA78G用的是同样的1 kΩ、20 kΩ、1 kΩ，控制端电压的典型值也是5.0 V，可见实际芯片的参考电压确实在5 V左右，比本章模型算出的4.03 V高将近1 V。
 TI 1977年手册的阻值给出了另一种可能。
 把 <script type="math/tex">R_1</script>、<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script>、<script type="math/tex">R_{19}</script> 换成TI的1.65 kΩ、21.2 kΩ、640 Ω、5.3 kΩ，其余不变，仍用本章的模型：<script type="math/tex">R_2/R_3</script> 是33.1，<script type="math/tex">R_2</script> 上的电压升到2.153 V，参考电压4.651 V，与TI的“0 to 22 k”推出的4.66 V几乎相同。
 <script type="math/tex">R_{20}</script> 取397 Ω时输出5 V，0~100 °C的温度系数是 <script type="math/tex">-0.68</script> mV/°C，0~150 °C平均 <script type="math/tex">-0.80</script> mV/°C，输出500 mA时的静态电流是4.30 mA，都和手册的典型值（<script type="math/tex">-1.1</script> mV/°C、4.2 mA）相近。
+静态电流不超标，靠的是 <script type="math/tex">R_1</script> 也加大到了1.65 kΩ：如果 <script type="math/tex">R_1</script> 仍取1 kΩ，其余照TI，参考电压是5.109 V，静态电流却有6.84 mA，超过了最大值。
+TI的 <script type="math/tex">R_2/R_1</script> 只有12.8，与Chu和Oswald说的电流比“about 20 to 1”也不一样，TI也可能是按自己的工艺另选了一组阻值。
 我倾向于认为，Fairchild手册上的1 kΩ、20 kΩ、1 kΩ是取整后的示意值，实际的 <script type="math/tex">R_2/R_3</script> 比20大，<script type="math/tex">R_2</script> 本身不必改成27 kΩ。
 这只是推测，要确证得量一量芯片上的电阻。</p>
 <div class="admonition aside">
@@ -661,7 +672,7 @@ TI 1977年手册的阻值给出了另一种可能。
 μA78L05是传统的做法，见<a href="../02-ua78l05/">第2章</a><a href="../02-ua78l05/#fig-ua78l05-b">图2-5</a>：带隙基准先产生一个1.36 V左右的参考电压，送到差分放大器的一端，与分压后的输出比较。
 μA7805把带隙基准“反着用”，基准和误差放大器合为一体，没有单独的差分输入级，也就没有一个单独的参考电压节点。
 结构不同带来两个后果。
-其一，μA78L05的输出要分压3.71倍才能与参考电压比较，μA7805只要分压1.25倍，同样的放大器，后者的环路增益要大3倍。
+其一，μA78L05的输出要分压3.71倍才能与参考电压比较，μA7805按本节仿真的阻值只要分压1.25倍（实际芯片若省去 <script type="math/tex">R_{20}</script>，就不用分压），同样的放大器，后者的环路增益至少大3倍。
 其二，μA78L05的差分对和它的有源负载 <script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 直接接在输入电压上；μA7805的 <script type="math/tex">Q_1</script> 到 <script type="math/tex">Q_7</script> 都在输出电压以下工作，<script type="math/tex">Q_{10}</script> 的基极接输出，把它们和输入电压隔开了。
 我猜这是输入调整率和纹波抑制比差那么多的主要原因，不过没有逐项仿真验证。
 二是放大的级数，这里数的是电流放大的级数。
@@ -669,36 +680,42 @@ TI 1977年手册的阻值给出了另一种可能。
 μA7805有五级：<script type="math/tex">Q_4</script>、<script type="math/tex">Q_3</script> 达林顿管两级，<script type="math/tex">Q_{11}</script> 一级，<script type="math/tex">Q_{16}</script>、<script type="math/tex">Q_{17}</script> 达林顿管两级。
 达林顿管是射极跟随器，电压增益约为1，但电流放大了 <script type="math/tex">\beta</script> 倍，它们驱动的都是高阻节点，电流放大就等于提高了环路增益。
 环路增益高，输出电压就稳。
-4个 <script type="math/tex">V_\mathrm{BE}</script> 的μA7805与3个 <script type="math/tex">V_\mathrm{BE}</script> 的LM7805又有什么不同，留到第4章再比较。</p>
+4个 <script type="math/tex">V_\mathrm{BE}</script> 的μA7805与3个 <script type="math/tex">V_\mathrm{BE}</script> 的LM7805又有什么不同，留到<a href="../04-lm7805/">第4章</a>再比较。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:chu72">
 <p>John W. Chu, Erwin J. Oswald, “A new dimension to monolithic voltage regulators,” <em>IEEE Transactions on Broadcast and Television Receivers</em>, vol. BTR-18, no. 2, pp. 73-77, 1972. <a href="https://doi.org/10.1109/TBTR1.1972.299642">https://doi.org/10.1109/TBTR1.1972.299642</a>&#160;<a class="footnote-backref" href="#fnref:chu72" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
+<li id="fn:richi">
+<p>Richi's Lab, “Siemens TDB7805,” <a href="https://www.richis-lab.de/voltageregulator05.htm">https://www.richis-lab.de/voltageregulator05.htm</a>；“Tesla MA7805,” <a href="https://www.richis-lab.de/voltageregulator16.htm">https://www.richis-lab.de/voltageregulator16.htm</a>。&#160;<a class="footnote-backref" href="#fnref:richi" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ua78g">
+<p>Fairchild, “μA78G/μA79G 4-Terminal Adjustable Voltage Regulators,” <em>1982 Linear Division Products</em>, 1982, 第2-75页（等效电路）、第2-77页（Control Pin Voltage）、第2-81页（Design Considerations）。摘录：<a href="https://nuedc.org/img/ua78g-1982.pdf">https://nuedc.org/img/ua78g-1982.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ua78g" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
 <li id="fn:fairchild71">
-<p>Fairchild, <em>Linear Integrated Circuits Data Catalog</em>, 1971, 第196页（μA7800系列等效电路）。摘录：<a href="https://nuedc.org/img/ua7800-1971.pdf">https://nuedc.org/img/ua7800-1971.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild71" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>Fairchild, <em>Linear Integrated Circuits Data Catalog</em>, 1971, 第196页（μA7800系列等效电路）。摘录：<a href="https://nuedc.org/img/ua7800-1971.pdf">https://nuedc.org/img/ua7800-1971.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild71" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:fairchild73">
-<p>Fairchild, <em>Linear Integrated Circuits Data Catalog</em>, 1973, 第5-14页（等效电路）、第5-15页（7805的Electrical Characteristics）。摘录：<a href="https://nuedc.org/img/ua7800-1973.pdf">https://nuedc.org/img/ua7800-1973.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild73" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:fairchild73" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:fairchild73" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:fairchild73" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>Fairchild, <em>Linear Integrated Circuits Data Catalog</em>, 1973, 第5-14页（等效电路）、第5-15页（7805的Electrical Characteristics）。摘录：<a href="https://nuedc.org/img/ua7800-1973.pdf">https://nuedc.org/img/ua7800-1973.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild73" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:fairchild73" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:fairchild73" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:fairchild73" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:fairchild74">
-<p>Fairchild, <em>Voltage Regulator Applications Handbook</em>, 1974, 第2章，Fig. 2-3（第2-4页）、Fig. 2-4（第2-5页）。摘录：<a href="https://nuedc.org/img/ua7800-1974ch2.pdf">https://nuedc.org/img/ua7800-1974ch2.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild74" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:fairchild74" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:fairchild74" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Fairchild, <em>Voltage Regulator Applications Handbook</em>, 1974, 第2章，Fig. 2-3（第2-4页）、Fig. 2-4（第2-5页）。摘录：<a href="https://nuedc.org/img/ua7800-1974ch2.pdf">https://nuedc.org/img/ua7800-1974ch2.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild74" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:fairchild74" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:fairchild78">
-<p>Fairchild, <em>Voltage Regulator Handbook</em>, 1978, 第1-7页（参考电压5 V）、第1-13页（Fig. 1-10，μA78M00/μA7800等效电路）、第1-14页（μA78CB）。摘录：<a href="https://nuedc.org/img/ua7800-1978.pdf">https://nuedc.org/img/ua7800-1978.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild78" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p>Fairchild, <em>Voltage Regulator Handbook</em>, 1978, 第1-7页（参考电压5 V）、第1-13页（Fig. 1-10，μA78M00/μA7800等效电路）、第1-14页（μA78CB）。摘录：<a href="https://nuedc.org/img/ua7800-1978.pdf">https://nuedc.org/img/ua7800-1978.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild78" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 <li id="fn:fairchild87">
-<p>Fairchild, <em>Linear Data Book</em>, 1987, 第6-112页。摘录：<a href="https://nuedc.org/img/ua7800-1987.pdf">https://nuedc.org/img/ua7800-1987.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild87" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>Fairchild, <em>Linear Data Book</em>, 1987, 第6-112页。摘录：<a href="https://nuedc.org/img/ua7800-1987.pdf">https://nuedc.org/img/ua7800-1987.pdf</a>&#160;<a class="footnote-backref" href="#fnref:fairchild87" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ti77">
-<p>Texas Instruments, <em>Series uA7800 Positive-Voltage Regulators</em>, Bulletin DL-S 12386, 1976年5月，1977年9月修订，第149页。<a href="https://nuedc.org/img/ua7800-ti1977.pdf">https://nuedc.org/img/ua7800-ti1977.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ti77" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>Texas Instruments, <em>Series uA7800 Positive-Voltage Regulators</em>, Bulletin DL-S 12386, 1976年5月，1977年9月修订，第149页。<a href="https://nuedc.org/img/ua7800-ti1977.pdf">https://nuedc.org/img/ua7800-ti1977.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ti77" title="Jump back to footnote 9 in the text">&#8617;</a></p>
 </li>
 <li id="fn:li1983">
-<p>李龙文，《三端集成稳压器原理及其应用（上）》，《电子技术应用》，1983年第3期，第33-37页。<a href="https://doi.org/10.16157/j.issn.0258-7998.1983.03.010">https://doi.org/10.16157/j.issn.0258-7998.1983.03.010</a>&#160;<a class="footnote-backref" href="#fnref:li1983" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+<p>李龙文，《三端集成稳压器原理及其应用（上）》，《电子技术应用》，1983年第3期，第33-37页。<a href="https://doi.org/10.16157/j.issn.0258-7998.1983.03.010">https://doi.org/10.16157/j.issn.0258-7998.1983.03.010</a>&#160;<a class="footnote-backref" href="#fnref:li1983" title="Jump back to footnote 10 in the text">&#8617;</a></p>
 </li>
 <li id="fn:model">
-<p>英文笔记见<a href="https://chenshuo.github.io/notes/LM7805/">https://chenshuo.github.io/notes/LM7805/</a>。NPN：<code>IS=5f BF=80 VAF=100</code>，PNP：<code>IS=2f BF=60 VAF=50</code>，输出管 <script type="math/tex">Q_{17}</script> 的面积取10倍，<script type="math/tex">D_1</script> 用击穿电压5.6 V的稳压管。正常工作时截止的限流电路（<script type="math/tex">Q_{15}</script>、<script type="math/tex">R_{12}</script>、<script type="math/tex">R_{13}</script>、<script type="math/tex">D_2</script>）和过热保护管 <script type="math/tex">Q_{14}</script> 没有仿真。&#160;<a class="footnote-backref" href="#fnref:model" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:model" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p>英文笔记见<a href="https://chenshuo.github.io/notes/LM7805/">https://chenshuo.github.io/notes/LM7805/</a>。NPN：<code>IS=5f BF=80 VAF=100</code>，PNP：<code>IS=2f BF=60 VAF=50</code>，输出管 <script type="math/tex">Q_{17}</script> 的面积取10倍，<script type="math/tex">D_1</script> 用击穿电压5.6 V的稳压管。正常工作时截止的限流电路（<script type="math/tex">Q_{15}</script>、<script type="math/tex">R_{12}</script>、<script type="math/tex">R_{13}</script>、<script type="math/tex">D_2</script>）和过热保护管 <script type="math/tex">Q_{14}</script> 没有仿真。&#160;<a class="footnote-backref" href="#fnref:model" title="Jump back to footnote 11 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:model" title="Jump back to footnote 11 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div></div>
