@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="陈硕">
+        <link rel="canonical" href="https://nuedc.org/regulators/05-tl431/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>第5章：TL431 - 全国大学生电子设计竞赛</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../extra.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF122GXJGS"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', "G-KF122GXJGS");
+        </script>
+   
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0584609129354619" crossorigin="anonymous"></script>
+
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">全国大学生电子设计竞赛</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">首页</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../problems/" class="nav-link">历届试题</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../datasheets/" class="nav-link">器件手册</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">资料笔记</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../notes/" class="dropdown-item">资料</a>
+</li>
+                                    
+<li>
+    <a href="../../regulator/" class="dropdown-item">稳压与基准</a>
+</li>
+                                    
+<li>
+    <a href="../../741/" class="dropdown-item">741 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../rc4558/" class="dropdown-item">RC4558 运放</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-circuits/" class="dropdown-item">定性使用 BJT 三极管</a>
+</li>
+                                    
+<li>
+    <a href="../../diode/" class="dropdown-item">二极管基础知识复习</a>
+</li>
+                                    
+<li>
+    <a href="../../bjt-basics/" class="dropdown-item">BJT 三极管基础知识复习</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">集成稳压IC</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../01-bandgap/" class="dropdown-item">第1章：带隙基准原理</a>
+</li>
+                                    
+<li>
+    <a href="../02-ua78l05/" class="dropdown-item">第2章：μA78L05</a>
+</li>
+                                    
+<li>
+    <a href="../03-ua7805/" class="dropdown-item">第3章：μA7805</a>
+</li>
+                                    
+<li>
+    <a href="../04-lm7805/" class="dropdown-item">第4章：LM7805</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">第5章：TL431</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../about/" class="nav-link">关于</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                            <li class="nav-item">
+                                <a rel="prev" href="../04-lm7805/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../about/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/chenshuo/nuedc" class="nav-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#5-tl431" class="nav-link">第5章 TL431</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#51" class="nav-link">5.1 来历与用法</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#52-dvoskin" class="nav-link">5.2 用Dvoskin的模型看外部特性</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#53" class="nav-link">5.3 读图</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#54" class="nav-link">5.4 负反馈</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#55" class="nav-link">5.5 一步一步算工作点</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#56-2495-v" class="nav-link">5.6 2.495 V的由来</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#57" class="nav-link">5.7 温度之谜</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#58" class="nav-link">5.8 小结</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="5-tl431">第5章 TL431</h1>
+<p>本章对应视频：<a href="https://www.bilibili.com/video/BV1Yx4y1S7XU">集成稳压电路（一）：TL431概览与内部负反馈</a>、<a href="https://www.bilibili.com/video/BV1wC411b7fT">集成稳压电路（四）：TL431内部电路的分析、计算与仿真</a></p>
+<p>TL431严格说不是稳压器，而是一个可调的电压基准，用两个电阻就能设定2.5~36 V之间的任何电压。
+它是这几颗芯片里最晚出的，到今天还在大量使用，消费类开关电源的反馈环路大多用它。
+本章先讲它的来历和用法，用现成的SPICE模型对照手册看它的外部特性，然后读内部电路，分析负反馈，一步一步算出工作点，最后讨论2.495 V的由来和它的温度特性。</p>
+<h2 id="51">5.1 来历与用法</h2>
+<p>1977年9月，TI在《The Voltage Regulator Handbook》里预告了TL431<sup id="fnref:ti1977"><a class="footnote-ref" href="#fn:ti1977">1</a></sup>，页眉印着“FUTURE PRODUCT / TO BE ANNOUNCED”，第一页左下角注明“DESIGN GOAL”。
+那时的设计目标是：参考电压典型值2.75 V（TL431C为2.7~2.8 V），输出电压3~30 V，动态电阻典型值1.5 Ω，温度系数典型值 <script type="math/tex">+10</script> ppm/°C（TL431C）。
+这一版有一栏叫“functional block diagram”，画的只是一个稳压管的符号，没有内部电路。</p>
+<p>正式的手册编号D2410，首版日期是1978年7月，我找到的最早一版是1982年12月的修订版，收在TI 1984年的《Linear Circuits Data Book》里<sup id="fnref:ti1984"><a class="footnote-ref" href="#fn:ti1984">2</a></sup>。
+这一版的参考电压典型值是2.495 V（2.440~2.550 V），输出电压从 <script type="math/tex">V_\mathrm{ref}</script> 到36 V，动态阻抗典型值0.2 Ω，并且印出了带阻值的内部电路（<a href="#fig-ti1984-tl431">图5-1</a>），这是本章分析的依据。
+设计目标的2.75 V为什么变成了2.495 V，我没有找到资料，第5.6节再讨论。</p>
+<figure id="fig-ti1984-tl431">
+<p><img alt="图5-1" src="../img/ch5/ti1984-tl431.png" style="width: 459px" /></p>
+<figcaption>
+<p>图5-1　TI 1984年手册中的TL431内部电路，第6-99页</p>
+</figcaption>
+</figure>
+<p>后来onsemi等厂家也生产TL431，onsemi现行手册里的内部电路，阻值与TI 1984年的这张图完全相同<sup id="fnref:onsemi"><a class="footnote-ref" href="#fn:onsemi">3</a></sup>。</p>
+<p>TL431的符号是一个稳压管加上第三个引脚REF，三个引脚分别是阴极（cathode，K）、阳极（anode，A）和REF。
+<a href="#fig-onsemi-block">图5-2</a>下面是它的等效电路：一个2.5 V的基准接到运放的反相输入端，REF接同相输入端，运放的输出驱动一只NPN管，NPN管的集电极和发射极分别接阴极和阳极。
+REF的输入电流只有约2 μA。
+REF高于2.5 V时NPN管导通，低于2.5 V时截止。
+所以TL431可以看成一个集成了电压基准的比较器，也可以看成一只理想的NPN管，基极的开启电压是稳定的2.495 V。</p>
+<figure id="fig-onsemi-block">
+<p><img alt="图5-2" src="../img/ch5/onsemi-block.png" style="width: 437px" /></p>
+<figcaption>
+<p>图5-2　onsemi手册中TL431的符号（上）和等效电路（下），第2页</p>
+</figcaption>
+</figure>
+<p>单独的开关用处不大，在阴极和REF之间接 <script type="math/tex">R_1</script>，REF和阳极之间接 <script type="math/tex">R_2</script>，再由一个电阻从电源供电，就成了可调的电压基准。
+阴极电压升高时，REF随之升高，NPN管导通得更厉害，吸收更多电流，上拉电阻上的压降增大，把阴极电压拉回来：
+<script type="math/tex">V_\mathrm{KA}\uparrow</script>, <script type="math/tex">V_\mathrm{REF}\uparrow</script>, <script type="math/tex">I_\mathrm{K}\uparrow</script>, <script type="math/tex">V_\mathrm{KA}\downarrow</script>。
+平衡时REF等于 <script type="math/tex">V_\mathrm{ref}</script>，输出电压是</p>
+<p><span id="eq-tl431-vout"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{KA} = V_\mathrm{ref}\left(1+\frac{R_1}{R_2}\right) + I_\mathrm{ref}R_1
+\tag{5-1}
+</script>
+</p>
+<p>
+<script type="math/tex">I_\mathrm{ref}R_1</script> 一项通常可以忽略，<script type="math/tex">R_1</script> 取10 kΩ时只有20 mV左右。
+把TL431当成NPN管，还可以用它代替线性稳压电源里的误差放大管，或者做恒流源，这些典型应用放在附录里。</p>
+<h2 id="52-dvoskin">5.2 用Dvoskin的模型看外部特性</h2>
+<p>集成电路内部的节点没法拉出来测，SPICE模型可以给出每个节点的电压和每条支路的电流，还不怕手算算错。
+本章用两个模型：讲外部特性用Eugene Dvoskin的模型<sup id="fnref:dvoskin"><a class="footnote-ref" href="#fn:dvoskin">4</a></sup>，讲内部电路用我自己按TI的阻值搭的模型（第5.4节）。
+Dvoskin的模型也是按TI手册的内部电路搭的，三极管设了面积（<code>area</code>）参数，模型文件开头写明：</p>
+<blockquote>
+<p>It matches most of DC, AC, Transient, Stability and Noise performance of TI TL431</p>
+<p>No attempts were made to cover Temperature dependences</p>
+</blockquote>
+<p>我们按TI 1984年手册的测试条件逐项仿真，结果见下表。
+手册里只给曲线的项目，数值是我从曲线上读的。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>条件</th>
+<th>仿真</th>
+<th>手册典型值（最大值）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考电压</td>
+<td>
+<script type="math/tex">I_\mathrm{K}</script> 10 mA，<script type="math/tex">V_\mathrm{KA}=V_\mathrm{ref}</script>
+</td>
+<td>2.507 V</td>
+<td>2.495 V（2.440~2.550 V）</td>
+</tr>
+<tr>
+<td>REF输入电流</td>
+<td>
+<script type="math/tex">I_\mathrm{K}</script> 10 mA，<script type="math/tex">R_1</script> 10 kΩ，<script type="math/tex">R_2</script> 开路</td>
+<td>1.50 μA</td>
+<td>2 μA（4 μA）</td>
+</tr>
+<tr>
+<td>动态阻抗</td>
+<td>
+<script type="math/tex">I_\mathrm{K}</script> 1~100 mA，<script type="math/tex">V_\mathrm{KA}=V_\mathrm{ref}</script>
+</td>
+<td>0.110 Ω</td>
+<td>0.2 Ω（0.5 Ω）</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">\Delta V_\mathrm{ref}/\Delta V_\mathrm{KA}</script>
+</td>
+<td>
+<script type="math/tex">I_\mathrm{K}</script> 10 mA，<script type="math/tex">V_\mathrm{KA}</script> 从 <script type="math/tex">V_\mathrm{ref}</script> 到10 V</td>
+<td>
+<script type="math/tex">-1.02</script> mV/V</td>
+<td>
+<script type="math/tex">-1.4</script> mV/V（<script type="math/tex">-2.7</script> mV/V）</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">\Delta V_\mathrm{ref}/\Delta V_\mathrm{KA}</script>
+</td>
+<td>
+<script type="math/tex">I_\mathrm{K}</script> 10 mA，<script type="math/tex">V_\mathrm{KA}</script> 从10 V到36 V</td>
+<td>
+<script type="math/tex">-0.86</script> mV/V</td>
+<td>
+<script type="math/tex">-1</script> mV/V（<script type="math/tex">-2</script> mV/V）</td>
+</tr>
+<tr>
+<td>电压放大倍数</td>
+<td>手册Figure 13的电路，<script type="math/tex">I_\mathrm{K}</script> 10 mA</td>
+<td>56.5 dB，3 dB带宽7.2 kHz</td>
+<td>约57 dB</td>
+</tr>
+<tr>
+<td>单位增益频率</td>
+<td>同上</td>
+<td>1.38 MHz</td>
+<td>约1 MHz</td>
+</tr>
+<tr>
+<td>动态阻抗随频率</td>
+<td>
+<script type="math/tex">I_\mathrm{K}</script> 10 mA</td>
+<td>78 kHz处翻倍，1 MHz时5.2 Ω</td>
+<td>约50 kHz以下平坦，1 MHz时约7 Ω</td>
+</tr>
+<tr>
+<td>参考电压的变化</td>
+<td>0~70 °C</td>
+<td>40.7 mV</td>
+<td>8 mV（17 mV）</td>
+</tr>
+</tbody>
+</table>
+<p>除了温度，各项都与手册相近，动态阻抗和 <script type="math/tex">\Delta V_\mathrm{ref}/\Delta V_\mathrm{KA}</script> 比手册的典型值好一些。
+动态阻抗与电流范围有关：1~10 mA是0.143 Ω，10~100 mA是0.107 Ω。
+视频里TL431经1 kΩ电阻接到3~15 V的电源上，电流从0.5 mA变到12.5 mA，电压变化1.83 mV，得到约0.15 Ω，主要是小电流段的值。
+直流电压增益约56 dB，即660多倍，3 dB带宽只有7 kHz左右，这是一个低速的放大器。</p>
+<p>
+<script type="math/tex">\Delta V_\mathrm{ref}/\Delta V_\mathrm{KA}</script> 为负，意思是阴极电压升高时，参考电压反而略有下降。
+仿真时阴极电流是恒定的，按理说阴极电压的高低不该有影响。
+视频里得到的是 <script type="math/tex">-1.47</script> mV/V，那次是从15 V经232 Ω供电，阴极电压升高时电流从54 mA降到1.6 mA，参考电压还要加上电流变化在动态阻抗上引起的变化，所以绝对值比恒流时大。
+我能想到的解释是Early效应：阴极电压升高后，输入管 <script type="math/tex">Q_1</script> 的 <script type="math/tex">V_\mathrm{CE}</script> 增大，REF不变的话 <script type="math/tex">Q_1</script> 的电流会增大，要让电流保持不变，REF就得略降一点。
+电流镜也是这样：<script type="math/tex">Q_7</script> 接成二极管，<script type="math/tex">V_\mathrm{EC}</script> 固定，而 <script type="math/tex">Q_8</script> 的 <script type="math/tex">V_\mathrm{EC}</script> 随阴极电压升高，复制出的电流偏大，同样要靠REF略降来平衡。
+在模型里分别去掉这两只管子的Early效应，阴极电压从 <script type="math/tex">V_\mathrm{ref}</script> 升到10 V时，<script type="math/tex">Q_1</script> 贡献 <script type="math/tex">-0.31</script> mV/V，<script type="math/tex">Q_8</script> 贡献 <script type="math/tex">-0.66</script> mV/V，两者合起来几乎就是全部的 <script type="math/tex">-1.02</script> mV/V。</p>
+<p>温度一项差得很远：0~70 °C参考电压变化40.7 mV，手册的典型值是8 mV，模型作者已经说明没有对温度建模。
+从 <script type="math/tex">-55</script> °C到125 °C，参考电压从2.454 V单调上升到2.560 V，温度系数是正的。
+原因第5.7节再讨论。</p>
+<p>TL431的阴极接电容负载时可能振荡。
+<a href="#fig-ti1984-stability">图5-3</a>是手册里的稳定边界，曲线A是 <script type="math/tex">V_\mathrm{KA}=V_\mathrm{ref}</script> 的情形，曲线下方是可能振荡的区域：
+电容从约0.01 μF到1 μF多都可能振荡，电流越小，上限越大，小电流时超过2 μF；电容更小或更大都是稳定的。</p>
+<figure id="fig-ti1984-stability">
+<p><img alt="图5-3" src="../img/ch5/ti1984-stability.png" style="width: 794px" /></p>
+<figcaption>
+<p>图5-3　TI 1984年手册中的稳定边界（Stability Boundary Conditions），第6-105页</p>
+</figcaption>
+</figure>
+<p>用模型按曲线A的电路仿真，在不同的阴极电流下找出持续振荡的电容范围：
+<script type="math/tex">I_\mathrm{K}</script> 为1 mA时是17 nF~3.0 μF，10 mA时是96 nF~3.4 μF，50 mA时是412 nF~2.1 μF，100 mA时0.1~3 μF都不振荡。
+振荡区的位置和形状与手册大体相同，但模型的振荡区偏向大电容一侧，电流大时也比手册窄。
+用TL431时，阴极上的电容要避开0.01~几 μF这个范围，这一点模型和手册是一致的。</p>
+<h2 id="53">5.3 读图</h2>
+<p>TI的手册只印了阻值，三极管没有编号，更没有面积。
+<a href="#fig-tl431">图5-4</a>是我按TI 1984年的手册重画的，阻值与原图相同，三极管的编号沿用Dvoskin的模型，本章后面都用这套编号。
+原图中 <script type="math/tex">C_2</script> 是20 pF，本文不分析交流特性，图上没有标。</p>
+<figure id="fig-tl431">
+<p><img alt="图5-4" src="../img/ch5/tl431.svg" style="width: 703px" /></p>
+<figcaption>
+<p>图5-4　TL431的内部电路，阻值取自TI 1984年的手册，三极管编号沿用Dvoskin的模型</p>
+</figcaption>
+</figure>
+<p>先看图中三个有意思的地方。</p>
+<p>第一处是REF到阴极的二极管。
+onsemi的等效电路（<a href="#fig-onsemi-block">图5-2</a>）在REF和阴极之间画了一只二极管，TI的图里没有。
+它其实就是 <script type="math/tex">Q_1</script> 的集电结：<script type="math/tex">Q_1</script> 的基极接REF，集电极接阴极。
+正常工作时阴极电压不低于REF，这个结是反偏的；REF比阴极高出一个PN结压降时，它就导通，电流从REF直接流向阴极。
+画出来是提醒使用者，REF的电压不要比阴极高。</p>
+<p>第二处是“躺平”的 <script type="math/tex">Q_{11}</script>。
+它在TI的图里是横着画的，基极和集电极接在一起，当二极管用，正极接 <script type="math/tex">Q_9</script> 的基极，负极接REF。
+正常工作时REF是2.507 V，<script type="math/tex">Q_9</script> 的基极是1.538 V，<script type="math/tex">Q_{11}</script> 反偏0.97 V，不导通，分析时可以把它断开，所以我把它画成了虚线。
+它在REF被接到阳极（或被外电路拉低）时起作用。
+这时 <script type="math/tex">Q_1</script> 截止，基准和差分对都没有电流，<script type="math/tex">Q_8</script> 和 <script type="math/tex">Q_6</script> 也截止，<script type="math/tex">Q_9</script> 的基极没有任何东西拉着。
+<script type="math/tex">Q_{11}</script> 把这一点钳在比REF高一个 <script type="math/tex">V_\mathrm{BE}</script> 的地方，而输出管 <script type="math/tex">Q_9</script>、<script type="math/tex">Q_{10}</script> 要两个 <script type="math/tex">V_\mathrm{BE}</script> 才能导通，于是输出被关断。
+用模型仿真，没有 <script type="math/tex">Q_{11}</script> 时输出最后也会关断，差别在速度。
+阴极经150 Ω接到15 V，REF从2.6 V突然降到0 V，阴极电流从87 mA降到1 mA以下，有 <script type="math/tex">Q_{11}</script> 时只要0.22 μs，没有时要111 μs。
+没有 <script type="math/tex">Q_{11}</script> 时慢在哪里，仿真里可以看到：REF降到0 V后 <script type="math/tex">Q_1</script> 截止，带隙基准的各个节点没有对地的电阻通路，只能靠接近截止的三极管慢慢放电，<script type="math/tex">Q_5</script> 的基极1 μs后还有538 mV，100 μs后才降到469 mV。
+这期间 <script type="math/tex">Q_5</script>、<script type="math/tex">Q_4</script> 还有电流，经电流镜送到 <script type="math/tex">Q_9</script> 的基极，<script type="math/tex">Q_8</script> 的电流1 μs时是1.61 μA，20 μs时是0.88 μA，而 <script type="math/tex">Q_6</script> 几乎截止，这点电流经 <script type="math/tex">Q_9</script>、<script type="math/tex">Q_{10}</script> 放大，足以维持几十毫安的阴极电流。
+有 <script type="math/tex">Q_{11}</script> 时，这股电流直接从REF抽走了。
+一位B站观众提出了另一种可能：<script type="math/tex">Q_{11}</script> 的发射结反向击穿时相当于一只稳压管，REF的电压过高时，它与 <script type="math/tex">Q_9</script>、<script type="math/tex">Q_{10}</script> 一起把REF限制在6~8 V左右，起过压保护的作用。
+Dvoskin的模型没有发射结击穿的参数，这一点我没法用仿真验证。</p>
+<p>第三处是 <script type="math/tex">R_4</script> 的3.28 kΩ。
+其他电阻大多是800 Ω的整数倍：2.4 kΩ是3倍，7.2 kΩ是9倍，4 kΩ是5倍，只有3.28 kΩ有三位有效数字。
+我认为它是调出来的：<script type="math/tex">R_4</script> 同时决定参考电压和温度系数，温度系数调到满意时，参考电压就不正好是2.5 V。
+第5.6节再讨论这一点。
+Ken Shirriff在TL431的裸片上看到了修调电阻用的熔丝<sup id="fnref:shirriff"><a class="footnote-ref" href="#fn:shirriff">5</a></sup>，出厂前烧断其中几根，就能微调阻值。</p>
+<p>带隙基准的输出与三极管的面积比有关，可手册没有给面积。
+我找到三个版本，都用本章的编号：</p>
+<ul>
+<li>Dvoskin的模型：<script type="math/tex">Q_6:Q_2:Q_3=0.5:1.2:2.2</script>，不知道是怎么来的，我猜是为了凑出各项参数。</li>
+<li>Christophe Basso和Petr Kadanka（当时都在ON Semiconductor）的文章<sup id="fnref:basso"><a class="footnote-ref" href="#fn:basso">6</a></sup>，Basso是开关电源控制环路方面的专家，写过几本开关电源的书：图1画的是onsemi自己的TL431，面积比为1:3:6（他们的编号是 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script>）。阻值与TI的不同（2 kΩ、1.9 kΩ、5.7 kΩ、482 Ω、760 Ω等），但 <script type="math/tex">R_2:R_3</script> 同样是1:3。</li>
+<li>Ken Shirriff 2014年根据Zeptobars拍的裸片照片画的电路<sup id="fnref2:shirriff"><a class="footnote-ref" href="#fn:shirriff">5</a></sup>：<script type="math/tex">R_2</script> 与 <script type="math/tex">R_3</script> 相等，<script type="math/tex">Q_3</script> 的发射区面积是 <script type="math/tex">Q_2</script> 的8倍。他说裸片上的元件参数与以前公布的电路图“very different”，电阻只给了比例，没有给阻值。</li>
+</ul>
+<p>决定 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的是 <script type="math/tex">Q_2</script>、<script type="math/tex">Q_3</script> 的电流密度之比，即电流比 <script type="math/tex">I_2/I_3</script> 乘以面积比 <script type="math/tex">A_3/A_2</script>。
+<script type="math/tex">R_2:R_3=1:3</script> 时 <script type="math/tex">Q_2</script> 的电流大约是 <script type="math/tex">Q_3</script> 的3倍（Dvoskin的模型里是152.3 μA和53.2 μA，2.86倍）。
+这样算，三个版本的电流密度比分别是 <script type="math/tex">3\times 2.2/1.2=5.5</script>、<script type="math/tex">3\times 2=6</script> 和 <script type="math/tex">1\times 8=8</script>，比面积比本身接近得多。
+我自己的模型采用Basso的1:3:6，阻值用TI的。</p>
+<p>Dvoskin的模型面积比不同，各支路的电流与我的模型（第5.5节<a href="#fig-tl431-op">图5-9</a>）相差在15%以内，参考电压是2.507 V，见<a href="#fig-tl431-ed">图5-5</a>。</p>
+<figure id="fig-tl431-ed">
+<p><img alt="图5-5" src="../img/ch5/tl431-ed.svg" style="width: 745px" /></p>
+<figcaption>
+<p>图5-5　Dvoskin模型的直流工作点，阴极电流10 mA，阴极接REF（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p><a href="#fig-tl431-ken">图5-6</a>是我按Shirriff的电路图重画的，编号是他的：他的 <script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script> 是本章的 <script type="math/tex">Q_2</script>、<script type="math/tex">Q_3</script>，他的 <script type="math/tex">Q_8</script>、<script type="math/tex">Q_9</script> 是本章的 <script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script>。
+电阻以一个未知的单位 <script type="math/tex">R</script> 表示。
+按图上的比例，参考电压是两个 <script type="math/tex">V_\mathrm{BE}</script> 加上 <script type="math/tex">\frac{74}{3.4}\Delta V_\mathrm{BE}</script>，<script type="math/tex">\frac{74}{3.4}\ln 8\approx 45.3</script>，也是两个 <script type="math/tex">23V_\mathrm{T}</script> 左右。
+Shirriff还说，裸片上他的 <script type="math/tex">Q_8</script> 由两只管子并联而成，所以图上 <script type="math/tex">Q_8</script> 的面积是 <script type="math/tex">Q_9</script> 的2倍，电流镜的比例是2:1。他说不明白为什么要这样做，猜测是为了把参考电压略微调高到2.5 V。</p>
+<figure id="fig-tl431-ken">
+<p><img alt="图5-6" src="../img/ch5/tl431-ken.svg" style="width: 738px" /></p>
+<figcaption>
+<p>图5-6　Shirriff根据裸片照片画的TL431内部电路，编号和阻值的单位 <script type="math/tex">R</script> 都是他的</p>
+</figcaption>
+</figure>
+<p>最后数一数三极管。
+onsemi手册的电路图下面写着“This device contains 12 active transistors.”，可图上只有11只。
+一位B站观众在视频下面留言指出，基准里右边那只管子是两只并联的，图上只画了一只。
+这与Basso的面积比吻合：<script type="math/tex">Q_3</script> 的面积是6，正好是 <script type="math/tex">Q_2</script>（面积3）的两倍，可以由两只 <script type="math/tex">Q_2</script> 那么大的管子并联而成，这样算就是12只。
+onsemi没有说明，这只是推断。
+另外，onsemi手册印的电路图和阻值与TI 1984年的完全相同，而Basso文章里onsemi芯片的阻值并不一样，“12”这句话说的可能是onsemi自己的芯片，而不是图上这个电路。</p>
+<h2 id="54">5.4 负反馈</h2>
+<p>从这一节起用我自己的模型：阻值取自TI 1984年的手册，面积比 <script type="math/tex">Q_6:Q_2:Q_3</script> 取Basso的1:3:6，<script type="math/tex">Q_{10}</script> 的面积取50，NPN管的 <script type="math/tex">\beta</script> 取120，PNP管取80，模型里去掉了 <script type="math/tex">Q_{11}</script>。
+在手册Figure 13的电路里，它的电压放大倍数是56.2 dB，与Dvoskin的模型（56.5 dB）和手册（约57 dB）相近。</p>
+<p>拿到内部电路，能直接认出来的有两组：<script type="math/tex">Q_9</script>、<script type="math/tex">Q_{10}</script> 是达林顿输出级，<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 是PNP电流镜。
+<script type="math/tex">Q_1</script> 是射极跟随器，下面的 <script type="math/tex">Q_2</script>、<script type="math/tex">Q_3</script>、<script type="math/tex">Q_5</script> 和几个电阻组成带隙基准。
+要弄清楚的是：REF升高时，是哪只管子的电流变化，把 <script type="math/tex">Q_9</script> 的基极推上去的。</p>
+<p>做一个实验：REF和阴极接在一起，经1 kΩ电阻接到电源上，电源从5 V升到10.79 V，阴极电流从2.51 mA增加到8.30 mA，REF正好升高1 mV。
+<a href="#fig-tl431-dc3">图5-7</a>标出了各处的变化。</p>
+<figure id="fig-tl431-dc3">
+<p><img alt="图5-7" src="../img/ch5/tl431-dc3.svg" style="width: 575px" /></p>
+<figcaption>
+<p>图5-7　REF升高1 mV时各处电压和电流的变化（我的模型，SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>
+<script type="math/tex">Q_1</script> 的发射极跟着升高0.98 mV，经过 <script type="math/tex">R_4</script>，到 <script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 上端的节点只升高了0.396 mV。
+从这里分成左右两路，两路的变化差别很大。</p>
+<p>左边是 <script type="math/tex">Q_2</script>。
+它接成二极管，上面串着2.4 kΩ的 <script type="math/tex">R_2</script>，0.396 mV几乎都落在 <script type="math/tex">R_2</script> 上，<script type="math/tex">Q_2</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 只升高0.023 mV，电流增加0.09%，大体与电压成正比。
+<script type="math/tex">Q_6</script> 的基极经 <script type="math/tex">R_6</script> 接到 <script type="math/tex">Q_2</script> 的基极，两者组成比例电流源，<script type="math/tex">Q_6</script> 的电流也只增加0.16%，即0.088 μA。</p>
+<p>右边是 <script type="math/tex">Q_3</script> 和 <script type="math/tex">Q_5</script>。
+<script type="math/tex">Q_3</script> 的电流由 <script type="math/tex">\Delta V_\mathrm{BE}/R_1</script> 决定，几乎不变（增加0.03%），<script type="math/tex">R_3</script> 上的压降也就几乎不变，所以 <script type="math/tex">Q_3</script> 的集电极，也就是 <script type="math/tex">Q_5</script> 的基极，跟着升高了0.231 mV。
+这0.231 mV直接加在 <script type="math/tex">Q_5</script> 的 <script type="math/tex">V_\mathrm{BE}</script> 上，电流按指数规律增加 <script type="math/tex">e^{0.231/25.85}-1=0.90\%</script>，即0.528 μA。</p>
+<p>
+<script type="math/tex">Q_4</script> 串在 <script type="math/tex">Q_5</script> 上面，把这个电流交给 <script type="math/tex">Q_7</script>，经电流镜复制，<script type="math/tex">Q_8</script> 的电流增加0.497 μA。
+<script type="math/tex">Q_6</script> 只多吸收了0.088 μA，多出来的0.41 μA只能流进 <script type="math/tex">Q_9</script> 的基极。
+<script type="math/tex">Q_9</script>、<script type="math/tex">Q_{10}</script> 两级把它放大到5.74 mA，约14 000倍，阴极电流增加，把阴极电压拉下来：
+<script type="math/tex">V_\mathrm{REF}\uparrow</script>, <script type="math/tex">V_\mathrm{B5}\uparrow</script>, <script type="math/tex">I_\mathrm{C5}=I_\mathrm{C4}\uparrow</script>, <script type="math/tex">I_\mathrm{C8}\uparrow</script>, <script type="math/tex">I_\mathrm{B9}\uparrow</script>, <script type="math/tex">I_\mathrm{C10}\uparrow\uparrow</script>, <script type="math/tex">V_\mathrm{KA}\downarrow</script>。</p>
+<p>可见比较的是 <script type="math/tex">Q_5</script> 和 <script type="math/tex">Q_6</script> 的电流。
+<script type="math/tex">Q_5</script> 的电流经 <script type="math/tex">Q_4</script> 和电流镜送到 <script type="math/tex">Q_8</script>，<script type="math/tex">Q_8</script> 的电流减去 <script type="math/tex">Q_6</script> 的电流就是 <script type="math/tex">Q_9</script> 的基极电流。
+REF升高时，<script type="math/tex">Q_5</script> 的电流按指数增加，<script type="math/tex">Q_6</script> 的电流大体按线性增加，差值推动输出级。
+放大共有三级：<script type="math/tex">Q_5</script> 把电压变成电流，<script type="math/tex">Q_9</script>、<script type="math/tex">Q_{10}</script> 各放大一次电流；<script type="math/tex">Q_1</script> 是射极跟随器，<script type="math/tex">Q_4</script> 和电流镜只传递电流，都不放大。</p>
+<p>我原先认为差分输入管是 <script type="math/tex">Q_4</script> 和 <script type="math/tex">Q_6</script>，<script type="math/tex">Q_4</script> 的基极跟着REF升高，电流按指数增加。
+仿真说明不是这样：<script type="math/tex">Q_4</script> 的基极升高了0.98 mV，发射极也升高了0.749 mV，<script type="math/tex">V_\mathrm{BE4}</script> 只增加了0.23 mV，与 <script type="math/tex">Q_5</script> 的相同，这是电流增加的结果，不是原因。
+再做三个对照实验，阴极固定在2.5 V，REF从2.494 V升到2.495 V，看 <script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 的电流变化：</p>
+<ul>
+<li>不加限制时，分别增加0.523 μA、0.528 μA和0.092 μA；</li>
+<li>把 <script type="math/tex">Q_5</script> 的基极固定在641.34 mV，<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script> 的电流不变，<script type="math/tex">Q_6</script> 增加0.038 μA；</li>
+<li>REF不变，只把 <script type="math/tex">Q_4</script> 的基极单独抬高0.98 mV，<script type="math/tex">Q_4</script> 的电流只增加0.001 μA。</li>
+</ul>
+<p>所以电流是 <script type="math/tex">Q_5</script> 决定的，<script type="math/tex">Q_4</script> 是串在它上面的共基管（cascode）。
+<script type="math/tex">Q_4</script> 让 <script type="math/tex">Q_5</script> 的集电极电压保持在0.94 V左右，不随阴极电压变化，同时把 <script type="math/tex">Q_5</script> 的电流送到上面的电流镜。
+一位B站观众在视频下面的留言里早就指出过这一点：“Q4很难有放大能力，实际上对管（其实很不对称）是Q5（主通路）和Q6（很弱）。”他还举了一个旁证：<script type="math/tex">C_2</script> 接在 <script type="math/tex">Q_5</script> 的基极和集电极之间，是Miller补偿，补偿电容加在主信号通路上。
+这一点确实不好认，Basso和Kadanka的文章里也把方向弄反了，Basso后来在书的勘误里改了过来<sup id="fnref:basso-err"><a class="footnote-ref" href="#fn:basso-err">7</a></sup>。</p>
+<h2 id="55">5.5 一步一步算工作点</h2>
+<p>这一节用纸和笔算出带隙基准部分的工作点，再与我的模型的仿真结果对照。
+仿真条件是阴极电流10 mA，阴极接REF。
+手算时忽略基极电流，各管的 <script type="math/tex">V_\mathrm{BE}</script> 先都取0.65 V。</p>
+<p>第一步，<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 的电流比。
+<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 的上端接在一起；下端，<script type="math/tex">R_2</script> 接 <script type="math/tex">Q_2</script> 的基极，<script type="math/tex">R_3</script> 接 <script type="math/tex">Q_5</script> 的基极，对地都是一个 <script type="math/tex">V_\mathrm{BE}</script>。
+两个电阻上的电压近似相等，电流与阻值成反比，<script type="math/tex">I_2:I_3=7.2:2.4=3:1</script>，<script type="math/tex">R_4</script> 上的电流是 <script type="math/tex">I_3</script> 的4倍。</p>
+<p>第二步，总电流和 <script type="math/tex">\beta</script>。
+<script type="math/tex">R_2</script>、<script type="math/tex">R_3</script> 两端的电压近似相同，可以看成并联，2.4 kΩ与7.2 kΩ并联是1.8 kΩ，再串上 <script type="math/tex">R_4</script>，共5.08 kΩ，约5 kΩ。
+这三个电阻上的电压是REF减去 <script type="math/tex">V_\mathrm{BE1}</script> 和 <script type="math/tex">V_\mathrm{BE5}</script>，所以 <script type="math/tex">Q_1</script> 的发射极电流约为 <script type="math/tex">(2.5-2\times 0.65)/5=0.24</script> mA，即240 μA。
+REF的输入电流就是 <script type="math/tex">Q_1</script> 的基极电流，手册的典型值是2 μA，于是 <script type="math/tex">\beta+1\approx 240/2=120</script>。
+<script type="math/tex">I_3</script> 是240 μA的1/4，即60 μA，<script type="math/tex">I_2</script> 是180 μA。</p>
+<p>第三步，用面积比求出右边的电流。
+<script type="math/tex">Q_6</script> 的基极经 <script type="math/tex">R_6</script> 接到 <script type="math/tex">Q_2</script> 的基极，<script type="math/tex">R_6</script> 上只流过 <script type="math/tex">Q_6</script> 不到1 μA的基极电流，压降不到1 mV，所以两只管子的 <script type="math/tex">V_\mathrm{BE}</script> 相等。
+<script type="math/tex">Q_6</script> 的面积是 <script type="math/tex">Q_2</script> 的1/3，电流也是 <script type="math/tex">Q_2</script> 的1/3，即60 μA，与 <script type="math/tex">Q_3</script> 相同。
+<script type="math/tex">Q_9</script> 的基极电流很小，<script type="math/tex">Q_8</script> 的电流等于 <script type="math/tex">Q_6</script> 的；<script type="math/tex">Q_7</script>、<script type="math/tex">Q_8</script> 是电流镜，<script type="math/tex">Q_7</script>、<script type="math/tex">Q_4</script>、<script type="math/tex">Q_5</script> 的电流也是60 μA。
+这样，<script type="math/tex">Q_3</script> 到 <script type="math/tex">Q_8</script> 六只管子的电流都约为60 μA。</p>
+<p>这一步的推理有一个疑问：电流镜是把 <script type="math/tex">Q_7</script> 的电流复制给 <script type="math/tex">Q_8</script>，上面却反过来，由 <script type="math/tex">Q_6</script> 定出了 <script type="math/tex">Q_5</script> 的电流。
+第5.4节已经给出了答案。
+<script type="math/tex">Q_5</script> 的电流随REF按指数变化，负反馈会调整阴极电压，进而调整REF，直到 <script type="math/tex">Q_8</script> 的电流减去 <script type="math/tex">Q_6</script> 的电流正好等于 <script type="math/tex">Q_9</script> 需要的基极电流。
+这个基极电流只有1 μA左右，所以平衡时 <script type="math/tex">Q_5</script> 的电流近似等于 <script type="math/tex">Q_6</script> 的。</p>
+<p>第四步，反推 <script type="math/tex">I_\mathrm{S}</script>。
+电流有了，<script type="math/tex">V_\mathrm{BE}</script> 就由反向饱和电流 <script type="math/tex">I_\mathrm{S}</script> 决定。
+<script type="math/tex">V_\mathrm{BE1}+V_\mathrm{BE5}</script> 约1.3 V，<script type="math/tex">Q_1</script> 的电流是 <script type="math/tex">Q_5</script> 的4倍。
+假设两管面积相同（<script type="math/tex">V_\mathrm{T}</script> 取27 °C时的25.85 mV），<script type="math/tex">V_\mathrm{BE1}</script> 比 <script type="math/tex">V_\mathrm{BE5}</script> 大 <script type="math/tex">V_\mathrm{T}\ln 4=35.8</script> mV，于是 <script type="math/tex">V_\mathrm{BE5}=632</script> mV，<script type="math/tex">V_\mathrm{BE1}=668</script> mV。
+由 <script type="math/tex">I_\mathrm{S}=I_\mathrm{C5}/e^{V_\mathrm{BE5}/V_\mathrm{T}}</script> 得到约1.44 fA，我的模型里NPN管的 <script type="math/tex">I_\mathrm{S}</script> 取1 fA，量级相同。
+另外，<script type="math/tex">Q_2</script> 与 <script type="math/tex">Q_5</script> 的电流之比是3，面积之比也是3，电流密度相同，所以 <script type="math/tex">V_\mathrm{BE2}=V_\mathrm{BE5}</script>，第一步的假设成立。</p>
+<p>第五步，把参考电压一段一段加起来。
+从阳极往上，先是 <script type="math/tex">V_\mathrm{BE5}</script>。
+<script type="math/tex">R_3</script> 与 <script type="math/tex">R_1</script> 流过同一个电流 <script type="math/tex">I_3</script>，<script type="math/tex">R_1</script> 上的电压是 <script type="math/tex">\Delta V_\mathrm{BE}</script>，所以 <script type="math/tex">R_3</script> 上是 <script type="math/tex">(R_3/R_1)\Delta V_\mathrm{BE}=9\Delta V_\mathrm{BE}</script>。
+<script type="math/tex">R_4</script> 的电流是 <script type="math/tex">I_3</script> 的4倍，上面是 <script type="math/tex">(4R_4/R_1)\Delta V_\mathrm{BE}=16.4\Delta V_\mathrm{BE}</script>。
+最后加上 <script type="math/tex">V_\mathrm{BE1}</script>：</p>
+<p><span id="eq-tl431-vref"></span>
+<script type="math/tex; mode=display">
+V_\mathrm{ref}=V_\mathrm{BE1}+V_\mathrm{BE5}+\left(\frac{4R_4}{R_1}+\frac{R_3}{R_1}\right)\Delta V_\mathrm{BE}\approx V_\mathrm{BE1}+V_\mathrm{BE5}+25.4\,\Delta V_\mathrm{BE}
+\tag{5-2}
+</script>
+</p>
+<p>
+<script type="math/tex">Q_2</script>、<script type="math/tex">Q_3</script> 的电流比是3，面积比是2，电流密度比是6，所以 <script type="math/tex">\Delta V_\mathrm{BE}=V_\mathrm{T}\ln 6=46.3</script> mV，<script type="math/tex">25.4\,\Delta V_\mathrm{BE}=45.5\,V_\mathrm{T}=1.176</script> V。
+<a href="../01-bandgap/">第1章</a>第1.1节讲过，抵消一个 <script type="math/tex">V_\mathrm{BE}</script> 的温度系数大约要 <script type="math/tex">23V_\mathrm{T}</script>。
+这里约 <script type="math/tex">46V_\mathrm{T}</script>，正好是两个 <script type="math/tex">23V_\mathrm{T}</script>，抵消 <script type="math/tex">Q_1</script>、<script type="math/tex">Q_5</script> 两个 <script type="math/tex">V_\mathrm{BE}</script>，所以TL431的参考电压大约是带隙电压的两倍。
+从<a href="#eq-tl431-vref">式(5-2)</a>还能看出，<script type="math/tex">R_4</script> 前面有系数4，<script type="math/tex">R_1</script> 在分母上，这两个电阻对参考电压的影响最大。</p>
+<figure id="fig-tl431-hand">
+<p><img alt="图5-8" src="../img/ch5/tl431-hand.svg" style="width: 781px" /></p>
+<figcaption>
+<p>图5-8　手算时各段电压与电流的关系</p>
+</figcaption>
+</figure>
+<p>反过来看，面积比1:3:6也说得通。
+<script type="math/tex">Q_6:Q_2=1:3</script>，<script type="math/tex">Q_6</script> 的电流才与 <script type="math/tex">Q_3</script> 相等；电流比已经是3，<script type="math/tex">Q_3</script> 的面积再取 <script type="math/tex">Q_2</script> 的2倍，电流密度比就是6，<script type="math/tex">25.4\ln 6\approx 45.5</script>，凑够两个 <script type="math/tex">23V_\mathrm{T}</script>。
+我猜设计者是这样定面积的，不过这只是我的推测。</p>
+<p><a href="#fig-tl431-hand">图5-8</a>把这几步标在了电路上。
+手算与仿真的对照如下，完整的工作点见<a href="#fig-tl431-op">图5-9</a>。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>手算</th>
+<th>仿真</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<script type="math/tex">Q_1</script> 的发射极电流</td>
+<td>240 μA</td>
+<td>232.3 μA</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">I_2</script>，<script type="math/tex">I_3</script>
+</td>
+<td>180 μA，60 μA</td>
+<td>174.0 μA，57.9 μA</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">Q_3</script>~<script type="math/tex">Q_8</script> 的电流</td>
+<td>都约60 μA</td>
+<td>56.7~59.7 μA</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">Q_9</script> 的基极电流</td>
+<td>忽略</td>
+<td>1.18 μA</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">Q_2</script>、<script type="math/tex">Q_5</script>、<script type="math/tex">Q_6</script> 的基极电压</td>
+<td>相等，约650 mV</td>
+<td>640.7，641.7，640.2 mV</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">V_\mathrm{BE1}-V_\mathrm{BE5}</script>
+</td>
+<td>35.8 mV</td>
+<td>35.0 mV</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">\Delta V_\mathrm{BE}</script>
+</td>
+<td>46.3 mV</td>
+<td>46.3 mV</td>
+</tr>
+<tr>
+<td>
+<script type="math/tex">R_4</script>、<script type="math/tex">R_3</script> 上的电压</td>
+<td>
+<script type="math/tex">25.4\,\Delta V_\mathrm{BE}=1.176</script> V</td>
+<td>1.177 V</td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-tl431-op">
+<p><img alt="图5-9" src="../img/ch5/tl431-op.svg" style="width: 769px" /></p>
+<figcaption>
+<p>图5-9　我的模型的直流工作点，阴极电流10 mA，阴极接REF（SPICE仿真）</p>
+</figcaption>
+</figure>
+<p>手算的电流比仿真大3%~6%，基极电压比假设的0.65 V低了约10 mV。
+手算忽略了基极电流，<script type="math/tex">V_\mathrm{BE}</script> 也是估的，这样的精度对分析电路已经够了，何况温度变一变，工作点也会跟着变，电路正常工作靠的是负反馈，而不是工作点算得准。
+参考电压不一样，它由带隙基准决定，负反馈以它为准，所以它和它的温度系数要算准。
+用手册的阻值，仿真得到的参考电压是2.4954 V，正是手册的2.495 V，下一节讨论这个数是怎么来的。</p>
+<h2 id="56-2495-v">5.6 2.495 V的由来</h2>
+<p>TL431的参考电压在等效电路里写成2.5 V，手册的典型值却是2.495 V。
+初始精度是2%（2.440~2.550 V），在这个精度下，2.5 V和2.495 V差别不大，为什么要给一个有零有整的数？
+TI自己也没有确切的答案，下面是两种解释。</p>
+<p>第一种是我的看法：2.495 V是把温度系数调好以后自然得到的值，不是事先选定的。
+<a href="../01-bandgap/">第1章</a>第1.3节的Widlar带隙基准里，偏置电流调到温度系数最好时，输出是1.382 V，也不是整数。
+带隙基准的参考电压和温度系数是绑在一起的：温度系数为零时，输出等于 <script type="math/tex">V_\mathrm{G0}+(n-\alpha)V_\mathrm{T0}</script>（<a href="../01-bandgap/#eq-vref-zero-tc">式(1-16)</a>），TL431有两个 <script type="math/tex">V_\mathrm{BE}</script>，就是它的两倍左右，这个值由工艺决定，不能随便选。
+要温度系数好，就只能接受这个值；<script type="math/tex">R_4</script> 的3.28 kΩ有三位有效数字，我认为就是为了把温度系数调到最好。</p>
+<p>手册的<a href="#fig-ti1984-vref-temp">图5-10</a>支持这个看法。
+图中三条曲线是三只样品，25 °C时的参考电压分别是2550 mV、2495 mV和2440 mV。
+2495 mV的那只最平，顶点在20 °C附近，<script type="math/tex">-55</script> °C和125 °C时都是2473 mV左右；2550 mV的那只一路上升，从2525 mV升到2559 mV；2440 mV的那只基本上一路下降，从2439 mV降到2409 mV。
+这些读数都是我从曲线上估的。
+略去高次项，带隙基准的输出随温度是一条直线，外推到0 K时汇于一点，所以参考电压偏高 <script type="math/tex">\Delta V</script>，温度系数就偏正 <script type="math/tex">\Delta V/T</script>。
+偏高55 mV，温度系数偏正 <script type="math/tex">55/298.15=0.184</script> mV/°C，从 <script type="math/tex">-55</script> °C到125 °C多升高33.2 mV，与曲线上的 <script type="math/tex">+34</script> mV和 <script type="math/tex">-30</script> mV相符。
+也就是说，参考电压偏离2.495 V的芯片，温度系数也随之变差，2.495 V正是温度系数最好的那个值。</p>
+<figure id="fig-ti1984-vref-temp">
+<p><img alt="图5-10" src="../img/ch5/ti1984-vref-temp.png" style="width: 405px" /></p>
+<figcaption>
+<p>图5-10　TI 1984年手册中参考电压随温度的变化，三条曲线是25 °C时参考电压不同的样品（Figure 8，第6-103页）</p>
+</figcaption>
+</figure>
+<p>1977年的设计目标是2.75 V，量产后是2.495 V，原因同样没有资料。
+在我看来，这也说明2.495 V不是事先选定的数，而是电路做出来、温度系数调好以后得到的值。</p>
+<p>第二种解释来自TI的E2E论坛<sup id="fnref:e2e"><a class="footnote-ref" href="#fn:e2e">8</a></sup>。
+2019年7月有人问为什么有的431是2.495 V、有的是2.5 V，一位TI工程师先答复说TL431修调到2.495 V，ATL431修调到2.5 V，另一位TI工程师给出了原因：</p>
+<blockquote>
+<p>One reason I believe this happened is that the output of the TL431 is Vout = [2.495] * (1 + R1/R2) + R1 * Iref. Due to the R1*Iref term, the output voltage was scaled down a bit to compensate with R1.</p>
+</blockquote>
+<p>也就是说，输出电压公式（<a href="#eq-tl431-vout">式(5-1)</a>）里有 <script type="math/tex">I_\mathrm{ref}R_1</script> 一项，输出会比 <script type="math/tex">V_\mathrm{ref}(1+R_1/R_2)</script> 略高，所以把 <script type="math/tex">V_\mathrm{ref}</script> 往下调了一点来补偿；ATL431的 <script type="math/tex">I_\mathrm{ref}</script> 小得多，就用2.5 V。
+他接着说：“its still speculation from my side. We have no clear answer to this question.”
+验算一下，取常用的 <script type="math/tex">R_1=R_2=5.1</script> kΩ，<script type="math/tex">2\times 2.495</script> V再加上2 μA在5.1 kΩ上的10.2 mV，是5.0002 V，正好是5 V。
+不过 <script type="math/tex">I_\mathrm{ref}</script> 只有2 μA，造成的误差在毫伏级，而参考电压本身的初始误差是 <script type="math/tex">\pm 55</script> mV，我觉得为它专门调参考电压的理由不太充分。</p>
+<p>用手册的阻值，我的模型仿真得到2.4954 V（第5.5节），一下子就对上了。
+我猜这不是因为我们水平高，而是TI把路铺好了：TI的工程师预料到会有人用SPICE仿真手册上的电路，给出的阻值要能复现手册上的主要参数。
+这只是我的推测。
+要说明的是，阻值定下来的是 <script type="math/tex">25.4\,\Delta V_\mathrm{BE}</script> 这一段（1.176 V）和各支路的电流，另外两个 <script type="math/tex">V_\mathrm{BE}</script> 还取决于 <script type="math/tex">I_\mathrm{S}</script>，而第5.5节反推 <script type="math/tex">I_\mathrm{S}</script> 时本来就用了REF约2.5 V这个条件。
+把NPN管的 <script type="math/tex">I_\mathrm{S}</script> 从1 fA改成0.5 fA和2 fA，参考电压分别是2.531 V和2.459 V，<script type="math/tex">I_\mathrm{S}</script> 每差一倍，参考电压差35.9 mV，即 <script type="math/tex">2V_\mathrm{T}\ln 2</script>，但都还在手册的2.440~2.550 V之内。
+参考电压对上了，温度特性却并不平，第5.2节的Dvoskin模型也是这样，下一节讨论。</p>
+<h2 id="57">5.7 温度之谜</h2>
+<p>用手册的阻值，参考电压对上了，温度特性却差得很远。
+我的模型从0 °C到100 °C参考电压变化52.1 mV，0~70 °C变化37.7 mV，手册TL431C的典型值是8 mV（最大17 mV），第5.2节的Dvoskin模型也是如此。
+参考电压随温度一路上升，到125 °C还没有到顶，说明 <script type="math/tex">\Delta V_\mathrm{BE}</script> 那一段给多了，补偿过了头。</p>
+<p>先试着调 <script type="math/tex">R_4</script>。
+由<a href="#eq-tl431-vref">式(5-2)</a>，<script type="math/tex">R_4</script> 减小，<script type="math/tex">\Delta V_\mathrm{BE}</script> 的倍数随之减小，温度系数下降，参考电压也下降。</p>
+<table>
+<thead>
+<tr>
+<th>
+<script type="math/tex">R_4</script>
+</th>
+<th>27 °C的参考电压</th>
+<th>0~100 °C的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.5 kΩ</td>
+<td>2.315 V</td>
+<td>7.5 mV</td>
+</tr>
+<tr>
+<td>2.6 kΩ</td>
+<td>2.338 V</td>
+<td>1.5 mV</td>
+</tr>
+<tr>
+<td>2.7 kΩ</td>
+<td>2.361 V</td>
+<td>7.8 mV</td>
+</tr>
+<tr>
+<td>2.9 kΩ</td>
+<td>2.408 V</td>
+<td>23.1 mV</td>
+</tr>
+<tr>
+<td>3.1 kΩ</td>
+<td>2.454 V</td>
+<td>38.4 mV</td>
+</tr>
+<tr>
+<td>3.28 kΩ（手册）</td>
+<td>2.495 V</td>
+<td>52.1 mV</td>
+</tr>
+</tbody>
+</table>
+<p>
+<script type="math/tex">R_4</script> 为2.6 kΩ时最平，0~100 °C只变化1.5 mV，但参考电压只有2.338 V。
+这与第5.6节的说法一致：温度系数最好时的参考电压是由工艺决定的，只是在这个模型里，它是2.338 V，不是2.495 V。
+讲课时我把这当作一个没有解决的问题：手册的阻值、2.495 V和平坦的温度特性，在模型里不能同时成立。</p>
+<p>问题出在模型参数EG上。
+<a href="../01-bandgap/#eq-vref-zero-tc">式(1-16)</a>里的 <script type="math/tex">V_\mathrm{G0}</script> 是硅的带隙电压外推到0 K的值，教科书上取1.205 V（<a href="../01-bandgap/">第1章</a>第1.2节），在SPICE模型里对应的参数是EG，默认值却是1.11 eV，接近硅在室温下的禁带宽度，小了近0.1 V。
+由<a href="../01-bandgap/#eq-vref-zero-tc">式(1-16)</a>，温度系数为零时，一个 <script type="math/tex">V_\mathrm{BE}</script> 加上与它配套的PTAT电压，等于 <script type="math/tex">V_\mathrm{G0}+(n-\alpha)V_\mathrm{T0}</script>。
+在SPICE里 <script type="math/tex">V_\mathrm{G0}</script> 就是EG，<script type="math/tex">n</script> 对应温度指数XTI，默认值是3；TL431各支路的电流都由 <script type="math/tex">\Delta V_\mathrm{BE}</script> 决定，大体与绝对温度成正比，<script type="math/tex">\alpha\approx 1</script>。
+TL431有两个 <script type="math/tex">V_\mathrm{BE}</script>，温度系数为零的参考电压约为 <script type="math/tex">2(\mathrm{EG}+2V_\mathrm{T0})</script>。
+<script type="math/tex">V_\mathrm{T0}</script> 取50 °C的值，EG为1.11时是2.331 V，与上表最平时的2.338 V相近；要让最平的参考电压是2.495 V左右，EG要取1.19，此时 <script type="math/tex">2(1.19+2V_\mathrm{T0})=2.491</script> V。</p>
+<p>把NPN管的EG改成1.19，阻值全用手册的，27 °C的参考电压仍是2.4954 V（EG只影响温度特性，不影响27 °C的工作点），0~100 °C只变化2.2 mV，0~70 °C变化0.9 mV，<script type="math/tex">-55</script> °C到125 °C变化5.9 mV，顶点在38 °C。
+手册的阻值、2.495 V和平坦的温度特性同时成立了。</p>
+<p>不过EG = 1.19是从结果反推出来的，不是测出来的，所以这只是一个推论：TI的工艺做出的三极管，<script type="math/tex">V_\mathrm{BE}</script> 随温度的变化对应的EG比SPICE的默认值大，接近教科书上的1.205 V，用默认参数的模型就会把温漂算大。
+改了EG以后，模型又比实际的芯片平：手册<a href="#fig-ti1984-vref-temp">图5-10</a>里2.495 V那只样品从 <script type="math/tex">-55</script> °C到125 °C变化约22 mV，模型只有5.9 mV。
+曲线弯曲的程度还与XTI等参数有关，这里不再细调。</p>
+<h2 id="58">5.8 小结</h2>
+<p>TL431只有11只三极管（onsemi的手册说12只），比μA7805的17只、LM340的16~18只都少，分析起来却难得多。</p>
+<p>难处之一是基准和误差放大器共用三极管。
+<script type="math/tex">Q_5</script> 既为参考电压提供一个 <script type="math/tex">V_\mathrm{BE}</script>，又是主放大管；<script type="math/tex">Q_2</script> 既决定带隙基准两条支路的电流，又通过比例电流源给 <script type="math/tex">Q_6</script> 偏置。
+等效电路里的“2.5 V基准”和运放，在实际电路里是同一组三极管，电路里也找不到一个2.495 V的点。
+REF经 <script type="math/tex">Q_1</script>、<script type="math/tex">R_4</script> 加到带隙基准上，比较的不是两个电压，而是 <script type="math/tex">Q_5</script> 和 <script type="math/tex">Q_6</script> 的电流（第5.4节）。</p>
+<p>难处之二是放大管不好认。
+我讲课时把它认成了 <script type="math/tex">Q_4</script>，Basso和Kadanka的文章也把方向说反了，这次用对照仿真才确认是 <script type="math/tex">Q_5</script>，而一位B站观众早就看出来了。</p>
+<p>另一方面，它的工作点并不难算：参考电压由 <script type="math/tex">V_\mathrm{BE1}+V_\mathrm{BE5}+25.4\,\Delta V_\mathrm{BE}</script> 叠加而成，约 <script type="math/tex">46V_\mathrm{T}</script> 的PTAT电压正好抵消两个 <script type="math/tex">V_\mathrm{BE}</script> 的温度系数（第5.5节）；用手册的阻值能直接仿真出2.495 V（第5.6节），温度特性与模型的EG有关（第5.7节）。</p>
+<p>TL431的缺点，也有人拿来当功能用。
+第5.2节说过，阴极接0.01~几 μF的电容时可能振荡。
+用Dvoskin的模型仿真：3 V经750 Ω供电，阴极接REF，再接0.1 μF的电容，阴极电压在2.455 V到2.526 V之间振荡，频率45.5 kHz。
+2013年，R. O. Ocaya在EDN上发表了一个设计，干脆用这种振荡做压控振荡器<sup id="fnref:edn"><a class="footnote-ref" href="#fn:edn">9</a></sup>：REF与阴极短接，接一只电容，控制电压经电阻供电，频率随控制电压升高。
+电容为10 nF时，KA431的频率是52~150 kHz，LM431是0.93~1.5 MHz，不同厂家的431相差很大。
+他认为这是电容充电、TL431放电的张弛振荡，“neither arises from the presence of two internal poles, nor from a third pole”。</p>
+<p>另一个例子是Charles Wenzel的矿石收音机网页<sup id="fnref:wenzel"><a class="footnote-ref" href="#fn:wenzel">10</a></sup>，其中有“a simple audio amplifier using a TL431 shunt regulator”，用来推动电话听筒。
+TL431的直流增益约56 dB，3 dB带宽约7 kHz（第5.2节），又是甲类放大，效率很低，算不上Hi-Fi；但中波调幅广播的音频带宽不到5 kHz，给矿石收音机做放大正好够用。
+我仿真过一个类似的电路：10 V经150 Ω供电，阴极到REF接47 kΩ，REF到阳极接100 kΩ，输入经0.47 μF接到REF，输出经100 μF接16 Ω的喇叭。
+输入1 kHz、2 mV峰峰值的信号，输出0.191 V峰峰值，放大95倍；这时电源要提供41.6 mA，即0.42 W，喇叭上只有0.28 mW。</p>
+<p>在我看来，TL431是一个天才的设计：11只三极管同时做成了带隙基准、误差放大器和输出级，几只关键的管子都身兼两职，外部特性却简单到可以当成一只开启电压为2.495 V的NPN管来用。
+它1978年问世，到今天还在大量生产。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ti1977">
+<p>Texas Instruments, <em>The Voltage Regulator Handbook</em>, 1977, 第129-132页（TL431，September 1977，Design Goal）。摘录：<a href="https://nuedc.org/img/tl431-1977ads.pdf">https://nuedc.org/img/tl431-1977ads.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ti1977" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ti1984">
+<p>Texas Instruments, <em>Linear Circuits Data Book</em>, 1984, 第6-99至6-106页（TL431，D2410，July 1978, revised December 1982）。摘录：<a href="https://nuedc.org/img/tl431-1984.pdf">https://nuedc.org/img/tl431-1984.pdf</a>&#160;<a class="footnote-backref" href="#fnref:ti1984" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:onsemi">
+<p>onsemi, <em>TL431A, B Series, NCV431A, B Series, SCV431A Programmable Precision References</em>, TL431/D Rev. 45, 2025年11月，第2页Figure 3。<a href="https://nuedc.org/img/tl431-onsemi.pdf">https://nuedc.org/img/tl431-onsemi.pdf</a>&#160;<a class="footnote-backref" href="#fnref:onsemi" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dvoskin">
+<p>Eugene Dvoskin, “Accurate TL431 model development, analysis and evaluation,” 2012。<a href="https://www.audio-perfection.com/voltage-regulators/linear-regulators/accurate-tl431-model-development-analysis-and-evaluation/">https://www.audio-perfection.com/voltage-regulators/linear-regulators/accurate-tl431-model-development-analysis-and-evaluation/</a>&#160;<a class="footnote-backref" href="#fnref:dvoskin" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shirriff">
+<p>Ken Shirriff, “Reverse-engineering the TL431: the most common chip you've never heard of,” 2014年5月。<a href="http://www.righto.com/2014/05/reverse-engineering-tl431-most-common.html">http://www.righto.com/2014/05/reverse-engineering-tl431-most-common.html</a>&#160;<a class="footnote-backref" href="#fnref:shirriff" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:shirriff" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:basso">
+<p>Christophe Basso, Petr Kadanka, “The TL431 in Switch-Mode Power Supplies loops: part I,” ON Semiconductor，约2008~2009年，Figure 1。<a href="https://powersimtof.com/Downloads/Papers/The%20TL431%20in%20loop%20control.pdf">https://powersimtof.com/Downloads/Papers/The%20TL431%20in%20loop%20control.pdf</a>&#160;<a class="footnote-backref" href="#fnref:basso" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:basso-err">
+<p>Basso和Kadanka的文章第3页说，REF升高时（换成本章的编号）<script type="math/tex">Q_6</script> 比 <script type="math/tex">Q_5</script> 吸收更多的电流，把阴极电压拉下来；这样 <script type="math/tex">Q_9</script> 的基极电流反而减小，方向是反的。Basso的书 <em>Designing Control Loops for Linear and Switching Power Supplies: A Tutorial Guide</em>（Artech House，2012）第387页的说法在2014年的勘误里作了修正：REF到 <script type="math/tex">Q_5</script> 集电极的跨导是指数关系，到 <script type="math/tex">Q_6</script> 集电极的是线性关系，所以REF升高时 <script type="math/tex">Q_5</script> 的电流增加得多，与本节的结论相同（勘误注明由Tomas Gubek指出，Petr Kadanka提供了新图，2014年1月）。2024年4月我写信给Basso指出文章里的问题，他回信说这篇文章大约写于2000年代，书的勘误里已经改正。&#160;<a class="footnote-backref" href="#fnref:basso-err" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:e2e">
+<p>TI E2E Power management forum, “TL431LI: Why is it that some references have 2.495V as their nominal reference voltage and some have 2.5V?”，2019年7月。<a href="https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/823178/tl431li-why-is-it-that-some-references-have-2-495v-as-their-nominal-reference-voltage-and-some-have-2-5v">https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/823178/tl431li-why-is-it-that-some-references-have-2-495v-as-their-nominal-reference-voltage-and-some-have-2-5v</a>&#160;<a class="footnote-backref" href="#fnref:e2e" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:edn">
+<p>R. O. Ocaya, “VCO using the TL431 reference,” <em>EDN</em>, 2013年10月10日。<a href="https://www.edn.com/vco-using-the-tl431-reference/">https://www.edn.com/vco-using-the-tl431-reference/</a>&#160;<a class="footnote-backref" href="#fnref:edn" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wenzel">
+<p>Charles Wenzel, “Crystal Radio Circuits,” techlib.com，© 1995，其中 “TL431 Crystal Radio Amplifier” 一节。<a href="https://techlib.com/electronics/crystal.html">https://techlib.com/electronics/crystal.html</a>&#160;<a class="footnote-backref" href="#fnref:wenzel" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_HTML"></script>
+
+        <div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

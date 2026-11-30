@@ -107,6 +107,10 @@
 <li>
     <a href="../04-lm7805/" class="dropdown-item">第4章：LM7805</a>
 </li>
+                                    
+<li>
+    <a href="../05-tl431/" class="dropdown-item">第5章：TL431</a>
+</li>
                                 </ul>
                             </li>
                             <li class="nav-item">
@@ -333,7 +337,7 @@ V_\mathrm{BE} = V_\mathrm{T} \ln\frac{I_\mathrm{E}}{I_\mathrm{S}}
 </p>
 <p><a href="#fig-ptat">图1-3</a>是产生PTAT电压的两种接法：左边两管面积相同，靠电流比；右边可以电流相同，靠面积比，也可以两者并用。
 集成电路里设定电流比要靠电阻比或电流镜，面积比则是在版图上画出来的，不需要额外的电流。
-后面要分析的芯片里，TL431的两个三极管面积之比是1:3（第5章），LM2940也是1:3（<a href="../02-ua78l05/">第2章</a>）。</p>
+后面要分析的芯片里，TL431的两个三极管面积之比是1:3（<a href="../05-tl431/">第5章</a>），LM2940也是1:3（<a href="../02-ua78l05/">第2章</a>）。</p>
 <figure id="fig-ptat">
 <p><img alt="图1-3" src="../img/ch1/ptat.svg" style="width: 479px" /></p>
 <figcaption>
@@ -364,8 +368,10 @@ V_\mathrm{BE} = V_\mathrm{T} \ln\frac{I_\mathrm{E}}{I_\mathrm{S}}
 <p>图1-4　不同电流下PN结压降随温度的变化，虚线外推到0 K（SPICE仿真，<script type="math/tex">I_\mathrm{S}</script> = 10 fA）</p>
 </figcaption>
 </figure>
-<p>交点不是1.205 V，是SPICE模型的缘故。
-SPICE二极管模型默认的禁带宽度参数EG是1.11 eV，温度指数XTI是3，按模型公式，直线外推的交点大约是 <script type="math/tex">1.11+3V_\mathrm{T}\approx 1.188</script> V，再加上一点弯曲的影响，就是1.193 V。
+<p>交点不是1.205 V，原因有两个。
+一是<a href="#eq-tempco">式(1-7)</a>是近似：电流恒定时，切线外推的交点比 <script type="math/tex">V_\mathrm{G0}</script> 高 <script type="math/tex">nV_\mathrm{T}</script>，<script type="math/tex">n</script> 是与工艺有关的常数，第1.5节再谈。
+二是SPICE模型里与 <script type="math/tex">V_\mathrm{G0}</script> 对应的参数是禁带宽度EG，默认值是1.11 eV，比1.205 V小近0.1 V；与 <script type="math/tex">n</script> 对应的是温度指数XTI，默认值是3。
+按模型公式，直线外推的交点大约是 <script type="math/tex">1.11+3V_\mathrm{T}\approx 1.188</script> V，再加上一点弯曲的影响，就是1.193 V。
 1.205 V是教科书上的值，它也不是一个物理常数。
 硅的带隙电压随温度的变化并不是直线，外推到0 K的值取决于在哪个温度作切线：Tsividis算出在0 °C作切线是1.2013 V，1.205 V大概是从高温段外推的<sup id="fnref:tsividis"><a class="footnote-ref" href="#fn:tsividis">4</a></sup>。
 实际三极管的基区重掺杂，有效的带隙还会窄一些，SPICE模型里的EG、XTI一般是按实测的 <script type="math/tex">V_\mathrm{BE}</script> 随温度的变化拟合出来的。
@@ -462,7 +468,7 @@ V_{R_\mathrm{C}} = \frac{R_\mathrm{C}}{R_\mathrm{E}}\,\Delta V_\mathrm{BE}
 <p>两管电流相差10倍有点浪费，总电流789 μA，九成多花在 <script type="math/tex">Q_1</script> 上。
 第1.2节说过，面积比和电流比的作用相同。
 把 <script type="math/tex">Q_2</script> 的面积做成3倍，<script type="math/tex">R_1</script> 改为3 kΩ，电流比只需4左右：仿真得 <script type="math/tex">I_1</script> = 250.7 μA，<script type="math/tex">I_2</script> = 63.4 μA，<script type="math/tex">\Delta V_\mathrm{BE}</script> = 63.99 mV，与原来几乎一样，温度系数1.846 mV/°C，总电流却降到314 μA，只有原来的四成。
-后面分析的TL431就是靠面积比来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的（第5章）。</p>
+后面分析的TL431就是靠面积比来产生 <script type="math/tex">\Delta V_\mathrm{BE}</script> 的（<a href="../05-tl431/">第5章</a>）。</p>
 <h3 id="widlar">Widlar带隙基准</h3>
 <p>在<a href="#fig-widlar-source">图1-5</a>(b)的基础上再加一个三极管 <script type="math/tex">Q_3</script>，用它的 <script type="math/tex">V_\mathrm{BE}</script> 把 <script type="math/tex">Q_2</script> 的集电极电压固定下来，就得到了<a href="#fig-widlar-bandgap">图1-6</a>的带隙基准。
 这正是Widlar在National的应用笔记AN-42里的Figure 1<sup id="fnref:an42"><a class="footnote-ref" href="#fn:an42">7</a></sup>，阻值也照抄：<script type="math/tex">R_1=R_\mathrm{E}=600</script> Ω，<script type="math/tex">R_\mathrm{C}=6</script> kΩ。
