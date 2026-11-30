@@ -15,3 +15,5 @@ Nuedc.org's mission is to organize NUEDC's information and make it universally a
 
 Hamming、Hadamard、Golay 纠错码实验 http://nuedc.org/ecc.pdf
 
+Reed-Solomon 纠错码原理与 Python 实验 http://nuedc.org/reedsolomon.pdf
+
