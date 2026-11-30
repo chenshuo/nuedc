@@ -45,4 +45,6 @@ nav:
    - '第1章：带隙基准原理': regulators/01-bandgap.md
    - '第2章：μA78L05': regulators/02-ua78l05.md
    - '第3章：μA7805': regulators/03-ua7805.md
+   - '第4章：LM7805': regulators/04-lm7805.md
+   - '第5章：TL431': regulators/05-tl431.md
  - 关于: 'about.md'
