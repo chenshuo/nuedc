@@ -61,6 +61,10 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
+         <loc>https://nuedc.org/regulators/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
          <loc>https://nuedc.org/regulators/01-bandgap/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
@@ -78,6 +82,10 @@
     </url>
     <url>
          <loc>https://nuedc.org/regulators/05-tl431/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://nuedc.org/regulators/99-summary/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
 </urlset>
