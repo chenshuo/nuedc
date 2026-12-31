@@ -13,6 +13,8 @@ Nuedc.org's mission is to organize NUEDC's information and make it universally a
 
 经典集成运算放大器内部电路简析 http://nuedc.org/opamp.pdf
 
+音频数字信号处理入门：Python 与 STM32 实验笔记 https://nuedc.org/dsp.pdf
+
 Hamming、Hadamard、Golay 纠错码实验 http://nuedc.org/ecc.pdf
 
 Reed-Solomon 纠错码原理与 Python 实验 http://nuedc.org/reedsolomon.pdf

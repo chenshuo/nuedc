@@ -16,7 +16,7 @@
 
 Python Jupyter notebook 做的
 
-* 数字信号处理实验 [Youtube](https://www.youtube.com/watch?v=kTlJMCUknF8&list=PL3wVcVGXqdnbwaHgOCZArZdhsvLYWq6l5) / [Bilibili](https://space.bilibili.com/1356949475/channel/collectiondetail?sid=604948)
+* 数字信号处理实验 [Youtube](https://www.youtube.com/watch?v=kTlJMCUknF8&list=PL3wVcVGXqdnbwaHgOCZArZdhsvLYWq6l5) / [Bilibili](https://space.bilibili.com/1356949475/channel/collectiondetail?sid=604948)，整理成文：[音频数字信号处理入门：Python 与 STM32 实验笔记](dsp.pdf)
 
 * 数字逻辑 Verilog 实验 [Youtube](https://www.youtube.com/watch?v=XhhhxEq-rI8&list=PL3wVcVGXqdna8VU5hW9Az5hpT_dfK8cDB) / [Bilibili](https://space.bilibili.com/1356949475/channel/collectiondetail?sid=1000293)
 
