@@ -4,7 +4,7 @@
 * BJT 三极管基础知识复习与仿真 [link](/bjt-basics/)
 * 模拟电路知识点小结 [pdf](analog.pdf)
 * 关于 LM7805、TL431 等的笔记 [稳压与基准](regulator.md)
-* 音频数字信号处理入门：Python 与 STM32 实验笔记 [pdf](dsp.pdf)，配套 [Python 交互实验](https://www.chenshuo.com/labs/) 和 [STM32 实验代码](https://github.com/chenshuo/stm32labs)
+* 音频数字信号处理入门：Python 与 STM32 实验笔记 [pdf](dsp.pdf)，配套 [Python 交互实验](https://www.chenshuo.com/labs/dsp/) 和 [STM32 实验代码](https://github.com/chenshuo/stm32labs)
 * 经典集成运算放大器内部电路简析 [pdf](opamp.pdf)
 * 关于 [741 运放的笔记](741.md)
 * [RC4558 运放的笔记](/rc4558/)
